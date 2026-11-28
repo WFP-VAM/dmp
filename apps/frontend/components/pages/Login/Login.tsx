@@ -44,7 +44,7 @@ export const Login: NextPage = () => {
     } catch {
       setError('email', {
         type: 'server',
-        message: 'Username or password is incorrect',
+        message: intl.formatMessage({ id: 'login.warning' }),
       });
       setIsLoading(false); // Reset loading state on error
     }
