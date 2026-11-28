@@ -10,6 +10,7 @@ export { KOBO_WRITE_FORBIDDEN } from './koboErrorCodes';
 export { ValidationStatusDto, ValidationStatusValue } from './ValidationStatusDto';
 export { IncidentDto, IncidentQueryResponseDto } from './IncidentDto';
 export * from './mapping';
+export * from './form-config';
 export {
   computeDisasterTypeFromDistTyp,
   computeDisasterTypeFromDistTyps,
