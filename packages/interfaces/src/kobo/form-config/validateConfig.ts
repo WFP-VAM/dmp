@@ -2,7 +2,7 @@ import { getFields, isNumericField } from './factories';
 import { FieldDef, FormConfig } from './types';
 
 const SELECT_TYPES: FieldDef['type'][] = ['select_one', 'select_multiple'];
-const UNLABELLED_VISIBILITIES = ['hidden', 'meta'];
+const UNLABELLED_VISIBILITIES = ['hidden'];
 
 const findDuplicates = (values: string[]): string[] => [
   ...new Set(values.filter((value, index) => values.indexOf(value) !== index)),
@@ -11,16 +11,13 @@ const findDuplicates = (values: string[]): string[] => [
 const isShown = (field: FieldDef): boolean =>
   field.visibility.some((visibility) => !UNLABELLED_VISIBILITIES.includes(visibility));
 
-const hasChoices = (field: FieldDef): boolean =>
-  field.allowedValues !== undefined || field.allowedValuesFrom !== undefined;
-
 type FieldRule = [isBroken: (field: FieldDef, recordKey: string) => boolean, message: string];
 
 const getFieldRules = (config: FormConfig): FieldRule[] => [
   [(field, recordKey) => field.key !== recordKey, 'key does not match its record key'],
   [(field) => !config.sectionOrder.includes(field.section), 'section is not in sectionOrder'],
   [
-    (field) => SELECT_TYPES.includes(field.type) && !hasChoices(field),
+    (field) => SELECT_TYPES.includes(field.type) && field.allowedValues === undefined,
     'select field has no allowedValues',
   ],
   [

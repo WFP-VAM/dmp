@@ -3,8 +3,8 @@ import { floodFormConfig } from './forms/flood.config';
 import { FormConfig } from './types';
 
 export * from './types';
-export * from './commonFields';
 export * from './factories';
+export * from './fieldBuilders';
 export * from './layout';
 export * from './validateConfig';
 export * from './forms/flood.config';

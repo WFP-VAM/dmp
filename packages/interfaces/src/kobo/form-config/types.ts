@@ -2,8 +2,7 @@ import { DisasterType } from '../constants';
 
 /**
  * Field types, aligned with XLSForm question types so that a config can later
- * be generated from the form definition (Kobo asset content or ODK Central
- * form schema).
+ * be checked against, or generated from, the form definition (Kobo or ODK).
  */
 export type FieldType =
   | 'integer'
@@ -12,9 +11,7 @@ export type FieldType =
   | 'date'
   | 'datetime'
   | 'select_one'
-  | 'select_multiple'
-  // Kobo system values that are arrays or objects (_attachments, _geolocation...)
-  | 'json';
+  | 'select_multiple';
 
 /**
  * Where a field is shown.
@@ -22,9 +19,8 @@ export type FieldType =
  * - report: detailed reports (aggregated per province / commune)
  * - summary: summary report (headline figures)
  * - hidden: stored and validated, never shown
- * - meta: Kobo system fields
  */
-export type Visibility = 'table' | 'report' | 'summary' | 'hidden' | 'meta';
+export type Visibility = 'table' | 'report' | 'summary' | 'hidden';
 
 /** How a field is rolled up across submissions in reports. */
 export type Aggregate = 'sum' | 'none';
@@ -66,8 +62,6 @@ export interface FieldDef<K extends string = string> {
   aggregate?: Aggregate;
   /** Choice values, required for select_one / select_multiple. */
   allowedValues?: string[];
-  /** Set instead of `allowedValues` when the choices come from another list. */
-  allowedValuesFrom?: 'gazetteer';
   constraint?: FieldConstraint;
   /** Translation keys of the choice labels, by choice value. */
   choiceLabelKeys?: Record<string, string>;
@@ -83,16 +77,8 @@ export interface FieldDef<K extends string = string> {
 
 export interface FormConfig<K extends string = string> {
   formType: DisasterType;
-  displayName: string;
-  /** Name of the env var holding the Kobo asset id of the form. */
-  assetIdEnvVar: string;
-  /** Kobo `__version__` values this config has been checked against. */
-  knownVersions: string[];
   sectionOrder: string[];
   /** Title header group of each section's table, e.g. `victimsAffected`. */
   sectionGroups?: Record<string, string>;
   fields: Record<K, FieldDef<K>>;
 }
-
-/** Reads the value at a `koboPath` from a raw submission. */
-export type PathReader = (submission: Record<string, unknown>, koboPath: string) => unknown;

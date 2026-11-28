@@ -59,7 +59,6 @@ describe('flood table layout', () => {
 
   it('keeps sections in sectionOrder when no list is given', () => {
     expect(buildSectionLayouts(floodFormConfig, 'table').map((layout) => layout.section)).toEqual([
-      'common',
       'header',
       ...previousTables.map((table) => table.section),
     ]);

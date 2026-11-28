@@ -1,20 +1,12 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
-import { DROUGHT, FLOOD, INCIDENT } from '../../constants';
-import { koboKeys } from '../../mapping/keys';
-import { buildCommonFields, CommonFieldKey } from '../commonFields';
 import {
-  aggregateSubmissions,
   buildColumnsBySection,
-  buildKeyByKoboPathMap,
   buildKoboPathMap,
   buildTranslationKeys,
-  checkFormVersion,
-  findMissingRequiredFields,
   getFields,
-  mapSubmission,
-  nestedPathReader,
+  getSumKeys,
 } from '../factories';
 import { floodFormConfig } from '../forms/flood.config';
 import { FORM_REGISTRY } from '../index';
@@ -100,18 +92,17 @@ describe('flood config parity with the previous mapping', () => {
     });
   });
 
-  it('has the same koboPath as koboKeys for every common field', () => {
-    Object.entries(koboKeys[FLOOD]).forEach(([key, koboPath]) => {
-      expect([key, pathMap[key as keyof typeof pathMap]]).toEqual([key, koboPath]);
-    });
+  it('declares only FloodDto fields', () => {
+    const configPaths = getFields(floodFormConfig).map((field) => field.koboPath);
+
+    expect(configPaths.filter((path) => !floodDtoPaths.includes(path))).toEqual([]);
   });
 
-  it('declares exactly the fields of FloodDto', () => {
-    expect(
-      getFields(floodFormConfig)
-        .map((field) => field.koboPath)
-        .sort(),
-    ).toEqual([...floodDtoPaths].sort());
+  it('declares every FloodDto field that is not a shared metadata, reporter or location field', () => {
+    const configPaths = getFields(floodFormConfig).map((field) => field.koboPath);
+    const formSpecificDtoPaths = floodDtoPaths.filter((path) => /^g([3-9]|1\d)\//.test(path));
+
+    expect(formSpecificDtoPaths.filter((path) => !configPaths.includes(path))).toEqual([]);
   });
 
   it('marks the same fields as optional as FloodDto', () => {
@@ -120,29 +111,16 @@ describe('flood config parity with the previous mapping', () => {
       (match) => match[1],
     );
 
-    expect(
-      getFields(floodFormConfig)
-        .filter((field) => field.optional)
-        .map((field) => field.koboPath)
-        .sort(),
-    ).toEqual(optionalDtoPaths.sort());
+    getFields(floodFormConfig).forEach((field) => {
+      expect([field.koboPath, field.optional]).toEqual([
+        field.koboPath,
+        optionalDtoPaths.includes(field.koboPath),
+      ]);
+    });
   });
 
   it('reads the FloodDto paths', () => {
     expect(floodDtoPaths.length).toBeGreaterThan(100);
-  });
-});
-
-describe('common fields', () => {
-  it.each([
-    [DROUGHT, { reporter: 'group_ve4vz14', location: 'group_yu9nq00', villageField: 'Village' }],
-    [INCIDENT, { reporter: 'G1', location: 'G2', villageField: 'Village' }],
-  ] as const)('match koboKeys for %s', (formType, groups) => {
-    const common = buildCommonFields(groups);
-
-    Object.entries(koboKeys[formType]).forEach(([key, koboPath]) => {
-      expect([key, common[key as CommonFieldKey].koboPath]).toEqual([key, koboPath]);
-    });
   });
 });
 
@@ -157,53 +135,15 @@ describe('translations', () => {
 });
 
 describe('factories', () => {
-  const submission = {
-    _id: 1,
-    'g2/Province': '12',
-    'g3/g4/TNumDeath': '3',
-    'g18/RicePrice': '1',
-  };
+  it('sums count fields and skips categorical and flood number fields', () => {
+    const sumKeys = getSumKeys(floodFormConfig);
 
-  it('maps flat Kobo submissions to app keys', () => {
-    expect(mapSubmission(floodFormConfig, submission)).toEqual({
-      id: 1,
-      province: '12',
-      NumTDeath: '3',
-      RicePrice: '1',
-    });
-  });
-
-  it('maps nested ODK Central submissions with the same config', () => {
-    const nested = { __id: 'uuid:1', g2: { Province: '12' }, g3: { g4: { TNumDeath: '3' } } };
-
-    expect(mapSubmission(floodFormConfig, nested, nestedPathReader)).toEqual({
-      province: '12',
-      NumTDeath: '3',
-    });
-  });
-
-  it('maps koboPaths back to app keys', () => {
-    expect(buildKeyByKoboPathMap(floodFormConfig)['g3/g5/NumTMising']).toBe('NumTMissing');
-  });
-
-  it('finds missing required fields', () => {
-    const missing = findMissingRequiredFields(floodFormConfig, submission);
-
-    expect(missing).toContain('g1/q_Enum');
-    expect(missing).not.toContain('g2/Province');
-    expect(missing).not.toContain('g3/g4/NumMeDeath');
-  });
-
-  it('sums report fields and skips categorical and flood number fields', () => {
-    const totals = aggregateSubmissions(floodFormConfig, [
-      { NumTDeath: '3', RicePrice: '1', floodN: '4' },
-      { NumTDeath: '2', RicePrice: '2', floodN: '4' },
-      { NumTDeath: undefined },
-    ]);
-
-    expect(totals.NumTDeath).toBe(5);
-    expect(totals).not.toHaveProperty('RicePrice');
-    expect(totals).not.toHaveProperty('floodN');
+    expect(sumKeys).toContain('NumTDeath');
+    expect(sumKeys).toContain('BrolayAff');
+    expect(sumKeys).not.toContain('floodN');
+    expect(sumKeys).not.toContain('RicePrice');
+    expect(sumKeys).not.toContain('threat');
+    expect(sumKeys).not.toContain('other');
   });
 
   it('groups table columns by section in sectionOrder', () => {
@@ -212,13 +152,5 @@ describe('factories', () => {
     expect(sections).toEqual(
       floodFormConfig.sectionOrder.filter((section) => !['security', 'other'].includes(section)),
     );
-  });
-
-  it('checks the Kobo form version', () => {
-    const config = { ...floodFormConfig, knownVersions: ['v1'] };
-
-    expect(checkFormVersion(config, 'v1')).toBe('known');
-    expect(checkFormVersion(config, 'v2')).toBe('unknown');
-    expect(checkFormVersion(config, undefined)).toBe('missing');
   });
 });
