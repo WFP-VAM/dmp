@@ -10,4 +10,4 @@ import {
 const config = floodFormConfig as FormConfig;
 
 export const getFloodTablesMapping = (intl: IntlShape): ConfigTableSettings[] =>
-  getConfigTables(config, 'table', getTableSections(config), intl);
+  getConfigTables(config, 'table', getTableSections(config), { intl });

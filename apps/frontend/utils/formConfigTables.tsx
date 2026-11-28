@@ -57,13 +57,40 @@ const toColumn = (
   });
 };
 
+export interface ConfigTablesOptions {
+  /** Only needed for the labels of select columns. */
+  intl?: IntlShape;
+  /**
+   * Only put the ungrouped columns that come before the first header group
+   * under the table title. Ungrouped columns after a group get no title, as a
+   * header group can only span adjacent columns and the report tables start
+   * with location columns.
+   */
+  titleOnLeadingColumnsOnly?: boolean;
+}
+
+const getTitleRuns = (
+  layout: SectionLayout,
+  { titleOnLeadingColumnsOnly = false }: ConfigTablesOptions,
+) => {
+  const ungroupedRuns = layout.runs.filter(run => run.group === undefined);
+  if (!titleOnLeadingColumnsOnly) {
+    return ungroupedRuns;
+  }
+  const firstGroupIndex = layout.runs.findIndex(run => run.group !== undefined);
+
+  return firstGroupIndex === -1
+    ? ungroupedRuns
+    : layout.runs.slice(0, firstGroupIndex);
+};
+
 const toTableSettings = (
   config: FormConfig,
   layout: SectionLayout,
-  intl?: IntlShape,
+  options: ConfigTablesOptions,
 ): ConfigTableSettings => ({
   columns: (detailed: boolean) =>
-    layout.fields.map(field => toColumn(config, field, detailed, intl)),
+    layout.fields.map(field => toColumn(config, field, detailed, options.intl)),
   columnGroup: layout.runs.flatMap(run =>
     run.group === undefined
       ? []
@@ -77,24 +104,23 @@ const toTableSettings = (
   groupParams: {
     groupId: layout.titleGroup ?? layout.section,
     disaster: config.formType,
-    additionalChildren: layout.runs
-      .filter(run => run.group === undefined)
-      .flatMap(run => run.fields.map(field => ({ field: field.key }))),
+    additionalChildren: getTitleRuns(layout, options).flatMap(run =>
+      run.fields.map(field => ({ field: field.key })),
+    ),
   },
 });
 
 /**
- * One table per section, built from the form config. `intl` is only needed for
- * the labels of select columns.
+ * One table per section, built from the form config.
  */
 export const getConfigTables = (
   config: FormConfig,
   visibility: Visibility,
   sections: string[],
-  intl?: IntlShape,
+  options: ConfigTablesOptions = {},
 ): ConfigTableSettings[] =>
   buildSectionLayouts(config, visibility, sections).map(layout =>
-    toTableSettings(config, layout, intl),
+    toTableSettings(config, layout, options),
   );
 
 /** Sections that have their own table, in display order. */

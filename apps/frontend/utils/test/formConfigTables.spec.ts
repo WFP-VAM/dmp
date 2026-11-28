@@ -17,12 +17,9 @@ const intl = createIntl({
 });
 
 describe('getConfigTables', () => {
-  const tables = getConfigTables(
-    config,
-    'table',
-    getTableSections(config),
+  const tables = getConfigTables(config, 'table', getTableSections(config), {
     intl,
-  );
+  });
 
   it('builds one table per flood section', () => {
     expect(tables.map(table => table.groupParams.groupId)).toEqual([
@@ -78,6 +75,20 @@ describe('getConfigTables', () => {
         { value: '', label: '' },
       ],
     });
+  });
+
+  it('only titles the leading ungrouped columns in the report', () => {
+    const waterNeeds = (table: { groupParams: { groupId: string } }) =>
+      table.groupParams.groupId === 'waterNeeds';
+    const validationTable = tables.find(waterNeeds);
+    const reportTable = floodReportTablesMapping.find(waterNeeds);
+
+    expect(validationTable?.groupParams.additionalChildren).toEqual([
+      { field: 'TimeAceWa' },
+      { field: 'NuFamNoWaEq' },
+      { field: 'NuFamNoLat' },
+    ]);
+    expect(reportTable?.groupParams.additionalChildren).toEqual([]);
   });
 
   it('keeps the report-specific food and threat tables in the report', () => {

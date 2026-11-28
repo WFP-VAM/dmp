@@ -25,6 +25,7 @@ export const floodReportTablesMapping: {
     getTableSections(config).filter(
       section => !REPORT_SPECIFIC_SECTIONS.includes(section),
     ),
+    { titleOnLeadingColumnsOnly: true },
   ),
   ReportFoodNeedsColumnSettings,
   ReportThreatColumnSettings,
