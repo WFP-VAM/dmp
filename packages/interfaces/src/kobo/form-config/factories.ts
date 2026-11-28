@@ -108,9 +108,10 @@ export const aggregateSubmissions = <K extends string>(
 export const buildTranslationKeys = (config: FormConfig): string[] =>
   [
     ...new Set(
-      getFields(config)
-        .map((field) => field.labelKey)
-        .filter((labelKey): labelKey is string => labelKey !== undefined),
+      getFields(config).flatMap((field) => [
+        ...(field.labelKey === undefined ? [] : [field.labelKey]),
+        ...Object.values(field.choiceLabelKeys ?? {}),
+      ]),
     ),
   ].sort();
 

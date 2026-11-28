@@ -1,19 +1,17 @@
 import { GridColDef, GridColumnGroupingModel } from '@mui/x-data-grid';
+import { floodFormConfig, FormConfig } from '@wfp-dmp/interfaces';
 
-import { AgricultureColumnSettings } from 'components/FormValidation/FloodFormValidation/tablesConfig/Agriculture';
-import { EducationNeedsSettings } from 'components/FormValidation/FloodFormValidation/tablesConfig/EducationNeeds';
-import { HealthNeedsColumnSettings } from 'components/FormValidation/FloodFormValidation/tablesConfig/HealthNeeds';
-import { HouseSocialColumnSettings } from 'components/FormValidation/FloodFormValidation/tablesConfig/HouseSocial';
-import { InfrastructureColumnSettings } from 'components/FormValidation/FloodFormValidation/tablesConfig/Infrastructure';
-import { IrrigationColumnSettings } from 'components/FormValidation/FloodFormValidation/tablesConfig/Irrigation';
-import { NumAffected1ColumnSettings } from 'components/FormValidation/FloodFormValidation/tablesConfig/NumAffected-1';
-import { NumAffected2ColumnSettings } from 'components/FormValidation/FloodFormValidation/tablesConfig/NumAffected-2';
-import { ShelterNeedsColumnSettings } from 'components/FormValidation/FloodFormValidation/tablesConfig/ShelterNeeds';
-import { WaterNeedsColumnSettings } from 'components/FormValidation/FloodFormValidation/tablesConfig/WaterNeeds';
+import { getConfigTables, getTableSections } from 'utils/formConfigTables';
 import { ColumnSetupParams } from 'utils/tableFormatting';
 
 import { ReportFoodNeedsColumnSettings } from './tablesConfig/ReportFoodNeeds';
 import { ReportThreatColumnSettings } from './tablesConfig/ReportThreat';
+
+const config = floodFormConfig as FormConfig;
+
+// Food needs and security have report-specific tables: rice price is split per
+// answer and threats are counted per type.
+const REPORT_SPECIFIC_SECTIONS = ['foodNeeds'];
 
 export const floodReportTablesMapping: {
   columns: GridColDef[] | ((detailed: boolean) => GridColDef[]);
@@ -21,16 +19,13 @@ export const floodReportTablesMapping: {
   columnHeaderHeight?: 'large' | 'normal';
   groupParams: ColumnSetupParams;
 }[] = [
-  NumAffected1ColumnSettings,
-  NumAffected2ColumnSettings,
-  HouseSocialColumnSettings,
-  AgricultureColumnSettings,
-  InfrastructureColumnSettings,
-  IrrigationColumnSettings,
-  ShelterNeedsColumnSettings,
-  EducationNeedsSettings,
-  WaterNeedsColumnSettings,
-  HealthNeedsColumnSettings,
+  ...getConfigTables(
+    config,
+    'report',
+    getTableSections(config).filter(
+      section => !REPORT_SPECIFIC_SECTIONS.includes(section),
+    ),
+  ),
   ReportFoodNeedsColumnSettings,
   ReportThreatColumnSettings,
 ];

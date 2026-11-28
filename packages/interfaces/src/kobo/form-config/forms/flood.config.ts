@@ -6,8 +6,8 @@ import { FieldDef, FormConfig } from '../types';
 export type FloodSpecificKey =
   | 'floodN'
   | 'NumVillAff'
-  | 'NumFamAff'
   | 'NumPeoAff'
+  | 'NumFamAff'
   | 'NumFeAff'
   | 'NumTDeath'
   | 'NumMeDeath'
@@ -59,13 +59,13 @@ export type FloodSpecificKey =
   | 'NumWareHDam'
   | 'NumCraftAff'
   | 'NumCraftDam'
+  | 'ToNamAgriAff'
+  | 'NumFarmCroAff'
+  | 'NumFarmPaddyAff'
   | 'FarmAff'
   | 'FarmDam'
-  | 'NumFarmCroAff'
-  | 'ToNamAgriAff'
   | 'SamNabAff'
   | 'SamNabDam'
-  | 'NumFarmPaddyAff'
   | 'PaddyAff'
   | 'PaddyDam'
   | 'CowEva'
@@ -103,8 +103,6 @@ export type FloodSpecificKey =
   | 'LatrineDam'
   | 'RiverBreak'
   | 'RiverBreakLo'
-  | 'BrolayAff'
-  | 'BrolayDam'
   | 'NumFamTent'
   | 'NumPeoTent'
   | 'NumFamBuil'
@@ -133,18 +131,21 @@ export type FloodSpecificKey =
   | 'NumActShop'
   | 'NumNoActShop'
   | 'RicePrice'
+  | 'BrolayAff'
+  | 'BrolayDam'
   | 'threat'
+  | 'other'
   | 'other';
 
 export type FloodFieldKey = CommonFieldKey | FloodSpecificKey;
 
 /**
- * Generated from the previous `mapping/flood.ts`, `FloodDto.ts` and the
- * frontend tables config. Edit by hand from now on; the parity tests in
- * `__tests__/formConfig.spec.ts` check it against the old files until they are
- * removed.
+ * Every flood-specific field, in table column order. `mapping/flood.ts` and the
+ * flood validation and report tables are derived from this object. Initially
+ * generated from the previous mapping, `FloodDto.ts` and the frontend tables
+ * config; the tests in `__tests__` keep it in line with them.
  */
-const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> = {
+export const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> = {
   floodN: {
     key: 'floodN',
     koboPath: 'g2/flood_n',
@@ -166,16 +167,6 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     labelKey: 'table.FLOOD.column.NumVillAff',
     constraint: { min: 0 },
   },
-  NumFamAff: {
-    key: 'NumFamAff',
-    koboPath: 'g3/g3_1/g3_2/NumFamAff',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report', 'summary'],
-    section: 'affected',
-    labelKey: 'table.FLOOD.column.NumFamAff',
-    constraint: { min: 0 },
-  },
   NumPeoAff: {
     key: 'NumPeoAff',
     koboPath: 'g3/g3_1/g3_2/NumPeoAff',
@@ -184,6 +175,19 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report', 'summary'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumPeoAff',
+    group: 'totalAffected',
+    display: { emphasis: true },
+    constraint: { min: 0 },
+  },
+  NumFamAff: {
+    key: 'NumFamAff',
+    koboPath: 'g3/g3_1/g3_2/NumFamAff',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report', 'summary'],
+    section: 'affected',
+    labelKey: 'table.FLOOD.column.NumFamAff',
+    group: 'totalAffected',
     constraint: { min: 0 },
   },
   NumFeAff: {
@@ -194,6 +198,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report', 'summary'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumFeAff',
+    group: 'totalAffected',
     constraint: { min: 0 },
   },
   NumTDeath: {
@@ -204,6 +209,8 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report', 'summary'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumTDeath',
+    group: 'deathToll',
+    display: { emphasis: true },
     constraint: { min: 0 },
   },
   NumMeDeath: {
@@ -214,6 +221,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumMeDeath',
+    group: 'deathToll',
     constraint: { min: 0 },
   },
   NumFeDeath: {
@@ -224,6 +232,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumFeDeath',
+    group: 'deathToll',
     constraint: { min: 0 },
   },
   NumKidDeath: {
@@ -234,6 +243,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumKidDeath',
+    group: 'deathToll',
     constraint: { min: 0 },
   },
   NumOldDeath: {
@@ -244,6 +254,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumOldDeath',
+    group: 'deathToll',
     constraint: { min: 0 },
   },
   NumDisDeath: {
@@ -254,6 +265,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumDisDeath',
+    group: 'deathToll',
     constraint: { min: 0 },
   },
   NumTMissing: {
@@ -264,6 +276,8 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumTMissing',
+    group: 'missing',
+    display: { emphasis: true },
     constraint: { min: 0 },
   },
   NumMeMissing: {
@@ -274,6 +288,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumMeMissing',
+    group: 'missing',
     constraint: { min: 0 },
   },
   NumFeMissing: {
@@ -284,6 +299,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumFeMissing',
+    group: 'missing',
     constraint: { min: 0 },
   },
   NumKidMissing: {
@@ -294,6 +310,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumKidMissing',
+    group: 'missing',
     constraint: { min: 0 },
   },
   NumOldMissing: {
@@ -304,6 +321,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumOldMissing',
+    group: 'missing',
     constraint: { min: 0 },
   },
   NumDisMissing: {
@@ -314,6 +332,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumDisMissing',
+    group: 'missing',
     constraint: { min: 0 },
   },
   NumTInjure: {
@@ -324,6 +343,8 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumTInjure',
+    group: 'injured',
+    display: { emphasis: true },
     constraint: { min: 0 },
   },
   NumMeInjure: {
@@ -334,6 +355,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumMeInjure',
+    group: 'injured',
     constraint: { min: 0 },
   },
   NumFeInjure: {
@@ -344,6 +366,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumFeInjure',
+    group: 'injured',
     constraint: { min: 0 },
   },
   NumKidInjure: {
@@ -354,6 +377,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumKidInjure',
+    group: 'injured',
     constraint: { min: 0 },
   },
   NumOldInjure: {
@@ -364,6 +388,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumOldInjure',
+    group: 'injured',
     constraint: { min: 0 },
   },
   NumDisInjure: {
@@ -374,6 +399,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'affected',
     labelKey: 'table.FLOOD.column.NumDisInjure',
+    group: 'injured',
     constraint: { min: 0 },
   },
   NumFamEva: {
@@ -384,6 +410,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report', 'summary'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumFamEva',
+    group: 'evacuated',
     constraint: { min: 0 },
   },
   NumPeoEva: {
@@ -394,6 +421,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report', 'summary'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumPeoEva',
+    group: 'evacuated',
     constraint: { min: 0 },
   },
   NumMeEva: {
@@ -404,6 +432,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumMeEva',
+    group: 'evacuated',
     constraint: { min: 0 },
   },
   NumFeEva: {
@@ -414,6 +443,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report', 'summary'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumFeEva',
+    group: 'evacuated',
     constraint: { min: 0 },
   },
   NumKidEva: {
@@ -424,6 +454,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumKidEva',
+    group: 'evacuated',
     constraint: { min: 0 },
   },
   NumOldEva: {
@@ -434,6 +465,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumOldEva',
+    group: 'evacuated',
     constraint: { min: 0 },
   },
   NumDisEva: {
@@ -444,6 +476,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumDisEva',
+    group: 'evacuated',
     constraint: { min: 0 },
   },
   NumFamRe: {
@@ -454,6 +487,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumFamRe',
+    group: 'relocated',
     constraint: { min: 0 },
   },
   NumPeoRe: {
@@ -464,6 +498,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumPeoRe',
+    group: 'relocated',
     constraint: { min: 0 },
   },
   NumMeRe: {
@@ -474,6 +509,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumMeRe',
+    group: 'relocated',
     constraint: { min: 0 },
   },
   NumFeRe: {
@@ -484,6 +520,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumFeRe',
+    group: 'relocated',
     constraint: { min: 0 },
   },
   NumKidRe: {
@@ -494,6 +531,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumKidRe',
+    group: 'relocated',
     constraint: { min: 0 },
   },
   NumOldRe: {
@@ -504,6 +542,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumOldRe',
+    group: 'relocated',
     constraint: { min: 0 },
   },
   NumDisRe: {
@@ -514,6 +553,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumDisRe',
+    group: 'relocated',
     constraint: { min: 0 },
   },
   NumSafePla: {
@@ -524,6 +564,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumSafePla',
+    group: 'safeLocation',
     constraint: { min: 0 },
   },
   NumPeoSEC: {
@@ -534,6 +575,8 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'displaced',
     labelKey: 'table.FLOOD.column.NumPeoSEC',
+    group: 'safeLocation',
+    display: { width: 120 },
     constraint: { min: 0 },
   },
   NumHouAff: {
@@ -544,6 +587,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report', 'summary'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumHouAff',
+    group: 'house',
     constraint: { min: 0 },
   },
   NumHouDam: {
@@ -554,6 +598,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumHouDam',
+    group: 'house',
     constraint: { min: 0 },
   },
   NumSchoAff: {
@@ -564,6 +609,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report', 'summary'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumSchoAff',
+    group: 'school',
     constraint: { min: 0 },
   },
   NumSchoDam: {
@@ -574,6 +620,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumSchoDam',
+    group: 'school',
     constraint: { min: 0 },
   },
   NumAffHeal: {
@@ -584,6 +631,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumAffHeal',
+    group: 'hospital',
     constraint: { min: 0 },
   },
   NumDamHeal: {
@@ -594,6 +642,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumDamHeal',
+    group: 'hospital',
     constraint: { min: 0 },
   },
   NumPagoAff: {
@@ -604,6 +653,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumPagoAff',
+    group: 'pagoda',
     constraint: { min: 0 },
   },
   NumPagoDam: {
@@ -614,6 +664,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumPagoDam',
+    group: 'pagoda',
     constraint: { min: 0 },
   },
   NumBuilAff: {
@@ -624,6 +675,8 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumBuilAff',
+    group: 'publicAdmin',
+    display: { width: 88 },
     constraint: { min: 0 },
   },
   NumBuilDam: {
@@ -634,6 +687,8 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumBuilDam',
+    group: 'publicAdmin',
+    display: { width: 88 },
     constraint: { min: 0 },
   },
   NumShopAff: {
@@ -644,6 +699,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumShopAff',
+    group: 'shop',
     constraint: { min: 0 },
   },
   NumShopDam: {
@@ -654,6 +710,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumShopDam',
+    group: 'shop',
     constraint: { min: 0 },
   },
   NumWareHAff: {
@@ -664,6 +721,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumWareHAff',
+    group: 'warehouse',
     constraint: { min: 0 },
   },
   NumWareHDam: {
@@ -674,6 +732,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumWareHDam',
+    group: 'warehouse',
     constraint: { min: 0 },
   },
   NumCraftAff: {
@@ -684,6 +743,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumCraftAff',
+    group: 'workshop',
     constraint: { min: 0 },
   },
   NumCraftDam: {
@@ -694,36 +754,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'housesSocial',
     labelKey: 'table.FLOOD.column.NumCraftDam',
-    constraint: { min: 0 },
-  },
-  FarmAff: {
-    key: 'FarmAff',
-    koboPath: 'g11/Crop/FarmAff',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'agriculture',
-    labelKey: 'table.FLOOD.column.FarmAff',
-    constraint: { min: 0 },
-  },
-  FarmDam: {
-    key: 'FarmDam',
-    koboPath: 'g11/Crop/FarmDam',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'agriculture',
-    labelKey: 'table.FLOOD.column.FarmDam',
-    constraint: { min: 0 },
-  },
-  NumFarmCroAff: {
-    key: 'NumFarmCroAff',
-    koboPath: 'g11/NumFarmCroAff',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'agriculture',
-    labelKey: 'table.FLOOD.column.NumFarmCroAff',
+    group: 'workshop',
     constraint: { min: 0 },
   },
   ToNamAgriAff: {
@@ -734,26 +765,20 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'agriculture',
     labelKey: 'table.FLOOD.column.ToNamAgriAff',
+    group: 'families',
+    display: { width: 88 },
     constraint: { min: 0 },
   },
-  SamNabAff: {
-    key: 'SamNabAff',
-    koboPath: 'g11/g11_2/SamNabAff',
+  NumFarmCroAff: {
+    key: 'NumFarmCroAff',
+    koboPath: 'g11/NumFarmCroAff',
     type: 'integer',
     optional: true,
-    visibility: ['table', 'report', 'summary'],
+    visibility: ['table', 'report'],
     section: 'agriculture',
-    labelKey: 'table.FLOOD.column.SamNabAff',
-    constraint: { min: 0 },
-  },
-  SamNabDam: {
-    key: 'SamNabDam',
-    koboPath: 'g11/g11_2/SamNabDam',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report', 'summary'],
-    section: 'agriculture',
-    labelKey: 'table.FLOOD.column.SamNabDam',
+    labelKey: 'table.FLOOD.column.NumFarmCroAff',
+    group: 'families',
+    display: { width: 104 },
     constraint: { min: 0 },
   },
   NumFarmPaddyAff: {
@@ -764,6 +789,54 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'agriculture',
     labelKey: 'table.FLOOD.column.NumFarmPaddyAff',
+    group: 'families',
+    display: { width: 88 },
+    constraint: { min: 0 },
+  },
+  FarmAff: {
+    key: 'FarmAff',
+    koboPath: 'g11/Crop/FarmAff',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'agriculture',
+    labelKey: 'table.FLOOD.column.FarmAff',
+    group: 'plantation',
+    display: { width: 88 },
+    constraint: { min: 0 },
+  },
+  FarmDam: {
+    key: 'FarmDam',
+    koboPath: 'g11/Crop/FarmDam',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'agriculture',
+    labelKey: 'table.FLOOD.column.FarmDam',
+    group: 'plantation',
+    display: { width: 88 },
+    constraint: { min: 0 },
+  },
+  SamNabAff: {
+    key: 'SamNabAff',
+    koboPath: 'g11/g11_2/SamNabAff',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report', 'summary'],
+    section: 'agriculture',
+    labelKey: 'table.FLOOD.column.SamNabAff',
+    group: 'seedling',
+    constraint: { min: 0 },
+  },
+  SamNabDam: {
+    key: 'SamNabDam',
+    koboPath: 'g11/g11_2/SamNabDam',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report', 'summary'],
+    section: 'agriculture',
+    labelKey: 'table.FLOOD.column.SamNabDam',
+    group: 'seedling',
     constraint: { min: 0 },
   },
   PaddyAff: {
@@ -774,6 +847,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report', 'summary'],
     section: 'agriculture',
     labelKey: 'table.FLOOD.column.PaddyAff',
+    group: 'transplanting',
     constraint: { min: 0 },
   },
   PaddyDam: {
@@ -784,6 +858,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report', 'summary'],
     section: 'agriculture',
     labelKey: 'table.FLOOD.column.PaddyDam',
+    group: 'transplanting',
     constraint: { min: 0 },
   },
   CowEva: {
@@ -794,6 +869,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'agriculture',
     labelKey: 'table.FLOOD.column.CowEva',
+    group: 'cow',
     constraint: { min: 0 },
   },
   CowDeath: {
@@ -804,6 +880,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'agriculture',
     labelKey: 'table.FLOOD.column.CowDeath',
+    group: 'cow',
     constraint: { min: 0 },
   },
   CowMissing: {
@@ -814,6 +891,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'agriculture',
     labelKey: 'table.FLOOD.column.CowMissing',
+    group: 'cow',
     constraint: { min: 0 },
   },
   PigEva: {
@@ -824,6 +902,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'agriculture',
     labelKey: 'table.FLOOD.column.PigEva',
+    group: 'pig',
     constraint: { min: 0 },
   },
   PigDeath: {
@@ -834,6 +913,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'agriculture',
     labelKey: 'table.FLOOD.column.PigDeath',
+    group: 'pig',
     constraint: { min: 0 },
   },
   PigMissing: {
@@ -844,6 +924,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'agriculture',
     labelKey: 'table.FLOOD.column.PigMissing',
+    group: 'pig',
     constraint: { min: 0 },
   },
   BirdEva: {
@@ -854,6 +935,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'agriculture',
     labelKey: 'table.FLOOD.column.BirdEva',
+    group: 'bird',
     constraint: { min: 0 },
   },
   BirdDeath: {
@@ -864,6 +946,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'agriculture',
     labelKey: 'table.FLOOD.column.BirdDeath',
+    group: 'bird',
     constraint: { min: 0 },
   },
   BirdMissing: {
@@ -874,6 +957,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'agriculture',
     labelKey: 'table.FLOOD.column.BirdMissing',
+    group: 'bird',
     constraint: { min: 0 },
   },
   RubberRoAff: {
@@ -884,6 +968,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report', 'summary'],
     section: 'infrastructure',
     labelKey: 'table.FLOOD.column.RubberRoAff',
+    group: 'rubberRoad',
     constraint: { min: 0 },
   },
   RubberRoDam: {
@@ -894,6 +979,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'infrastructure',
     labelKey: 'table.FLOOD.column.RubberRoDam',
+    group: 'rubberRoad',
     constraint: { min: 0 },
   },
   ConcretAff: {
@@ -904,6 +990,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report', 'summary'],
     section: 'infrastructure',
     labelKey: 'table.FLOOD.column.ConcretAff',
+    group: 'concretRoad',
     constraint: { min: 0 },
   },
   ConcretDam: {
@@ -914,6 +1001,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'infrastructure',
     labelKey: 'table.FLOOD.column.ConcretDam',
+    group: 'concretRoad',
     constraint: { min: 0 },
   },
   RuralRoAff: {
@@ -924,6 +1012,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report', 'summary'],
     section: 'infrastructure',
     labelKey: 'table.FLOOD.column.RuralRoAff',
+    group: 'ruralRoad',
     constraint: { min: 0 },
   },
   RuralRoDam: {
@@ -934,6 +1023,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'infrastructure',
     labelKey: 'table.FLOOD.column.RuralRoDam',
+    group: 'ruralRoad',
     constraint: { min: 0 },
   },
   BridgeAff: {
@@ -944,6 +1034,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report', 'summary'],
     section: 'infrastructure',
     labelKey: 'table.FLOOD.column.BridgeAff',
+    group: 'bridge',
     constraint: { min: 0 },
   },
   BridgeDam: {
@@ -954,6 +1045,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'infrastructure',
     labelKey: 'table.FLOOD.column.BridgeDam',
+    group: 'bridge',
     constraint: { min: 0 },
   },
   BeleBridAff: {
@@ -964,6 +1056,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'infrastructure',
     labelKey: 'table.FLOOD.column.BeleBridAff',
+    group: 'woodenBridge',
     constraint: { min: 0 },
   },
   BeleBridDam: {
@@ -974,6 +1067,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'infrastructure',
     labelKey: 'table.FLOOD.column.BeleBridDam',
+    group: 'woodenBridge',
     constraint: { min: 0 },
   },
   DrainageAff: {
@@ -984,6 +1078,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'infrastructure',
     labelKey: 'table.FLOOD.column.DrainageAff',
+    group: 'drainage',
     constraint: { min: 0 },
   },
   DrainageDam: {
@@ -994,6 +1089,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'infrastructure',
     labelKey: 'table.FLOOD.column.DrainageDam',
+    group: 'drainage',
     constraint: { min: 0 },
   },
   DamAff: {
@@ -1004,6 +1100,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'irrigation',
     labelKey: 'table.FLOOD.column.DamAff',
+    group: 'dam',
     constraint: { min: 0 },
   },
   DamDamaged: {
@@ -1014,6 +1111,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'irrigation',
     labelKey: 'table.FLOOD.column.DamDamaged',
+    group: 'dam',
     constraint: { min: 0 },
   },
   WatGateAff: {
@@ -1024,6 +1122,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'irrigation',
     labelKey: 'table.FLOOD.column.WatGateAff',
+    group: 'waterGate',
     constraint: { min: 0 },
   },
   WatGateDam: {
@@ -1034,6 +1133,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'irrigation',
     labelKey: 'table.FLOOD.column.WatGateDam',
+    group: 'waterGate',
     constraint: { min: 0 },
   },
   PlumWelAff: {
@@ -1044,6 +1144,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'irrigation',
     labelKey: 'table.FLOOD.column.PlumWelAff',
+    group: 'PumpWell',
     constraint: { min: 0 },
   },
   PlumWelDam: {
@@ -1054,6 +1155,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'irrigation',
     labelKey: 'table.FLOOD.column.PlumWelDam',
+    group: 'PumpWell',
     constraint: { min: 0 },
   },
   DigWellAff: {
@@ -1064,6 +1166,8 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'irrigation',
     labelKey: 'table.FLOOD.column.DigWellAff',
+    group: 'digWell',
+    display: { width: 88 },
     constraint: { min: 0 },
   },
   DigWellDam: {
@@ -1074,6 +1178,8 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'irrigation',
     labelKey: 'table.FLOOD.column.DigWellDam',
+    group: 'digWell',
+    display: { width: 88 },
     constraint: { min: 0 },
   },
   PondAff: {
@@ -1084,6 +1190,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'irrigation',
     labelKey: 'table.FLOOD.column.PondAff',
+    group: 'pond',
     constraint: { min: 0 },
   },
   PondDam: {
@@ -1094,6 +1201,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'irrigation',
     labelKey: 'table.FLOOD.column.PondDam',
+    group: 'pond',
     constraint: { min: 0 },
   },
   LatrineAff: {
@@ -1104,6 +1212,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'irrigation',
     labelKey: 'table.FLOOD.column.LatrineAff',
+    group: 'latrine',
     constraint: { min: 0 },
   },
   LatrineDam: {
@@ -1114,6 +1223,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'irrigation',
     labelKey: 'table.FLOOD.column.LatrineDam',
+    group: 'latrine',
     constraint: { min: 0 },
   },
   RiverBreak: {
@@ -1124,6 +1234,7 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'irrigation',
     labelKey: 'table.FLOOD.column.RiverBreak',
+    group: 'riverBank',
     constraint: { min: 0 },
   },
   RiverBreakLo: {
@@ -1134,7 +1245,338 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     visibility: ['table', 'report'],
     section: 'irrigation',
     labelKey: 'table.FLOOD.column.RiverBreakLo',
+    group: 'riverBank',
     constraint: { min: 0 },
+  },
+  NumFamTent: {
+    key: 'NumFamTent',
+    koboPath: 'g14/g14_1/NumFamTent',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'shelterNeeds',
+    labelKey: 'table.FLOOD.column.NumFamTent',
+    group: 'shelterTent',
+    display: { width: 150 },
+    constraint: { min: 0 },
+  },
+  NumPeoTent: {
+    key: 'NumPeoTent',
+    koboPath: 'g14/g14_1/NumPeoTent',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'shelterNeeds',
+    labelKey: 'table.FLOOD.column.NumPeoTent',
+    group: 'shelterTent',
+    display: { width: 150 },
+    constraint: { min: 0 },
+  },
+  NumFamBuil: {
+    key: 'NumFamBuil',
+    koboPath: 'g14/g14_2/NumFamBuil',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'shelterNeeds',
+    labelKey: 'table.FLOOD.column.NumFamBuil',
+    group: 'shelterBuilding',
+    display: { width: 150 },
+    constraint: { min: 0 },
+  },
+  NumPeoBuil: {
+    key: 'NumPeoBuil',
+    koboPath: 'g14/g14_2/NumPeoBuil',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'shelterNeeds',
+    labelKey: 'table.FLOOD.column.NumPeoBuil',
+    group: 'shelterBuilding',
+    display: { width: 150 },
+    constraint: { min: 0 },
+  },
+  NumFamRela: {
+    key: 'NumFamRela',
+    koboPath: 'g14/g14_3/NumFamRela',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'shelterNeeds',
+    labelKey: 'table.FLOOD.column.NumFamRela',
+    group: 'shelterRelatives',
+    display: { width: 150 },
+    constraint: { min: 0 },
+  },
+  NumPeoRela: {
+    key: 'NumPeoRela',
+    koboPath: 'g14/g14_3/NumPeoRela',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'shelterNeeds',
+    labelKey: 'table.FLOOD.column.NumPeoRela',
+    group: 'shelterRelatives',
+    display: { width: 150 },
+    constraint: { min: 0 },
+  },
+  NumTemSch: {
+    key: 'NumTemSch',
+    koboPath: 'g15/g15_1/NumTemSch',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'educationNeeds',
+    labelKey: 'table.FLOOD.column.NumTemSch',
+    group: 'schoolStop',
+    display: { width: 150 },
+    constraint: { min: 0 },
+  },
+  StuAcTemSch: {
+    key: 'StuAcTemSch',
+    koboPath: 'g15/g15_1/StuAcTemSch',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'educationNeeds',
+    labelKey: 'table.FLOOD.column.StuAcTemSch',
+    group: 'schoolStop',
+    display: { width: 150 },
+    constraint: { min: 0 },
+  },
+  SchUseSafe: {
+    key: 'SchUseSafe',
+    koboPath: 'g15/g15_2/SchUseSafe',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'educationNeeds',
+    labelKey: 'table.FLOOD.column.SchUseSafe',
+    group: 'schoolNeeded',
+    display: { width: 150 },
+    constraint: { min: 0 },
+  },
+  NumStu: {
+    key: 'NumStu',
+    koboPath: 'g15/g15_2/NumStu',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'educationNeeds',
+    labelKey: 'table.FLOOD.column.NumStu',
+    group: 'schoolNeeded',
+    display: { width: 150 },
+    constraint: { min: 0 },
+  },
+  NumSchStop: {
+    key: 'NumSchStop',
+    koboPath: 'g15/g15_3/NumSchStop',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'educationNeeds',
+    labelKey: 'table.FLOOD.column.NumSchStop',
+    group: 'schoolShelter',
+    display: { width: 150 },
+    constraint: { min: 0 },
+  },
+  NumStuNoCla: {
+    key: 'NumStuNoCla',
+    koboPath: 'g15/g15_3/NumStuNoCla',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'educationNeeds',
+    labelKey: 'table.FLOOD.column.NumStuNoCla',
+    group: 'schoolShelter',
+    display: { width: 150 },
+    constraint: { min: 0 },
+  },
+  NumFamNoWa: {
+    key: 'NumFamNoWa',
+    koboPath: 'g16_1/g16_1_001/NumFamNoWa',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'waterNeeds',
+    labelKey: 'table.FLOOD.column.NumFamNoWa',
+    group: 'noWater',
+    display: { width: 200 },
+    constraint: { min: 0 },
+  },
+  NumPeoNoWa: {
+    key: 'NumPeoNoWa',
+    koboPath: 'g16_1/g16_1_001/NumPeoNoWa',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'waterNeeds',
+    labelKey: 'table.FLOOD.column.NumPeoNoWa',
+    group: 'noWater',
+    display: { width: 200 },
+    constraint: { min: 0 },
+  },
+  TimeAceWa: {
+    key: 'TimeAceWa',
+    koboPath: 'g16_1/g16_1_001/TimeAceWa',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'waterNeeds',
+    labelKey: 'table.FLOOD.column.TimeAceWa',
+    display: { width: 216 },
+    constraint: { min: 0 },
+  },
+  NuFamNoWaEq: {
+    key: 'NuFamNoWaEq',
+    koboPath: 'g16_1/g16_1_001/NuFamNoWaEq',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'waterNeeds',
+    labelKey: 'table.FLOOD.column.NuFamNoWaEq',
+    display: { width: 216 },
+    constraint: { min: 0 },
+  },
+  NuFamNoLat: {
+    key: 'NuFamNoLat',
+    koboPath: 'g16_1/g16_1_001/NuFamNoLat',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'waterNeeds',
+    labelKey: 'table.FLOOD.column.NuFamNoLat',
+    display: { width: 216 },
+    constraint: { min: 0 },
+  },
+  NonActingH: {
+    key: 'NonActingH',
+    koboPath: 'g17/g17_1/NonActingH',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'healthNeeds',
+    labelKey: 'table.FLOOD.column.NonActingH',
+    display: { width: 200 },
+    constraint: { min: 0 },
+  },
+  PeoCanAceH: {
+    key: 'PeoCanAceH',
+    koboPath: 'g17/g17_1/PeoCanAceH',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'healthNeeds',
+    labelKey: 'table.FLOOD.column.PeoCanAceH',
+    display: { width: 200 },
+    constraint: { min: 0 },
+  },
+  NumDoctor: {
+    key: 'NumDoctor',
+    koboPath: 'g17/g17_1/NumDoctor',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'healthNeeds',
+    labelKey: 'table.FLOOD.column.NumDoctor',
+    display: { width: 200 },
+    constraint: { min: 0 },
+  },
+  NumNurse: {
+    key: 'NumNurse',
+    koboPath: 'g17/g17_1/NumNurse',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'healthNeeds',
+    labelKey: 'table.FLOOD.column.NumNurse',
+    display: { width: 200 },
+    constraint: { min: 0 },
+  },
+  NumStaff: {
+    key: 'NumStaff',
+    koboPath: 'g17/g17_1/NumStaff',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'healthNeeds',
+    labelKey: 'table.FLOOD.column.NumStaff',
+    display: { width: 200 },
+    constraint: { min: 0 },
+  },
+  NumFamNoFod: {
+    key: 'NumFamNoFod',
+    koboPath: 'g18/g18_1/NumFamNoFod',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'foodNeeds',
+    labelKey: 'table.FLOOD.column.NumFamNoFod',
+    group: 'foodPeople',
+    display: { width: 200 },
+    constraint: { min: 0 },
+  },
+  NumPeoNoFod: {
+    key: 'NumPeoNoFod',
+    koboPath: 'g18/g18_1/NumPeoNoFod',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'foodNeeds',
+    labelKey: 'table.FLOOD.column.NumPeoNoFod',
+    group: 'foodPeople',
+    display: { width: 200 },
+    constraint: { min: 0 },
+  },
+  FamNoFod7d: {
+    key: 'FamNoFod7d',
+    koboPath: 'g18/FamNoFod7d',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'foodNeeds',
+    labelKey: 'table.FLOOD.column.FamNoFod7d',
+    display: { width: 200 },
+    constraint: { min: 0 },
+  },
+  NumActShop: {
+    key: 'NumActShop',
+    koboPath: 'g18/g18_2/NumActShop',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'foodNeeds',
+    labelKey: 'table.FLOOD.column.NumActShop',
+    group: 'foodMarket',
+    display: { width: 200 },
+    constraint: { min: 0 },
+  },
+  NumNoActShop: {
+    key: 'NumNoActShop',
+    koboPath: 'g18/g18_2/NumNoActShop',
+    type: 'integer',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'foodNeeds',
+    labelKey: 'table.FLOOD.column.NumNoActShop',
+    group: 'foodMarket',
+    display: { width: 200 },
+    constraint: { min: 0 },
+  },
+  RicePrice: {
+    key: 'RicePrice',
+    koboPath: 'g18/RicePrice',
+    type: 'select_one',
+    optional: true,
+    visibility: ['table', 'report'],
+    section: 'foodNeeds',
+    labelKey: 'table.FLOOD.column.RicePrice',
+    display: { width: 200 },
+    choiceLabelKeys: {
+      '1': 'table.FLOOD.dropdowns.RicePriceUp',
+      '2': 'table.FLOOD.dropdowns.RicePriceStable',
+    },
+    allowedValues: ['1', '2'],
   },
   BrolayAff: {
     key: 'BrolayAff',
@@ -1155,286 +1597,6 @@ const floodSpecificFields: Record<FloodSpecificKey, FieldDef<FloodSpecificKey>> 
     section: 'other',
     constraint: { min: 0 },
     note: 'Not used.',
-  },
-  NumFamTent: {
-    key: 'NumFamTent',
-    koboPath: 'g14/g14_1/NumFamTent',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'shelterNeeds',
-    labelKey: 'table.FLOOD.column.NumFamTent',
-    constraint: { min: 0 },
-  },
-  NumPeoTent: {
-    key: 'NumPeoTent',
-    koboPath: 'g14/g14_1/NumPeoTent',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'shelterNeeds',
-    labelKey: 'table.FLOOD.column.NumPeoTent',
-    constraint: { min: 0 },
-  },
-  NumFamBuil: {
-    key: 'NumFamBuil',
-    koboPath: 'g14/g14_2/NumFamBuil',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'shelterNeeds',
-    labelKey: 'table.FLOOD.column.NumFamBuil',
-    constraint: { min: 0 },
-  },
-  NumPeoBuil: {
-    key: 'NumPeoBuil',
-    koboPath: 'g14/g14_2/NumPeoBuil',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'shelterNeeds',
-    labelKey: 'table.FLOOD.column.NumPeoBuil',
-    constraint: { min: 0 },
-  },
-  NumFamRela: {
-    key: 'NumFamRela',
-    koboPath: 'g14/g14_3/NumFamRela',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'shelterNeeds',
-    labelKey: 'table.FLOOD.column.NumFamRela',
-    constraint: { min: 0 },
-  },
-  NumPeoRela: {
-    key: 'NumPeoRela',
-    koboPath: 'g14/g14_3/NumPeoRela',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'shelterNeeds',
-    labelKey: 'table.FLOOD.column.NumPeoRela',
-    constraint: { min: 0 },
-  },
-  NumTemSch: {
-    key: 'NumTemSch',
-    koboPath: 'g15/g15_1/NumTemSch',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'educationNeeds',
-    labelKey: 'table.FLOOD.column.NumTemSch',
-    constraint: { min: 0 },
-  },
-  StuAcTemSch: {
-    key: 'StuAcTemSch',
-    koboPath: 'g15/g15_1/StuAcTemSch',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'educationNeeds',
-    labelKey: 'table.FLOOD.column.StuAcTemSch',
-    constraint: { min: 0 },
-  },
-  SchUseSafe: {
-    key: 'SchUseSafe',
-    koboPath: 'g15/g15_2/SchUseSafe',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'educationNeeds',
-    labelKey: 'table.FLOOD.column.SchUseSafe',
-    constraint: { min: 0 },
-  },
-  NumStu: {
-    key: 'NumStu',
-    koboPath: 'g15/g15_2/NumStu',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'educationNeeds',
-    labelKey: 'table.FLOOD.column.NumStu',
-    constraint: { min: 0 },
-  },
-  NumSchStop: {
-    key: 'NumSchStop',
-    koboPath: 'g15/g15_3/NumSchStop',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'educationNeeds',
-    labelKey: 'table.FLOOD.column.NumSchStop',
-    constraint: { min: 0 },
-  },
-  NumStuNoCla: {
-    key: 'NumStuNoCla',
-    koboPath: 'g15/g15_3/NumStuNoCla',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'educationNeeds',
-    labelKey: 'table.FLOOD.column.NumStuNoCla',
-    constraint: { min: 0 },
-  },
-  NumFamNoWa: {
-    key: 'NumFamNoWa',
-    koboPath: 'g16_1/g16_1_001/NumFamNoWa',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'waterNeeds',
-    labelKey: 'table.FLOOD.column.NumFamNoWa',
-    constraint: { min: 0 },
-  },
-  NumPeoNoWa: {
-    key: 'NumPeoNoWa',
-    koboPath: 'g16_1/g16_1_001/NumPeoNoWa',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'waterNeeds',
-    labelKey: 'table.FLOOD.column.NumPeoNoWa',
-    constraint: { min: 0 },
-  },
-  TimeAceWa: {
-    key: 'TimeAceWa',
-    koboPath: 'g16_1/g16_1_001/TimeAceWa',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'waterNeeds',
-    labelKey: 'table.FLOOD.column.TimeAceWa',
-    constraint: { min: 0 },
-  },
-  NuFamNoWaEq: {
-    key: 'NuFamNoWaEq',
-    koboPath: 'g16_1/g16_1_001/NuFamNoWaEq',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'waterNeeds',
-    labelKey: 'table.FLOOD.column.NuFamNoWaEq',
-    constraint: { min: 0 },
-  },
-  NuFamNoLat: {
-    key: 'NuFamNoLat',
-    koboPath: 'g16_1/g16_1_001/NuFamNoLat',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'waterNeeds',
-    labelKey: 'table.FLOOD.column.NuFamNoLat',
-    constraint: { min: 0 },
-  },
-  NonActingH: {
-    key: 'NonActingH',
-    koboPath: 'g17/g17_1/NonActingH',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'healthNeeds',
-    labelKey: 'table.FLOOD.column.NonActingH',
-    constraint: { min: 0 },
-  },
-  PeoCanAceH: {
-    key: 'PeoCanAceH',
-    koboPath: 'g17/g17_1/PeoCanAceH',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'healthNeeds',
-    labelKey: 'table.FLOOD.column.PeoCanAceH',
-    constraint: { min: 0 },
-  },
-  NumDoctor: {
-    key: 'NumDoctor',
-    koboPath: 'g17/g17_1/NumDoctor',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'healthNeeds',
-    labelKey: 'table.FLOOD.column.NumDoctor',
-    constraint: { min: 0 },
-  },
-  NumNurse: {
-    key: 'NumNurse',
-    koboPath: 'g17/g17_1/NumNurse',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'healthNeeds',
-    labelKey: 'table.FLOOD.column.NumNurse',
-    constraint: { min: 0 },
-  },
-  NumStaff: {
-    key: 'NumStaff',
-    koboPath: 'g17/g17_1/NumStaff',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'healthNeeds',
-    labelKey: 'table.FLOOD.column.NumStaff',
-    constraint: { min: 0 },
-  },
-  NumFamNoFod: {
-    key: 'NumFamNoFod',
-    koboPath: 'g18/g18_1/NumFamNoFod',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'foodNeeds',
-    labelKey: 'table.FLOOD.column.NumFamNoFod',
-    constraint: { min: 0 },
-  },
-  NumPeoNoFod: {
-    key: 'NumPeoNoFod',
-    koboPath: 'g18/g18_1/NumPeoNoFod',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'foodNeeds',
-    labelKey: 'table.FLOOD.column.NumPeoNoFod',
-    constraint: { min: 0 },
-  },
-  FamNoFod7d: {
-    key: 'FamNoFod7d',
-    koboPath: 'g18/FamNoFod7d',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'foodNeeds',
-    labelKey: 'table.FLOOD.column.FamNoFod7d',
-    constraint: { min: 0 },
-  },
-  NumActShop: {
-    key: 'NumActShop',
-    koboPath: 'g18/g18_2/NumActShop',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'foodNeeds',
-    labelKey: 'table.FLOOD.column.NumActShop',
-    constraint: { min: 0 },
-  },
-  NumNoActShop: {
-    key: 'NumNoActShop',
-    koboPath: 'g18/g18_2/NumNoActShop',
-    type: 'integer',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'foodNeeds',
-    labelKey: 'table.FLOOD.column.NumNoActShop',
-    constraint: { min: 0 },
-  },
-  RicePrice: {
-    key: 'RicePrice',
-    koboPath: 'g18/RicePrice',
-    type: 'select_one',
-    optional: true,
-    visibility: ['table', 'report'],
-    section: 'foodNeeds',
-    labelKey: 'table.FLOOD.column.RicePrice',
-    allowedValues: ['1', '2'],
   },
   threat: {
     key: 'threat',
@@ -1480,6 +1642,19 @@ export const floodFormConfig: FormConfig<FloodFieldKey> = {
     'security',
     'other',
   ],
+  sectionGroups: {
+    affected: 'victimsAffected',
+    displaced: 'victimsAffected',
+    housesSocial: 'houseSocial',
+    agriculture: 'agriculture',
+    infrastructure: 'infrastructure',
+    irrigation: 'irrigation',
+    shelterNeeds: 'shelterNeeds',
+    educationNeeds: 'educationNeeds',
+    waterNeeds: 'waterNeeds',
+    healthNeeds: 'healthNeeds',
+    foodNeeds: 'foodNeeds',
+  },
   fields: {
     ...buildCommonFields({ reporter: 'g1', location: 'g2', villageField: 'village' }),
     ...floodSpecificFields,

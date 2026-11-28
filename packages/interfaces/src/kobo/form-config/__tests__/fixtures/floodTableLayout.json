@@ -1,0 +1,728 @@
+[
+  {
+    "section": "affected",
+    "titleGroup": "victimsAffected",
+    "runs": [
+      {
+        "columns": [
+          {
+            "field": "NumVillAff"
+          }
+        ]
+      },
+      {
+        "group": "totalAffected",
+        "columns": [
+          {
+            "field": "NumPeoAff",
+            "emphasis": true
+          },
+          {
+            "field": "NumFamAff"
+          },
+          {
+            "field": "NumFeAff"
+          }
+        ]
+      },
+      {
+        "group": "deathToll",
+        "columns": [
+          {
+            "field": "NumTDeath",
+            "emphasis": true
+          },
+          {
+            "field": "NumMeDeath"
+          },
+          {
+            "field": "NumFeDeath"
+          },
+          {
+            "field": "NumKidDeath"
+          },
+          {
+            "field": "NumOldDeath"
+          },
+          {
+            "field": "NumDisDeath"
+          }
+        ]
+      },
+      {
+        "group": "missing",
+        "columns": [
+          {
+            "field": "NumTMissing",
+            "emphasis": true
+          },
+          {
+            "field": "NumMeMissing"
+          },
+          {
+            "field": "NumFeMissing"
+          },
+          {
+            "field": "NumKidMissing"
+          },
+          {
+            "field": "NumOldMissing"
+          },
+          {
+            "field": "NumDisMissing"
+          }
+        ]
+      },
+      {
+        "group": "injured",
+        "columns": [
+          {
+            "field": "NumTInjure",
+            "emphasis": true
+          },
+          {
+            "field": "NumMeInjure"
+          },
+          {
+            "field": "NumFeInjure"
+          },
+          {
+            "field": "NumKidInjure"
+          },
+          {
+            "field": "NumOldInjure"
+          },
+          {
+            "field": "NumDisInjure"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "displaced",
+    "titleGroup": "victimsAffected",
+    "runs": [
+      {
+        "group": "evacuated",
+        "columns": [
+          {
+            "field": "NumFamEva"
+          },
+          {
+            "field": "NumPeoEva"
+          },
+          {
+            "field": "NumMeEva"
+          },
+          {
+            "field": "NumFeEva"
+          },
+          {
+            "field": "NumKidEva"
+          },
+          {
+            "field": "NumOldEva"
+          },
+          {
+            "field": "NumDisEva"
+          }
+        ]
+      },
+      {
+        "group": "relocated",
+        "columns": [
+          {
+            "field": "NumFamRe"
+          },
+          {
+            "field": "NumPeoRe"
+          },
+          {
+            "field": "NumMeRe"
+          },
+          {
+            "field": "NumFeRe"
+          },
+          {
+            "field": "NumKidRe"
+          },
+          {
+            "field": "NumOldRe"
+          },
+          {
+            "field": "NumDisRe"
+          }
+        ]
+      },
+      {
+        "group": "safeLocation",
+        "columns": [
+          {
+            "field": "NumSafePla"
+          },
+          {
+            "field": "NumPeoSEC",
+            "width": 120
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "housesSocial",
+    "titleGroup": "houseSocial",
+    "runs": [
+      {
+        "group": "house",
+        "columns": [
+          {
+            "field": "NumHouAff"
+          },
+          {
+            "field": "NumHouDam"
+          }
+        ]
+      },
+      {
+        "group": "school",
+        "columns": [
+          {
+            "field": "NumSchoAff"
+          },
+          {
+            "field": "NumSchoDam"
+          }
+        ]
+      },
+      {
+        "group": "hospital",
+        "columns": [
+          {
+            "field": "NumAffHeal"
+          },
+          {
+            "field": "NumDamHeal"
+          }
+        ]
+      },
+      {
+        "group": "pagoda",
+        "columns": [
+          {
+            "field": "NumPagoAff"
+          },
+          {
+            "field": "NumPagoDam"
+          }
+        ]
+      },
+      {
+        "group": "publicAdmin",
+        "columns": [
+          {
+            "field": "NumBuilAff",
+            "width": 88
+          },
+          {
+            "field": "NumBuilDam",
+            "width": 88
+          }
+        ]
+      },
+      {
+        "group": "shop",
+        "columns": [
+          {
+            "field": "NumShopAff"
+          },
+          {
+            "field": "NumShopDam"
+          }
+        ]
+      },
+      {
+        "group": "warehouse",
+        "columns": [
+          {
+            "field": "NumWareHAff"
+          },
+          {
+            "field": "NumWareHDam"
+          }
+        ]
+      },
+      {
+        "group": "workshop",
+        "columns": [
+          {
+            "field": "NumCraftAff"
+          },
+          {
+            "field": "NumCraftDam"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "agriculture",
+    "titleGroup": "agriculture",
+    "runs": [
+      {
+        "group": "families",
+        "columns": [
+          {
+            "field": "ToNamAgriAff",
+            "width": 88
+          },
+          {
+            "field": "NumFarmCroAff",
+            "width": 104
+          },
+          {
+            "field": "NumFarmPaddyAff",
+            "width": 88
+          }
+        ]
+      },
+      {
+        "group": "plantation",
+        "columns": [
+          {
+            "field": "FarmAff",
+            "width": 88
+          },
+          {
+            "field": "FarmDam",
+            "width": 88
+          }
+        ]
+      },
+      {
+        "group": "seedling",
+        "columns": [
+          {
+            "field": "SamNabAff"
+          },
+          {
+            "field": "SamNabDam"
+          }
+        ]
+      },
+      {
+        "group": "transplanting",
+        "columns": [
+          {
+            "field": "PaddyAff"
+          },
+          {
+            "field": "PaddyDam"
+          }
+        ]
+      },
+      {
+        "group": "cow",
+        "columns": [
+          {
+            "field": "CowEva"
+          },
+          {
+            "field": "CowDeath"
+          },
+          {
+            "field": "CowMissing"
+          }
+        ]
+      },
+      {
+        "group": "pig",
+        "columns": [
+          {
+            "field": "PigEva"
+          },
+          {
+            "field": "PigDeath"
+          },
+          {
+            "field": "PigMissing"
+          }
+        ]
+      },
+      {
+        "group": "bird",
+        "columns": [
+          {
+            "field": "BirdEva"
+          },
+          {
+            "field": "BirdDeath"
+          },
+          {
+            "field": "BirdMissing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "infrastructure",
+    "titleGroup": "infrastructure",
+    "runs": [
+      {
+        "group": "rubberRoad",
+        "columns": [
+          {
+            "field": "RubberRoAff"
+          },
+          {
+            "field": "RubberRoDam"
+          }
+        ]
+      },
+      {
+        "group": "concretRoad",
+        "columns": [
+          {
+            "field": "ConcretAff"
+          },
+          {
+            "field": "ConcretDam"
+          }
+        ]
+      },
+      {
+        "group": "ruralRoad",
+        "columns": [
+          {
+            "field": "RuralRoAff"
+          },
+          {
+            "field": "RuralRoDam"
+          }
+        ]
+      },
+      {
+        "group": "bridge",
+        "columns": [
+          {
+            "field": "BridgeAff"
+          },
+          {
+            "field": "BridgeDam"
+          }
+        ]
+      },
+      {
+        "group": "woodenBridge",
+        "columns": [
+          {
+            "field": "BeleBridAff"
+          },
+          {
+            "field": "BeleBridDam"
+          }
+        ]
+      },
+      {
+        "group": "drainage",
+        "columns": [
+          {
+            "field": "DrainageAff"
+          },
+          {
+            "field": "DrainageDam"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "irrigation",
+    "titleGroup": "irrigation",
+    "runs": [
+      {
+        "group": "dam",
+        "columns": [
+          {
+            "field": "DamAff"
+          },
+          {
+            "field": "DamDamaged"
+          }
+        ]
+      },
+      {
+        "group": "waterGate",
+        "columns": [
+          {
+            "field": "WatGateAff"
+          },
+          {
+            "field": "WatGateDam"
+          }
+        ]
+      },
+      {
+        "group": "PumpWell",
+        "columns": [
+          {
+            "field": "PlumWelAff"
+          },
+          {
+            "field": "PlumWelDam"
+          }
+        ]
+      },
+      {
+        "group": "digWell",
+        "columns": [
+          {
+            "field": "DigWellAff",
+            "width": 88
+          },
+          {
+            "field": "DigWellDam",
+            "width": 88
+          }
+        ]
+      },
+      {
+        "group": "pond",
+        "columns": [
+          {
+            "field": "PondAff"
+          },
+          {
+            "field": "PondDam"
+          }
+        ]
+      },
+      {
+        "group": "latrine",
+        "columns": [
+          {
+            "field": "LatrineAff"
+          },
+          {
+            "field": "LatrineDam"
+          }
+        ]
+      },
+      {
+        "group": "riverBank",
+        "columns": [
+          {
+            "field": "RiverBreak"
+          },
+          {
+            "field": "RiverBreakLo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "shelterNeeds",
+    "titleGroup": "shelterNeeds",
+    "runs": [
+      {
+        "group": "shelterTent",
+        "columns": [
+          {
+            "field": "NumFamTent",
+            "width": 150
+          },
+          {
+            "field": "NumPeoTent",
+            "width": 150
+          }
+        ]
+      },
+      {
+        "group": "shelterBuilding",
+        "columns": [
+          {
+            "field": "NumFamBuil",
+            "width": 150
+          },
+          {
+            "field": "NumPeoBuil",
+            "width": 150
+          }
+        ]
+      },
+      {
+        "group": "shelterRelatives",
+        "columns": [
+          {
+            "field": "NumFamRela",
+            "width": 150
+          },
+          {
+            "field": "NumPeoRela",
+            "width": 150
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "educationNeeds",
+    "titleGroup": "educationNeeds",
+    "runs": [
+      {
+        "group": "schoolStop",
+        "columns": [
+          {
+            "field": "NumTemSch",
+            "width": 150
+          },
+          {
+            "field": "StuAcTemSch",
+            "width": 150
+          }
+        ]
+      },
+      {
+        "group": "schoolNeeded",
+        "columns": [
+          {
+            "field": "SchUseSafe",
+            "width": 150
+          },
+          {
+            "field": "NumStu",
+            "width": 150
+          }
+        ]
+      },
+      {
+        "group": "schoolShelter",
+        "columns": [
+          {
+            "field": "NumSchStop",
+            "width": 150
+          },
+          {
+            "field": "NumStuNoCla",
+            "width": 150
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "waterNeeds",
+    "titleGroup": "waterNeeds",
+    "runs": [
+      {
+        "group": "noWater",
+        "columns": [
+          {
+            "field": "NumFamNoWa",
+            "width": 200
+          },
+          {
+            "field": "NumPeoNoWa",
+            "width": 200
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "field": "TimeAceWa",
+            "width": 216
+          },
+          {
+            "field": "NuFamNoWaEq",
+            "width": 216
+          },
+          {
+            "field": "NuFamNoLat",
+            "width": 216
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "healthNeeds",
+    "titleGroup": "healthNeeds",
+    "runs": [
+      {
+        "columns": [
+          {
+            "field": "NonActingH",
+            "width": 200
+          },
+          {
+            "field": "PeoCanAceH",
+            "width": 200
+          },
+          {
+            "field": "NumDoctor",
+            "width": 200
+          },
+          {
+            "field": "NumNurse",
+            "width": 200
+          },
+          {
+            "field": "NumStaff",
+            "width": 200
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "section": "foodNeeds",
+    "titleGroup": "foodNeeds",
+    "runs": [
+      {
+        "group": "foodPeople",
+        "columns": [
+          {
+            "field": "NumFamNoFod",
+            "width": 200
+          },
+          {
+            "field": "NumPeoNoFod",
+            "width": 200
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "field": "FamNoFod7d",
+            "width": 200
+          }
+        ]
+      },
+      {
+        "group": "foodMarket",
+        "columns": [
+          {
+            "field": "NumActShop",
+            "width": 200
+          },
+          {
+            "field": "NumNoActShop",
+            "width": 200
+          }
+        ]
+      },
+      {
+        "columns": [
+          {
+            "field": "RicePrice",
+            "width": 200
+          }
+        ]
+      }
+    ]
+  }
+]

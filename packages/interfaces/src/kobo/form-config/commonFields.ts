@@ -1,4 +1,4 @@
-import { KoboCommonKeys } from '../mapping/keys';
+import { KoboCommonKeys } from '../mapping/commonKeys';
 import { FieldDef } from './types';
 
 /**

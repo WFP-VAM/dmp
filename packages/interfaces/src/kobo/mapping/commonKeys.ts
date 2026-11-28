@@ -1,0 +1,15 @@
+export enum KoboCommonKeys {
+  province = 'province',
+  district = 'district',
+  commune = 'commune',
+  village = 'village',
+  disasterDate = 'disasterDate',
+  entryName = 'entryName',
+  phone = 'phone',
+  entryDate = 'entryDate',
+  disTyp = 'disTyp',
+  id = 'id',
+  validationStatus = 'validationStatus',
+  submissionTime = 'submissionTime',
+  location = 'location',
+}

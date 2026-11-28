@@ -2,7 +2,6 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 
 import { DROUGHT, FLOOD, INCIDENT } from '../../constants';
-import { floodSpecificKeys } from '../../mapping/flood';
 import { koboKeys } from '../../mapping/keys';
 import { buildCommonFields, CommonFieldKey } from '../commonFields';
 import {
@@ -39,6 +38,11 @@ const hasKey = (translations: Record<string, unknown>, key: string): boolean =>
       translations,
     ) === 'string';
 
+// Frozen copy of the hand-written `mapping/flood.ts` that the config replaced.
+const previousFloodKoboPaths = JSON.parse(
+  readFileSync(join(__dirname, 'fixtures/floodKoboPaths.json'), 'utf8'),
+) as Record<string, string>;
+
 // Every koboPath declared on FloodDto, read from the class source (decorated
 // property names are not available at runtime without an instance).
 const floodDtoPaths = [
@@ -54,6 +58,7 @@ describe('form configs', () => {
     const broken: FormConfig = {
       ...(floodFormConfig as FormConfig),
       sectionOrder: ['common'],
+      sectionGroups: undefined,
       fields: {
         a: {
           key: 'b',
@@ -86,11 +91,11 @@ describe('form configs', () => {
   });
 });
 
-describe('flood config parity with the current mapping', () => {
+describe('flood config parity with the previous mapping', () => {
   const pathMap = buildKoboPathMap(floodFormConfig);
 
-  it('has the same koboPath as floodSpecificKeys for every specific field', () => {
-    Object.entries(floodSpecificKeys).forEach(([key, koboPath]) => {
+  it('has the same koboPath as the previous mapping for every specific field', () => {
+    Object.entries(previousFloodKoboPaths).forEach(([key, koboPath]) => {
       expect([key, pathMap[key as keyof typeof pathMap]]).toEqual([key, koboPath]);
     });
   });

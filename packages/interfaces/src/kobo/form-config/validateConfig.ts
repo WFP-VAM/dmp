@@ -29,7 +29,28 @@ const getFieldRules = (config: FormConfig): FieldRule[] => [
   ],
   [(field) => isShown(field) && field.labelKey === undefined, 'visible field has no labelKey'],
   [(field) => field.visibility.length === 0, 'empty visibility'],
+  [
+    (field) =>
+      Object.keys(field.choiceLabelKeys ?? {}).some(
+        (value) => !(field.allowedValues ?? []).includes(value),
+      ),
+    'choiceLabelKeys has a value missing from allowedValues',
+  ],
 ];
+
+/** A header group must cover consecutive columns of a single section. */
+const findSplitGroups = (config: FormConfig): string[] => {
+  const runs = getFields(config)
+    .map((field) => (field.group === undefined ? '' : `${field.section}/${field.group}`))
+    .filter((run, index, all) => index === 0 || all[index - 1] !== run);
+
+  return findDuplicates(runs).filter((run) => run !== '');
+};
+
+const findUnknownSectionGroups = (config: FormConfig): string[] =>
+  Object.keys(config.sectionGroups ?? {}).filter(
+    (section) => !config.sectionOrder.includes(section),
+  );
 
 /** Structural checks run in CI. Returns a list of errors, empty when the config is valid. */
 export const validateConfig = (config: FormConfig): string[] => {
@@ -45,5 +66,9 @@ export const validateConfig = (config: FormConfig): string[] => {
     ...fieldErrors,
     ...duplicatePaths.map((path) => `duplicate koboPath "${path}"`),
     ...findDuplicates(config.sectionOrder).map((section) => `duplicate section "${section}"`),
+    ...findSplitGroups(config).map((group) => `group "${group}" is split`),
+    ...findUnknownSectionGroups(config).map(
+      (section) => `sectionGroups has unknown section "${section}"`,
+    ),
   ];
 };

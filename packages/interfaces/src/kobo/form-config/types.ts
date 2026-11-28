@@ -41,6 +41,14 @@ export interface FieldConstraint {
   pattern?: string;
 }
 
+/** Table hints. Columns follow the order of `FormConfig.fields`. */
+export interface FieldDisplay {
+  /** Column width in px, the table default is used when unset. */
+  width?: number;
+  /** Bold header, and highlighted cells outside the detailed report. */
+  emphasis?: boolean;
+}
+
 export interface FieldDef<K extends string = string> {
   /** App-level identifier, also the key of the field in `FormConfig.fields`. */
   key: K;
@@ -61,6 +69,14 @@ export interface FieldDef<K extends string = string> {
   /** Set instead of `allowedValues` when the choices come from another list. */
   allowedValuesFrom?: 'gazetteer';
   constraint?: FieldConstraint;
+  /** Translation keys of the choice labels, by choice value. */
+  choiceLabelKeys?: Record<string, string>;
+  /**
+   * Header group the column sits under inside its section's table, e.g.
+   * `deathToll`. Fields of a group must be next to each other in `fields`.
+   */
+  group?: string;
+  display?: FieldDisplay;
   /** Free-form note for maintainers. */
   note?: string;
 }
@@ -73,6 +89,8 @@ export interface FormConfig<K extends string = string> {
   /** Kobo `__version__` values this config has been checked against. */
   knownVersions: string[];
   sectionOrder: string[];
+  /** Title header group of each section's table, e.g. `victimsAffected`. */
+  sectionGroups?: Record<string, string>;
   fields: Record<K, FieldDef<K>>;
 }
 
