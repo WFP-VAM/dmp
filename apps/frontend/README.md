@@ -14,6 +14,7 @@
 - ⬆️ [Upgrading Dependencies](./docs/upgrading-dependencies.md)
 - ⬆️ [Audit dependencies](./docs/dependency-security-audit.md)
 - 🚀 [Deploy](./docs/deploy.md)
+- 🌐 [Translations (English / Khmer)](./docs/translations.md)
 
 ## Updating KOBO Tables
 
