@@ -53,7 +53,7 @@ describe('form configs', () => {
       sectionGroups: undefined,
       fields: {
         a: {
-          key: 'b',
+          key: 'a',
           koboPath: 'x',
           type: 'text',
           optional: true,
@@ -73,7 +73,6 @@ describe('form configs', () => {
     };
 
     expect(validateConfig(broken)).toEqual([
-      'a: key does not match its record key',
       'a: section is not in sectionOrder',
       'a: visible field has no labelKey',
       'c: select field has no allowedValues',

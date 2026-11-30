@@ -1,8 +1,21 @@
 import { DROUGHT, FLOOD, INCIDENT } from '../constants';
-import { KoboCommonKeys } from './commonKeys';
 import { floodSpecificKeys } from './flood';
 
-export { KoboCommonKeys } from './commonKeys';
+export enum KoboCommonKeys {
+  province = 'province',
+  district = 'district',
+  commune = 'commune',
+  village = 'village',
+  disasterDate = 'disasterDate',
+  entryName = 'entryName',
+  phone = 'phone',
+  entryDate = 'entryDate',
+  disTyp = 'disTyp',
+  id = 'id',
+  validationStatus = 'validationStatus',
+  submissionTime = 'submissionTime',
+  location = 'location',
+}
 
 export const koboKeys = {
   [FLOOD]: {

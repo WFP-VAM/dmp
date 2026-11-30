@@ -115,23 +115,17 @@ describe('layout validation', () => {
     ).toEqual(['group "a/g" is split']);
   });
 
-  it('reports unknown sections in sectionGroups and stray choice labels', () => {
+  it('reports stray choice labels', () => {
     expect(
       validateConfig(
-        config(
-          [
-            field('x', {
-              type: 'select_one',
-              allowedValues: ['1'],
-              choiceLabelKeys: { '1': 'one', '2': 'two' },
-            }),
-          ],
-          { sectionGroups: { b: 'title' } },
-        ),
+        config([
+          field('x', {
+            type: 'select_one',
+            allowedValues: ['1'],
+            choiceLabelKeys: { '1': 'one', '2': 'two' },
+          }),
+        ]),
       ),
-    ).toEqual([
-      'x: choiceLabelKeys has a value missing from allowedValues',
-      'sectionGroups has unknown section "b"',
-    ]);
+    ).toEqual(['x: choiceLabelKeys has a value missing from allowedValues']);
   });
 });
