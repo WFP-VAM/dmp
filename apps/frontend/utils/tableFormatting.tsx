@@ -24,7 +24,7 @@ interface GetColumnSetupParams {
   width?: number;
   opts?: {
     type: 'singleSelect' | 'number';
-    valueOptions?: { value: '1' | '2' | ''; label: string }[];
+    valueOptions?: { value: string; label: string }[];
   };
   isSummary?: boolean;
   fontWeight?: React.CSSProperties['fontWeight'];
