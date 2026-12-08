@@ -3,6 +3,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import Error from '@mui/icons-material/Error';
 import { Button, Stack, Tooltip, Typography, useTheme } from '@mui/material';
 import { ValidationStatusValue } from '@wfp-dmp/interfaces';
+import { useRouter } from 'next/router';
 import { FormattedMessage } from 'react-intl';
 
 type TextVersion = 'long' | 'normal' | 'none';
@@ -79,9 +80,12 @@ export const ValidationLinkButton = ({
   valLink: string;
   textVersion?: TextVersion;
 }) => {
+  // Plain <a> href: Next does not add basePath (e.g. /dmp/pr-N previews)
+  const { basePath } = useRouter();
+
   return (
     <Button
-      href={valLink}
+      href={`${basePath}${valLink}`}
       target="_blank"
       rel="noopener noreferrer"
       variant="contained"

@@ -16,6 +16,9 @@ import { login, LoginData } from 'services/api/auth/login';
 
 import style from './Login.module.css';
 
+// next/image leaves string src untouched (unoptimized export), so add basePath
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 export const Login: NextPage = () => {
   const intl = useIntl();
   const router = useRouter();
@@ -59,7 +62,7 @@ export const Login: NextPage = () => {
       <div className={style.container}>
         <div className={style.logoContainer}>
           <Image
-            src="/logo.svg"
+            src={`${basePath}/logo.svg`}
             alt="Logo"
             className={style.logo}
             width={100}
