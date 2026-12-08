@@ -1,7 +1,28 @@
 # Deploying Frontend
 
-Several options exist, the simplest one being using Vercel/Netlify with git integration for an extremely simple frontend deployment.
+The frontend is a static Next.js export hosted on **AWS Amplify Hosting** in **Dublin (`eu-west-1`)**, one Amplify app per environment. The build is defined in [`amplify.yml`](../../../amplify.yml) at the repository root (`appRoot: apps/frontend`).
 
-For more involved use case you can find a Dockerfile in frontend/devops.
+| Environment | Amplify app   | Branch | Domain              | API                                |
+| ----------- | ------------- | ------ | ------------------- | ---------------------------------- |
+| Production  | `dmp`         | `main` | `dmp.ovio.org`      | `https://api-dmp.ovio.org`         |
+| Staging     | `staging-dmp` | `main` | `demo.dmp.ovio.org` | `https://staging-api.dmp.ovio.org` |
 
-As we need the whole monorepo as context, it should be used from the root, a convenience `build.sh` script is there to do so, invoke it like so `./apps/frontend/devops/build.sh`.
+> The Amplify apps themselves (branch, domain, environment variables) are configured in the AWS console, not in this repository. The CDK app in `apps/backend-infrastructure` only deploys the backend, also to `eu-west-1`.
+
+## Region
+
+All DMP resources live in **Dublin (`eu-west-1`)**, the official region for WFP services. Do not create DMP resources in other regions.
+
+## Environment variables
+
+Set these on the Amplify app (App settings → Environment variables). `amplify.yml` writes every `NEXT_PUBLIC_*` variable to `.env.production`, and `gen_env.sh` turns them into `out/__ENV.js` for runtime use.
+
+| Variable                   | Example (staging)                  |
+| -------------------------- | ---------------------------------- |
+| `NEXT_PUBLIC_API_BASE_URL` | `https://staging-api.dmp.ovio.org` |
+
+Only public values go here: anything prefixed `NEXT_PUBLIC_` ends up in the browser.
+
+## Other options
+
+A Dockerfile is available in `apps/frontend/devops` for container-based hosting. As it needs the whole monorepo as context, build it from the root with `./apps/frontend/devops/build.sh`.
