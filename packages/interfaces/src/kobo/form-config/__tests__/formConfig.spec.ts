@@ -5,10 +5,10 @@ import {
   buildColumnsBySection,
   buildKoboPathMap,
   buildTranslationKeys,
-  getFields,
   getSumKeys,
 } from '../factories';
 import { floodFormConfig } from '../forms/flood.config';
+import { floodAnswerFields } from '../forms/flood.submission';
 import { FORM_REGISTRY } from '../index';
 import { FormConfig } from '../types';
 import { validateConfig } from '../validateConfig';
@@ -35,11 +35,10 @@ const previousFloodKoboPaths = JSON.parse(
   readFileSync(join(__dirname, 'fixtures/floodKoboPaths.json'), 'utf8'),
 ) as Record<string, string>;
 
-// Every koboPath declared on FloodDto, read from the class source (decorated
-// property names are not available at runtime without an instance).
-const floodDtoPaths = [
-  ...readFileSync(join(__dirname, '../../FloodDto.ts'), 'utf8').matchAll(/readonly '([^']+)'/g),
-].map((match) => match[1]);
+// Frozen answer paths of the hand-written FloodDto class that the config replaced.
+const previousFloodDtoAnswers = JSON.parse(
+  readFileSync(join(__dirname, 'fixtures/floodDtoAnswers.json'), 'utf8'),
+) as Record<string, 'optional' | 'required'>;
 
 describe('form configs', () => {
   it.each(Object.entries(FORM_REGISTRY))('%s config is valid', (_, config) => {
@@ -91,35 +90,12 @@ describe('flood config parity with the previous mapping', () => {
     });
   });
 
-  it('declares only FloodDto fields', () => {
-    const configPaths = getFields(floodFormConfig).map((field) => field.koboPath);
-
-    expect(configPaths.filter((path) => !floodDtoPaths.includes(path))).toEqual([]);
-  });
-
-  it('declares every FloodDto field that is not a shared metadata, reporter or location field', () => {
-    const configPaths = getFields(floodFormConfig).map((field) => field.koboPath);
-    const formSpecificDtoPaths = floodDtoPaths.filter((path) => /^g([3-9]|1\d)\//.test(path));
-
-    expect(formSpecificDtoPaths.filter((path) => !configPaths.includes(path))).toEqual([]);
-  });
-
-  it('marks the same fields as optional as FloodDto', () => {
-    const dtoSource = readFileSync(join(__dirname, '../../FloodDto.ts'), 'utf8');
-    const optionalDtoPaths = [...dtoSource.matchAll(/@IsOptional\(\).*readonly '([^']+)'/g)].map(
-      (match) => match[1],
+  it('declares the same answers as the previous FloodDto, with the same optionality', () => {
+    const answers = Object.fromEntries(
+      floodAnswerFields.map((field) => [field.koboPath, field.optional ? 'optional' : 'required']),
     );
 
-    getFields(floodFormConfig).forEach((field) => {
-      expect([field.koboPath, field.optional]).toEqual([
-        field.koboPath,
-        optionalDtoPaths.includes(field.koboPath),
-      ]);
-    });
-  });
-
-  it('reads the FloodDto paths', () => {
-    expect(floodDtoPaths.length).toBeGreaterThan(100);
+    expect(answers).toEqual(previousFloodDtoAnswers);
   });
 });
 

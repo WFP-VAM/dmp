@@ -34,11 +34,11 @@ const getCountDisplay = (width?: number, emphasis?: boolean): { display?: FieldD
  * placement of the fields they wrap.
  */
 export const createFieldBuilders = (formType: DisasterType) => {
-  const count = <K extends string>(
+  const count = <K extends string, P extends string>(
     key: K,
-    koboPath: string,
+    koboPath: P,
     { summary = false, hidden = false, width, emphasis, note }: CountOptions = {},
-  ): FieldDef<K> => ({
+  ): FieldDef<K, P, true> => ({
     key,
     koboPath,
     type: 'integer',
@@ -62,8 +62,10 @@ export const createFieldBuilders = (formType: DisasterType) => {
   return { count, group, section };
 };
 
-/** Declares a field in full; keeps its key as a literal type. */
-export const field = <K extends string>(definition: FieldDef<K>): FieldDef<K> => definition;
+/** Declares a field in full; keeps its key, path and optionality as literal types. */
+export const field = <K extends string, P extends string, O extends boolean>(
+  definition: FieldDef<K, P, O>,
+): FieldDef<K, P, O> => definition;
 
 export const toFieldRecord = <K extends string>(fields: FieldDef<K>[]): Record<K, FieldDef<K>> =>
   Object.fromEntries(fields.map((fieldDef) => [fieldDef.key, fieldDef])) as Record<K, FieldDef<K>>;

@@ -1,7 +1,7 @@
-import type { FloodDto } from '../FloodDto';
 import { buildKoboPathMap } from '../form-config/factories';
 import {
   floodFormConfig,
+  FloodSpecificField,
   floodSpecificFields,
   FloodSpecificKey,
 } from '../form-config/forms/flood.config';
@@ -14,15 +14,9 @@ export const FloodSpecific = Object.fromEntries(
   Object.keys(floodSpecificFields).map((key) => [key, key]),
 ) as { readonly [K in FloodSpecificKey]: K };
 
-/** FloodDto keys holding a string answer, i.e. the question paths. */
-type FloodDtoAnswerPath = {
-  [P in keyof FloodDto]-?: FloodDto[P] extends string | undefined ? P : never;
-}[keyof FloodDto];
-
-// Typed as FloodDto answer paths so that `form[floodSpecificKeys.x]` is a
-// string; the form-config tests check that every koboPath is declared on FloodDto.
-export const floodSpecificKeys = buildKoboPathMap(floodFormConfig) as Readonly<
-  Record<FloodSpecificKey, FloodDtoAnswerPath>
->;
+// Keeps each path as a literal type so that `form[floodSpecificKeys.x]` is a string.
+export const floodSpecificKeys = buildKoboPathMap(floodFormConfig) as {
+  readonly [F in FloodSpecificField as F['key']]: F['koboPath'];
+};
 
 export type FloodSpecificType = Record<FloodSpecificKey, string | undefined>;

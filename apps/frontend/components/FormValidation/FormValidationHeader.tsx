@@ -7,7 +7,7 @@ import {
   useTheme,
 } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
-import { FloodSpecific } from '@wfp-dmp/interfaces';
+import { FloodSpecific, floodSpecificFields } from '@wfp-dmp/interfaces';
 import { Dayjs } from 'dayjs';
 import { Control, Controller } from 'react-hook-form';
 import { FormattedMessage } from 'react-intl';
@@ -15,6 +15,7 @@ import { FormattedMessage } from 'react-intl';
 import { DisasterFilter } from 'components/Filters/DisasterFilter';
 import { RegionFilters } from 'components/Filters/RegionFilters';
 import { colors } from 'theme/muiTheme';
+import { getNumericBounds, isValidFieldValue } from 'utils/fieldInput';
 
 import { DroughtFormType } from './DroughtFormValidation/DroughtFormType';
 import { FloodFormType } from './FloodFormValidation/FloodFormType';
@@ -149,12 +150,21 @@ const FormValidationHeader = ({
                     type="number"
                     value={value.floodN}
                     sx={{ width: 75, backgroundColor: 'white' }}
-                    onChange={event =>
+                    inputProps={getNumericBounds(floodSpecificFields.floodN)}
+                    onChange={event => {
+                      if (
+                        !isValidFieldValue(
+                          floodSpecificFields.floodN,
+                          event.target.value,
+                        )
+                      ) {
+                        return;
+                      }
                       onChange({
                         ...value,
                         [FloodSpecific.floodN]: event.target.value,
-                      })
-                    }
+                      });
+                    }}
                   />
                 )}
               />

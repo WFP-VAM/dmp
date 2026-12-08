@@ -1,7 +1,7 @@
 /* eslint-disable max-lines */
 import { DroughtDto } from './DroughtDto';
-import { FloodDto } from './FloodDto';
 import { IncidentDto } from './IncidentDto';
+import type { FloodDto } from './form-config/forms/flood.submission';
 
 export const FLOOD = 'FLOOD';
 export const DROUGHT = 'DROUGHT';

@@ -6,6 +6,7 @@ import {
   DisasterDtoType,
   DROUGHT,
   FLOOD,
+  floodAnswerFields,
   GetFormDto,
   GetFormsDto,
   INCIDENT,
@@ -16,6 +17,7 @@ import {
   ValidationStatusDto,
 } from '@wfp-dmp/interfaces';
 
+import { AnswersValidationPipe } from './answersValidation.pipe';
 import { KoboService } from './kobo.service';
 
 @Controller('kobo')
@@ -91,7 +93,7 @@ export class KoboController {
   @OriginGuard()
   async patchFloodForm(
     @Param('id') id: string,
-    @Body() body: PatchFloodFormDto,
+    @Body(new AnswersValidationPipe(floodAnswerFields)) body: PatchFloodFormDto,
   ): Promise<{ status: number }> {
     const status = await this.koboService.patchForm(FLOOD, id, body);
 
