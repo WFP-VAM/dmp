@@ -302,7 +302,8 @@ const floodFieldList = [
   ]),
 ];
 
-export type FloodSpecificKey = typeof floodFieldList[number]['key'];
+export type FloodSpecificField = typeof floodFieldList[number];
+export type FloodSpecificKey = FloodSpecificField['key'];
 
 export const floodSpecificFields = toFieldRecord(floodFieldList);
 

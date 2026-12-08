@@ -45,14 +45,18 @@ export interface FieldDisplay {
   emphasis?: boolean;
 }
 
-export interface FieldDef<K extends string = string> {
+export interface FieldDef<
+  K extends string = string,
+  P extends string = string,
+  O extends boolean = boolean,
+> {
   /** App-level identifier, also the key of the field in `FormConfig.fields`. */
   key: K;
   /** Path of the value in a Kobo submission, e.g. `g3/g4/TNumDeath`. */
-  koboPath: string;
+  koboPath: P;
   type: FieldType;
-  /** Mirrors `@IsOptional()` on the DTO / `required` in the XLSForm. */
-  optional: boolean;
+  /** The opposite of `required` in the XLSForm. */
+  optional: O;
   visibility: Visibility[];
   /** UI grouping, must be listed in `FormConfig.sectionOrder`. */
   section: string;

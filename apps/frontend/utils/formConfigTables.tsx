@@ -8,6 +8,7 @@ import {
 } from '@wfp-dmp/interfaces';
 import { IntlShape } from 'react-intl';
 
+import { getFieldEditSetup } from './fieldInput';
 import {
   ColumnSetupParams,
   getColumnSetup,
@@ -46,15 +47,18 @@ const toColumn = (
 ): GridColDef => {
   const emphasis = field.display?.emphasis === true;
 
-  return getColumnSetup({
-    field: field.key,
-    disaster: config.formType,
-    width: field.display?.width,
-    opts:
-      field.type === 'select_one' ? getSelectOptions(field, intl) : undefined,
-    fontWeight: emphasis ? 'bold' : undefined,
-    highlightColumn: emphasis && !detailed,
-  });
+  return {
+    ...getColumnSetup({
+      field: field.key,
+      disaster: config.formType,
+      width: field.display?.width,
+      opts:
+        field.type === 'select_one' ? getSelectOptions(field, intl) : undefined,
+      fontWeight: emphasis ? 'bold' : undefined,
+      highlightColumn: emphasis && !detailed,
+    }),
+    ...getFieldEditSetup(field),
+  };
 };
 
 export interface ConfigTablesOptions {
