@@ -1,7 +1,14 @@
 import LocationOnIcon from '@mui/icons-material/FmdGoodOutlined';
-import { FormControl, InputAdornment, Stack, useTheme } from '@mui/material';
+import {
+  FormControl,
+  InputAdornment,
+  Stack,
+  Tooltip,
+  useTheme,
+} from '@mui/material';
 import { communes, districts, provinces } from '@wfp-dmp/interfaces';
 import { useMemo } from 'react';
+import { useIntl } from 'react-intl';
 
 import { useAuth } from 'context/auth';
 import villages from 'translations/villages.json';
@@ -36,26 +43,37 @@ const VillageFilter = ({
   hasCommune: boolean;
   startAdornment: JSX.Element;
 }): JSX.Element | null => {
+  const intl = useIntl();
+
   if (selectedVillages === undefined) {
     return null;
   }
 
+  // The select only has room for a few names: show the full list on hover,
+  // like the village column of the report tables.
+  const villageNames = selectedVillages
+    .map(village => intl.formatMessage({ id: `village.${village}` }))
+    .sort((a, b) => a.localeCompare(b, intl.locale))
+    .join(', ');
+
   return (
-    <FormControl>
-      <MultiSelect
-        value={selectedVillages}
-        options={options}
-        onChange={onChange}
-        placeholder="common.village"
-        allSelectedText="validation_search_params.all-village"
-        formatPrefix="village"
-        width={250}
-        selectProps={{
-          disabled: disableAll === true || !hasCommune,
-          startAdornment,
-        }}
-      />
-    </FormControl>
+    <Tooltip title={villageNames} arrow placement="top">
+      <FormControl>
+        <MultiSelect
+          value={selectedVillages}
+          options={options}
+          onChange={onChange}
+          placeholder="common.village"
+          allSelectedText="validation_search_params.all-village"
+          formatPrefix="village"
+          width={250}
+          selectProps={{
+            disabled: disableAll === true || !hasCommune,
+            startAdornment,
+          }}
+        />
+      </FormControl>
+    </Tooltip>
   );
 };
 
