@@ -1,8 +1,8 @@
-import { DroughtDto } from './DroughtDto';
-import { FloodDto } from './FloodDto';
-import { IncidentDto } from './IncidentDto';
 import { ValidationStatusValue } from './ValidationStatusDto';
 import { DisasterDtoType, DROUGHT, FLOOD, INCIDENT } from './constants';
+import type { DroughtDto } from './form-config/forms/drought.submission';
+import type { FloodDto } from './form-config/forms/flood.submission';
+import type { IncidentDto } from './form-config/forms/incident.submission';
 import { KoboCommonKeys, koboKeys } from './mapping';
 
 export const computeDisasterTypeFromDistTyp = (distTyp: string) => {

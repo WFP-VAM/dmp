@@ -1,5 +1,5 @@
 import { CommuneLevelReportTable } from 'components/DisasterTable/CommuneLevelReportTable';
-import { incidentTablesMapping } from 'components/FormValidation/IncidentFormValidation/incidentTablesMapping';
+import { incidentReportTablesMapping } from 'components/Report/IncidentReport/incidentReportTablesMapping';
 import ReportTablesWrapper from 'components/ReportTablesWrapper';
 
 export const CommuneLevelIncidentReport = ({
@@ -9,11 +9,11 @@ export const CommuneLevelIncidentReport = ({
 }) => {
   return (
     <ReportTablesWrapper>
-      {incidentTablesMapping.map(
+      {incidentReportTablesMapping.map(
         ({ columns, columnGroup, groupParams }, index) => (
           <CommuneLevelReportTable
             locationParams={{
-              columns,
+              columns: columns(true),
               columnGroup,
               groupParams,
             }}

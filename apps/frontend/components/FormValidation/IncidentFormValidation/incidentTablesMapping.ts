@@ -1,13 +1,15 @@
-import { AgricultureForestColumnSettings } from './tablesConfig/AgricultureForest';
-import { BuildingInfrastructureColumnSettings } from './tablesConfig/BuildingInfrastructure';
-import { NumAffected1ColumnSettings } from './tablesConfig/NumAffected-1';
-import { NumAffected2ColumnSettings } from './tablesConfig/NumAffected-2';
-import { SocialColumnSettings } from './tablesConfig/Social';
+import { FormConfig, incidentFormConfig } from '@wfp-dmp/interfaces';
 
-export const incidentTablesMapping = [
-  NumAffected1ColumnSettings,
-  NumAffected2ColumnSettings,
-  BuildingInfrastructureColumnSettings,
-  SocialColumnSettings,
-  AgricultureForestColumnSettings,
-];
+import {
+  ConfigTableSettings,
+  getConfigTables,
+  getTableSections,
+} from 'utils/formConfigTables';
+
+const config = incidentFormConfig as FormConfig;
+
+export const incidentTablesMapping: ConfigTableSettings[] = getConfigTables(
+  config,
+  'table',
+  getTableSections(config),
+);

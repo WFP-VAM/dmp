@@ -1,5 +1,9 @@
-import { FloodSpecific, KoboCommonKeys } from '@wfp-dmp/interfaces';
-import { omit } from 'lodash';
+import {
+  floodFormConfig,
+  FloodSpecific,
+  getSumKeys,
+  KoboCommonKeys,
+} from '@wfp-dmp/interfaces';
 
 import { aggregate } from './aggregate';
 import {
@@ -7,14 +11,8 @@ import {
   provinceLevelReportCountKeys,
 } from './commonReportAggregateKeys';
 
-const sumKeys = Object.values(
-  omit(FloodSpecific, [
-    FloodSpecific.floodN,
-    FloodSpecific.RicePrice,
-    FloodSpecific.threat,
-    FloodSpecific.other,
-  ]),
-);
+// Count fields, without the flood number and the select or text fields.
+const sumKeys = getSumKeys(floodFormConfig);
 
 const countCategoriesKeys = [FloodSpecific.RicePrice];
 const countMultipleChoicesKeys = [FloodSpecific.threat];

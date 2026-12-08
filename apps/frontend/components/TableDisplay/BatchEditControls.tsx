@@ -12,11 +12,12 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
+import { floodSpecificFields } from '@wfp-dmp/interfaces';
 import { useEffect, useState } from 'react';
 import { FormattedMessage } from 'react-intl';
 
 import { usePatchFloodNumber } from 'services/api/kobo/usePatchForm';
-import { isNegativeNumber } from 'utils/numbers';
+import { getNumericBounds, isValidFieldValue } from 'utils/fieldInput';
 
 type FloodForm = {
   id: string;
@@ -166,10 +167,22 @@ export const BatchEditDialog = ({
             <TextField
               type="number"
               sx={{ width: '20%' }}
-              inputProps={{ min: 0, style: { textAlign: 'center' } }}
-              value={newFloodNumber}
+              inputProps={{
+                ...getNumericBounds(floodSpecificFields.floodN),
+                style: { textAlign: 'center' },
+              }}
+              value={newFloodNumber ?? ''}
               onChange={e => {
-                if (isNegativeNumber(e.target.value)) return;
+                if (e.target.value === '') {
+                  setNewFloodNumber(null);
+
+                  return;
+                }
+                if (
+                  !isValidFieldValue(floodSpecificFields.floodN, e.target.value)
+                ) {
+                  return;
+                }
                 setNewFloodNumber(Number(e.target.value));
               }}
               fullWidth
