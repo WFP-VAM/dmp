@@ -149,6 +149,7 @@ GitHub Actions workflows live in [.github/workflows](.github/workflows):
 ## Further reading
 
 - [Frontend architecture](apps/frontend/docs/architecture.md), [design](apps/frontend/docs/design.md),
-  [authentication](apps/frontend/docs/authentication.md), [error handling](apps/frontend/docs/error-handling.md)
+  [authentication](apps/frontend/docs/authentication.md), [error handling](apps/frontend/docs/error-handling.md),
+  [translations](apps/frontend/docs/translations.md)
 - [Backend README](apps/backend/README.md) — migrations, Telegram bot setup, Kobo webhook configuration
 - [Infrastructure README](apps/backend-infrastructure/README.md) — CDK deploy commands and required secrets
