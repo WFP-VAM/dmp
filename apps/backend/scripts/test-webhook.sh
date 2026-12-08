@@ -121,7 +121,7 @@ elif [ "$DISASTER_TYPE" = "DROUGHT" ]; then
   "group_yu9nq00/Province": "01",
   "group_yu9nq00/District": "0101",
   "group_yu9nq00/Commune": "010101",
-  "group_yu9nq00/Village": "Test Village",
+  "group_yu9nq00/village": "Test Village",
   "group_yu9nq00/Date_Dis": "$NOW",
   "group_yu9nq00/DisTyp": "1",
   "group_dg01m69/group_kx2wb92/NumFamAff": "5",

@@ -14,14 +14,15 @@ const floodFieldList = [
     field({
       key: 'floodN',
       koboPath: 'g2/flood_n',
-      type: 'integer',
+      // A choice list in the Kobo form, not a number question.
+      type: 'select_one',
       optional: true,
       visibility: ['table'],
       section: '',
       labelKey: 'table.FLOOD.floodN',
       // Identifies the flood event, never summed.
       aggregate: 'none',
-      constraint: { min: 0 },
+      allowedValues: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
     }),
   ]),
   ...section('affected', [
