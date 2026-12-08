@@ -1,14 +1,14 @@
-import { create } from 'axios';
+import { create, isAxiosError } from 'axios';
 import createAuthRefreshInterceptor, {
   AxiosAuthRefreshRequestConfig,
 } from 'axios-auth-refresh';
 
 import { env } from 'services/env';
 import { CustomError } from 'services/errors/custom-error';
-import { isNetworkError } from 'services/errors/network-error';
 
 import { ApiRoutes } from './apiRoutes';
 import {
+  AuthenticationError,
   getAccessFromResponse,
   getAccessToken,
   removeAccessToken,
@@ -73,6 +73,13 @@ const clearAuthState = async (): Promise<void> => {
   }
 };
 
+const REJECTED_REFRESH_STATUSES = [400, 401];
+
+const isRejectedRefresh = (error: unknown): boolean =>
+  error instanceof AuthenticationError ||
+  (isAxiosError(error) &&
+    REJECTED_REFRESH_STATUSES.includes(error.response?.status ?? 0));
+
 // axios-auth-refresh shares one refresh call between concurrent 401s.
 const refreshToken = async (): Promise<void> => {
   const options: AxiosAuthRefreshRequestConfig = { skipAuthRefresh: true };
@@ -85,16 +92,15 @@ const refreshToken = async (): Promise<void> => {
     );
     setAccessToken(getAccessFromResponse(response));
   } catch (error) {
-    // If refresh fails, clear auth state to prevent loops with stale cookies
-    await clearAuthState();
-
-    // For network errors, throw a network error (not auth error)
-    // This allows SWR to handle it properly (no retry)
-    if (isNetworkError(error)) {
+    // Network errors, timeouts and 5xx say nothing about the session: keep the
+    // refresh cookie and let SWR decide whether to retry.
+    if (!isRejectedRefresh(error)) {
       throw error;
     }
 
-    // For auth errors (invalid token), throw auth error
+    // The refresh token itself was rejected: clear auth state so a stale
+    // cookie cannot cause refresh loops, and let AuthContext redirect to login.
+    await clearAuthState();
     throw new CustomError('authentication', 'invalid-token');
   }
 };

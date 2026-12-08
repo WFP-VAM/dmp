@@ -3,6 +3,7 @@ import axios, {
   AxiosError,
   AxiosResponse,
   InternalAxiosRequestConfig,
+  isAxiosError,
 } from 'axios';
 
 import { CustomError } from 'services/errors/custom-error';
@@ -34,7 +35,7 @@ const createServer = () => {
   const state = {
     validTokens: new Set<string>(),
     nextToken: '',
-    refreshFails: false,
+    refreshStatus: 200,
     calls: [] as Call[],
   };
 
@@ -72,8 +73,10 @@ const createServer = () => {
     await new Promise(resolve => setTimeout(resolve, 0));
 
     if (config.url === ApiRoutes.refresh) {
-      if (state.refreshFails) {
-        return respond(config, 401, { detail: 'invalid refresh token' });
+      if (state.refreshStatus !== 200) {
+        return respond(config, state.refreshStatus, {
+          detail: 'refresh failed',
+        });
       }
       state.validTokens.add(state.nextToken);
 
@@ -180,7 +183,7 @@ describe('apiClient authentication', () => {
   });
 
   it('clears the session and raises an authentication error when refresh fails', async () => {
-    server.state.refreshFails = true;
+    server.state.refreshStatus = 401;
     setAccessToken(makeToken('stale', -60));
 
     const error = await apiClient
@@ -192,5 +195,20 @@ describe('apiClient authentication', () => {
     expect(getAccessToken()).toBeNull();
     expect(callsTo(server.state.calls, ApiRoutes.logout)).toHaveLength(1);
     expect(callsTo(server.state.calls, ApiRoutes.refresh)).toHaveLength(1);
+  });
+
+  it('keeps the session when refresh fails with a server error', async () => {
+    server.state.refreshStatus = 503;
+    const stale = makeToken('stale', -60);
+    setAccessToken(stale);
+
+    const error = await apiClient
+      .get(ApiRoutes.me)
+      .catch((caught: unknown) => caught);
+
+    expect(error).not.toBeInstanceOf(CustomError);
+    expect(isAxiosError(error) && error.response?.status).toBe(503);
+    expect(getAccessToken()).toBe(stale);
+    expect(callsTo(server.state.calls, ApiRoutes.logout)).toHaveLength(0);
   });
 });
