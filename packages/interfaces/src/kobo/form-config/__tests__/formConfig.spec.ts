@@ -1,18 +1,8 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
-import {
-  buildColumnsBySection,
-  buildKoboPathMap,
-  buildTranslationKeys,
-  getSumKeys,
-} from '../factories';
-import { droughtFormConfig } from '../forms/drought.config';
-import { droughtAnswerFields } from '../forms/drought.submission';
+import { buildColumnsBySection, buildTranslationKeys, getSumKeys } from '../factories';
 import { floodFormConfig } from '../forms/flood.config';
-import { floodAnswerFields } from '../forms/flood.submission';
-import { incidentFormConfig } from '../forms/incident.config';
-import { incidentAnswerFields } from '../forms/incident.submission';
 import { FORM_REGISTRY } from '../index';
 import { FormConfig } from '../types';
 import { validateConfig } from '../validateConfig';
@@ -33,21 +23,6 @@ const hasKey = (translations: Record<string, unknown>, key: string): boolean =>
           : undefined,
       translations,
     ) === 'string';
-
-const readFixture = <T>(name: string): T =>
-  JSON.parse(readFileSync(join(__dirname, `fixtures/${name}.json`), 'utf8')) as T;
-
-// Frozen copies of the hand-written `mapping/<form>.ts` files and DTO classes
-// that the configs replaced.
-const parityCases = [
-  { form: 'flood', config: floodFormConfig as FormConfig, answerFields: floodAnswerFields },
-  { form: 'drought', config: droughtFormConfig as FormConfig, answerFields: droughtAnswerFields },
-  {
-    form: 'incident',
-    config: incidentFormConfig as FormConfig,
-    answerFields: incidentAnswerFields,
-  },
-];
 
 describe('form configs', () => {
   it.each(Object.entries(FORM_REGISTRY))('%s config is valid', (_, config) => {
@@ -90,30 +65,15 @@ describe('form configs', () => {
   });
 });
 
-describe.each(parityCases)('$form config parity with the previous code', (testCase) => {
-  it('has the same koboPath as the previous mapping for every specific field', () => {
-    expect(buildKoboPathMap(testCase.config)).toEqual(
-      readFixture<Record<string, string>>(`${testCase.form}KoboPaths`),
-    );
-  });
-
-  it('declares the same answers as the previous DTO, with the same optionality', () => {
-    const answers = Object.fromEntries(
-      testCase.answerFields.map((field) => [
-        field.koboPath,
-        field.optional ? 'optional' : 'required',
-      ]),
-    );
-
-    expect(answers).toEqual(readFixture(`${testCase.form}DtoAnswers`));
-  });
-
-  it.each(['en', 'km'])('has every label in %s.json', (lang) => {
+describe('translations', () => {
+  it.each(
+    Object.values(FORM_REGISTRY).flatMap((config) =>
+      ['en', 'km'].map((lang) => [config.formType, lang, config] as const),
+    ),
+  )('has every %s label in %s.json', (_, lang, config) => {
     const translations = readTranslations(lang);
 
-    expect(
-      buildTranslationKeys(testCase.config).filter((key) => !hasKey(translations, key)),
-    ).toEqual([]);
+    expect(buildTranslationKeys(config).filter((key) => !hasKey(translations, key))).toEqual([]);
   });
 });
 

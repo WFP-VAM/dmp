@@ -36,10 +36,6 @@ The summary report tables, and the flood report's food needs and threat tables, 
 
 `forms/<form>.submission.ts` adds the reporter and location questions (`forms/shared.submission.ts`), which the common header shows, and derives the form's DTO from all its fields.
 
-## Parity with the code it replaced
-
-`__tests__/fixtures` freezes the hand-written path mappings and DTO answers, and `apps/frontend/utils/test/fixtures/legacyTables.json` the hand-written drought and incident tables. Tests check the configs still produce them. Once the configs are trusted, these fixtures can go.
-
 ## Next
 
 - Move the shared fields into the configs.

@@ -4,75 +4,24 @@ import { join } from 'path';
 import { FLOOD } from '../../constants';
 import { FloodSpecific, floodSpecificKeys } from '../../mapping/flood';
 import { koboKeys } from '../../mapping/keys';
+import { droughtFormConfig } from '../forms/drought.config';
 import { floodFormConfig } from '../forms/flood.config';
 import { FORM_REGISTRY } from '../index';
 import { buildSectionLayouts, getHeaderGroups } from '../layout';
 import { FieldDef, FormConfig } from '../types';
 import { validateConfig } from '../validateConfig';
 
-interface LayoutColumn {
-  field: string;
-  width?: number;
-  emphasis?: boolean;
-}
-
-interface LayoutFixture {
-  section: string;
-  titleGroup: string;
-  runs: { group?: string; columns: LayoutColumn[] }[];
-}
-
-// Columns, widths and header groups of the 11 hand-written flood tables
-// (`FloodFormValidation/tablesConfig/*.tsx`) that the config replaced.
-const previousTables = JSON.parse(
-  readFileSync(join(__dirname, 'fixtures/floodTableLayout.json'), 'utf8'),
-) as LayoutFixture[];
-
 const enTranslations = JSON.parse(
   readFileSync(join(__dirname, '../../../../../../apps/frontend/translations/en.json'), 'utf8'),
 ) as { table: Record<string, { groupId: Record<string, string> }> };
 
-const toColumn = (column: { key: string; width?: number; emphasis?: boolean }): LayoutColumn => ({
-  field: column.key,
-  ...(column.width === undefined ? {} : { width: column.width }),
-  ...(column.emphasis === true ? { emphasis: true } : {}),
-});
+describe('table layout', () => {
+  it('gives one report column per choice to countByChoice fields', () => {
+    const [layout] = buildSectionLayouts(droughtFormConfig, 'report', ['socialSector']);
 
-describe('flood table layout', () => {
-  const layouts = buildSectionLayouts(
-    floodFormConfig,
-    'table',
-    previousTables.map((table) => table.section),
-  );
-
-  it('matches the previous hand-written tables', () => {
-    expect(
-      layouts.map((layout) => ({
-        section: layout.section,
-        titleGroup: layout.titleGroup,
-        runs: layout.runs.map((run) => ({
-          ...(run.group === undefined ? {} : { group: run.group }),
-          columns: run.columns.map(toColumn),
-        })),
-      })),
-    ).toEqual(previousTables);
-  });
-
-  it('keeps sections in sectionOrder when no list is given', () => {
-    expect(buildSectionLayouts(floodFormConfig, 'table').map((layout) => layout.section)).toEqual([
-      'header',
-      ...previousTables.map((table) => table.section),
-    ]);
-  });
-
-  it('shows the same columns in the detailed report, except food needs', () => {
-    const reportSections = previousTables
-      .map((table) => table.section)
-      .filter((section) => section !== 'foodNeeds');
-
-    expect(buildSectionLayouts(floodFormConfig, 'report', reportSections)).toEqual(
-      layouts.filter((layout) => layout.section !== 'foodNeeds'),
-    );
+    expect(layout.columns.map((column) => column.key)).toContain('Electric_1');
+    expect(layout.columns.map((column) => column.key)).toContain('Electric_2');
+    expect(layout.columns.map((column) => column.key)).not.toContain('Electric');
   });
 
   it.each(Object.values(FORM_REGISTRY))(
