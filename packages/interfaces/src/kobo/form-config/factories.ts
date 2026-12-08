@@ -1,10 +1,10 @@
-import { FieldDef, FormConfig, Visibility } from './types';
+import { Aggregate, FieldDef, FormConfig, Visibility } from './types';
 
 const NUMERIC_TYPES: FieldDef['type'][] = ['integer', 'decimal'];
 
 export const isNumericField = (field: FieldDef): boolean => NUMERIC_TYPES.includes(field.type);
 
-export const getAggregate = (field: FieldDef): 'sum' | 'none' =>
+export const getAggregate = (field: FieldDef): Aggregate =>
   field.aggregate ?? (isNumericField(field) ? 'sum' : 'none');
 
 export const getFields = <K extends string>(config: FormConfig<K>): FieldDef<K>[] =>
@@ -44,6 +44,12 @@ export const buildColumnsBySection = <K extends string>(
 export const getSumKeys = <K extends string>(config: FormConfig<K>): K[] =>
   getFields(config)
     .filter((field) => getAggregate(field) === 'sum')
+    .map((field) => field.key);
+
+/** Keys counted per choice in reports (`aggregate: 'countByChoice'`). */
+export const getCountByChoiceKeys = <K extends string>(config: FormConfig<K>): K[] =>
+  getFields(config)
+    .filter((field) => getAggregate(field) === 'countByChoice')
     .map((field) => field.key);
 
 /** Every label translation key the form needs. */

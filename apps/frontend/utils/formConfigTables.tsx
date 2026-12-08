@@ -1,9 +1,17 @@
-import { GridColDef, GridColumnGroupingModel } from '@mui/x-data-grid';
+import {
+  GridColDef,
+  GridColumnGroup,
+  GridColumnGroupingModel,
+  GridColumnNode,
+} from '@mui/x-data-grid';
 import {
   buildSectionLayouts,
+  DisasterType,
   FieldDef,
   FormConfig,
+  LayoutColumn,
   SectionLayout,
+  splitGroupPath,
   Visibility,
 } from '@wfp-dmp/interfaces';
 import { IntlShape } from 'react-intl';
@@ -41,24 +49,69 @@ const getSelectOptions = (field: FieldDef, intl?: IntlShape) => ({
 
 const toColumn = (
   config: FormConfig,
-  field: FieldDef,
+  column: LayoutColumn,
   detailed: boolean,
   intl?: IntlShape,
 ): GridColDef => {
-  const emphasis = field.display?.emphasis === true;
+  const { field } = column;
+  const emphasis = column.emphasis === true;
+  const isChoiceCount = column.choice !== undefined;
 
   return {
     ...getColumnSetup({
-      field: field.key,
+      field: column.key,
       disaster: config.formType,
-      width: field.display?.width,
+      width: column.width,
       opts:
-        field.type === 'select_one' ? getSelectOptions(field, intl) : undefined,
+        field.type === 'select_one' && !isChoiceCount
+          ? getSelectOptions(field, intl)
+          : undefined,
       fontWeight: emphasis ? 'bold' : undefined,
       highlightColumn: emphasis && !detailed,
     }),
-    ...getFieldEditSetup(field),
+    ...(isChoiceCount ? {} : getFieldEditSetup(field)),
   };
+};
+
+const insertColumn = (
+  level: GridColumnNode[],
+  path: string[],
+  key: string,
+  disaster: DisasterType,
+): void => {
+  if (path.length === 0) {
+    level.push({ field: key });
+
+    return;
+  }
+  const last = level.length > 0 ? level[level.length - 1] : undefined;
+  if (last !== undefined && 'groupId' in last && last.groupId === path[0]) {
+    insertColumn(last.children, path.slice(1), key, disaster);
+
+    return;
+  }
+  const group: GridColumnGroup = {
+    ...getGroupSetup(path[0], disaster),
+    children: [],
+  };
+  level.push(group);
+  insertColumn(group.children, path.slice(1), key, disaster);
+};
+
+/**
+ * Nests columns under their header group path. Consecutive columns that share
+ * an outer group end up in the same group node.
+ */
+const buildGroupTree = (
+  columns: LayoutColumn[],
+  disaster: DisasterType,
+): GridColumnNode[] => {
+  const nodes: GridColumnNode[] = [];
+  columns.forEach(column =>
+    insertColumn(nodes, splitGroupPath(column.group), column.key, disaster),
+  );
+
+  return nodes;
 };
 
 export interface ConfigTablesOptions {
@@ -94,22 +147,17 @@ const toTableSettings = (
   options: ConfigTablesOptions,
 ): ConfigTableSettings => ({
   columns: (detailed: boolean) =>
-    layout.fields.map(field => toColumn(config, field, detailed, options.intl)),
-  columnGroup: layout.runs.flatMap(run =>
-    run.group === undefined
-      ? []
-      : [
-          {
-            ...getGroupSetup(run.group, config.formType),
-            children: run.fields.map(field => ({ field: field.key })),
-          },
-        ],
+    layout.columns.map(column =>
+      toColumn(config, column, detailed, options.intl),
+    ),
+  columnGroup: buildGroupTree(layout.columns, config.formType).filter(
+    (node): node is GridColumnGroup => 'groupId' in node,
   ),
   groupParams: {
     groupId: layout.titleGroup ?? layout.section,
     disaster: config.formType,
     additionalChildren: getTitleRuns(layout, options).flatMap(run =>
-      run.fields.map(field => ({ field: field.key })),
+      run.columns.map(column => ({ field: column.key })),
     ),
   },
 });

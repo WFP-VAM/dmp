@@ -1,54 +1,10 @@
-import { field } from '../fieldBuilders';
 import { AnswersOf, KoboSubmissionMeta, QueryResponse } from '../submission';
 import { FieldDef } from '../types';
 import { FloodSpecificField, floodSpecificFields } from './flood.config';
+import { buildSharedFieldList } from './shared.submission';
 
-const shared = <K extends string, P extends string, O extends boolean>(
-  definition: Omit<FieldDef<K, P, O>, 'visibility' | 'section'>,
-): FieldDef<K, P, O> => field({ ...definition, visibility: ['hidden'], section: '' });
-
-/**
- * Reporter, location and disaster type questions of the flood form. They are
- * shown by the common form header, not by the config tables, so they stay out
- * of `floodFormConfig.fields`.
- */
-export const floodSharedFieldList = [
-  shared({ key: 'entryName', koboPath: 'g1/q_Enum', type: 'text', optional: false }),
-  shared({ key: 'function', koboPath: 'g1/q_Funtion', type: 'text', optional: true }),
-  shared({ key: 'phone', koboPath: 'g1/q_Phone', type: 'text', optional: true }),
-  shared({ key: 'entryDate', koboPath: 'g1/Date_report', type: 'date', optional: false }),
-  shared({
-    key: 'province',
-    koboPath: 'g2/Province',
-    type: 'text',
-    optional: false,
-    constraint: { length: 2 },
-  }),
-  shared({
-    key: 'district',
-    koboPath: 'g2/District',
-    type: 'text',
-    optional: false,
-    constraint: { length: 4 },
-  }),
-  shared({
-    key: 'commune',
-    koboPath: 'g2/Commune',
-    type: 'text',
-    optional: false,
-    constraint: { length: 6 },
-  }),
-  // select_multiple in Kobo: space separated village codes.
-  shared({ key: 'village', koboPath: 'g2/village', type: 'text', optional: true }),
-  shared({ key: 'disasterDate', koboPath: 'g2/Date_Dis', type: 'date', optional: false }),
-  shared({
-    key: 'disTyp',
-    koboPath: 'g2/DisTyp',
-    type: 'text',
-    optional: false,
-    constraint: { pattern: '^[0-9]+$' },
-  }),
-];
+/** Reporter, location and disaster type questions of the flood form. */
+export const floodSharedFieldList = buildSharedFieldList('g1', 'g2', 'village');
 
 type FloodSharedField = typeof floodSharedFieldList[number];
 

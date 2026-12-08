@@ -7,8 +7,12 @@ import {
   buildTranslationKeys,
   getSumKeys,
 } from '../factories';
+import { droughtFormConfig } from '../forms/drought.config';
+import { droughtAnswerFields } from '../forms/drought.submission';
 import { floodFormConfig } from '../forms/flood.config';
 import { floodAnswerFields } from '../forms/flood.submission';
+import { incidentFormConfig } from '../forms/incident.config';
+import { incidentAnswerFields } from '../forms/incident.submission';
 import { FORM_REGISTRY } from '../index';
 import { FormConfig } from '../types';
 import { validateConfig } from '../validateConfig';
@@ -30,15 +34,20 @@ const hasKey = (translations: Record<string, unknown>, key: string): boolean =>
       translations,
     ) === 'string';
 
-// Frozen copy of the hand-written `mapping/flood.ts` that the config replaced.
-const previousFloodKoboPaths = JSON.parse(
-  readFileSync(join(__dirname, 'fixtures/floodKoboPaths.json'), 'utf8'),
-) as Record<string, string>;
+const readFixture = <T>(name: string): T =>
+  JSON.parse(readFileSync(join(__dirname, `fixtures/${name}.json`), 'utf8')) as T;
 
-// Frozen answer paths of the hand-written FloodDto class that the config replaced.
-const previousFloodDtoAnswers = JSON.parse(
-  readFileSync(join(__dirname, 'fixtures/floodDtoAnswers.json'), 'utf8'),
-) as Record<string, 'optional' | 'required'>;
+// Frozen copies of the hand-written `mapping/<form>.ts` files and DTO classes
+// that the configs replaced.
+const parityCases = [
+  { form: 'flood', config: floodFormConfig as FormConfig, answerFields: floodAnswerFields },
+  { form: 'drought', config: droughtFormConfig as FormConfig, answerFields: droughtAnswerFields },
+  {
+    form: 'incident',
+    config: incidentFormConfig as FormConfig,
+    answerFields: incidentAnswerFields,
+  },
+];
 
 describe('form configs', () => {
   it.each(Object.entries(FORM_REGISTRY))('%s config is valid', (_, config) => {
@@ -81,30 +90,29 @@ describe('form configs', () => {
   });
 });
 
-describe('flood config parity with the previous mapping', () => {
-  const pathMap = buildKoboPathMap(floodFormConfig);
-
+describe.each(parityCases)('$form config parity with the previous code', (testCase) => {
   it('has the same koboPath as the previous mapping for every specific field', () => {
-    Object.entries(previousFloodKoboPaths).forEach(([key, koboPath]) => {
-      expect([key, pathMap[key as keyof typeof pathMap]]).toEqual([key, koboPath]);
-    });
+    expect(buildKoboPathMap(testCase.config)).toEqual(
+      readFixture<Record<string, string>>(`${testCase.form}KoboPaths`),
+    );
   });
 
-  it('declares the same answers as the previous FloodDto, with the same optionality', () => {
+  it('declares the same answers as the previous DTO, with the same optionality', () => {
     const answers = Object.fromEntries(
-      floodAnswerFields.map((field) => [field.koboPath, field.optional ? 'optional' : 'required']),
+      testCase.answerFields.map((field) => [
+        field.koboPath,
+        field.optional ? 'optional' : 'required',
+      ]),
     );
 
-    expect(answers).toEqual(previousFloodDtoAnswers);
+    expect(answers).toEqual(readFixture(`${testCase.form}DtoAnswers`));
   });
-});
 
-describe('translations', () => {
-  it.each(['en', 'km'])('has every flood label in %s.json', (lang) => {
+  it.each(['en', 'km'])('has every label in %s.json', (lang) => {
     const translations = readTranslations(lang);
 
     expect(
-      buildTranslationKeys(floodFormConfig).filter((key) => !hasKey(translations, key)),
+      buildTranslationKeys(testCase.config).filter((key) => !hasKey(translations, key)),
     ).toEqual([]);
   });
 });

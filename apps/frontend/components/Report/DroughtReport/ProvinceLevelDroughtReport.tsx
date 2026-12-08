@@ -14,7 +14,7 @@ export const ProvinceLevelDroughtReport = ({
         ({ columns, columnGroup, groupParams }, index) => (
           <ProvinceLevelReportTable
             locationParams={{
-              columns,
+              columns: columns(true),
               columnGroup,
               groupParams,
             }}

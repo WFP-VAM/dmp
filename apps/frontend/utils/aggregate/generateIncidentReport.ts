@@ -1,4 +1,8 @@
-import { IncidentSpecific, KoboCommonKeys } from '@wfp-dmp/interfaces';
+import {
+  getSumKeys,
+  incidentFormConfig,
+  KoboCommonKeys,
+} from '@wfp-dmp/interfaces';
 
 import { aggregate } from './aggregate';
 import {
@@ -6,7 +10,7 @@ import {
   provinceLevelReportCountKeys,
 } from './commonReportAggregateKeys';
 
-const sumKeys = Object.values(IncidentSpecific);
+const sumKeys = getSumKeys(incidentFormConfig);
 
 export const generateIncidentCommuneLevelReport = (
   data: Record<string, string | undefined>[],

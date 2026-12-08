@@ -28,25 +28,25 @@ export const DroughtTables = ({
   return (
     <ReportTablesWrapper>
       {getDroughtTablesMapping(intl).map(
-        ({ columns, columnGroup, groupParams }, index) => (
-          <DisasterTable
-            columns={columns}
-            columnGroup={
-              groupParams
-                ? wrapGroupAsTitle({
-                    columns,
-                    columnGroup,
-                    groupParams,
-                  })
-                : columnGroup
-            }
-            variant="open"
-            data={[{ id: 1, ...value }]}
-            onChange={onChange}
-            isEditable={isEditMode}
-            key={index}
-          />
-        ),
+        ({ columns: getColumns, columnGroup, groupParams }, index) => {
+          const columns = getColumns(false);
+
+          return (
+            <DisasterTable
+              columns={columns}
+              columnGroup={wrapGroupAsTitle({
+                columns,
+                columnGroup,
+                groupParams,
+              })}
+              variant="open"
+              data={[{ id: 1, ...value }]}
+              onChange={onChange}
+              isEditable={isEditMode}
+              key={index}
+            />
+          );
+        },
       )}
     </ReportTablesWrapper>
   );

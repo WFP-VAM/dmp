@@ -1,5 +1,5 @@
 import { DisasterType } from '../constants';
-import { FieldDef, FieldDisplay, Visibility } from './types';
+import { FieldDef, FieldDisplay, ReportDisplay, Visibility } from './types';
 
 interface CountOptions {
   /** Also shown in the summary report. */
@@ -8,6 +8,8 @@ interface CountOptions {
   hidden?: boolean;
   width?: number;
   emphasis?: boolean;
+  /** Report-only width or header group. */
+  report?: ReportDisplay;
   note?: string;
 }
 
@@ -37,7 +39,7 @@ export const createFieldBuilders = (formType: DisasterType) => {
   const count = <K extends string, P extends string>(
     key: K,
     koboPath: P,
-    { summary = false, hidden = false, width, emphasis, note }: CountOptions = {},
+    { summary = false, hidden = false, width, emphasis, report, note }: CountOptions = {},
   ): FieldDef<K, P, true> => ({
     key,
     koboPath,
@@ -48,13 +50,18 @@ export const createFieldBuilders = (formType: DisasterType) => {
     ...(hidden ? {} : { labelKey: `table.${formType}.column.${key}` }),
     constraint: { min: 0 },
     ...getCountDisplay(width, emphasis),
+    ...(report === undefined ? {} : { report }),
     ...(note === undefined ? {} : { note }),
   });
 
   // Generic over the field type, not its key, and left unconstrained so that
   // the keys of the wrapped fields stay literals instead of widening to string.
-  const group = <F>(name: string, fields: F[]): F[] =>
-    fields.map((fieldDef) => ({ ...fieldDef, group: name }));
+  // Nesting `group` calls builds a group path, outer group first.
+  const group = <F extends { group?: string }>(name: string, fields: F[]): F[] =>
+    fields.map((fieldDef) => ({
+      ...fieldDef,
+      group: fieldDef.group === undefined ? name : `${name}/${fieldDef.group}`,
+    }));
 
   const section = <F>(name: string, fields: F[]): F[] =>
     fields.map((fieldDef) => ({ ...fieldDef, section: name }));

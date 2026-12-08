@@ -25,7 +25,8 @@ export const IncidentTables = ({
   return (
     <ReportTablesWrapper>
       {incidentTablesMapping.map(
-        ({ columns, columnGroup, groupParams }, index) => {
+        ({ columns: getColumns, columnGroup, groupParams }, index) => {
+          const columns = getColumns(false);
           const group = wrapGroupAsTitle({ columns, columnGroup, groupParams });
 
           return (

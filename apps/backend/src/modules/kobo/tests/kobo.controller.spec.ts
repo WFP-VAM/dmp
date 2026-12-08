@@ -285,20 +285,31 @@ describe('KoboController', () => {
     });
   });
 
-  describe('PATCH form flood validation', () => {
+  describe('PATCH form answers validation', () => {
     it.each([
-      [{ 'g3/g4/TNumDeath': '-1' }, 'g3/g4/TNumDeath: min'],
-      [{ 'g2/flood_n': '11' }, 'g2/flood_n: choice'],
-      [{ 'g2/Province': '123' }, 'g2/Province: length'],
-      [{ 'g1/q_Enum': null }, 'g1/q_Enum: required'],
-      [{ 'g99/unknown': '1' }, 'g99/unknown: unknown field'],
-    ])('should return 400 for %j', async (data, message) => {
+      [FLOOD, { 'g3/g4/TNumDeath': '-1' }, 'g3/g4/TNumDeath: min'],
+      [FLOOD, { 'g2/flood_n': '11' }, 'g2/flood_n: choice'],
+      [FLOOD, { 'g2/Province': '123' }, 'g2/Province: length'],
+      [FLOOD, { 'g1/q_Enum': null }, 'g1/q_Enum: required'],
+      [FLOOD, { 'g99/unknown': '1' }, 'g99/unknown: unknown field'],
+      [
+        DROUGHT,
+        { 'group_em29q27/group_oh4fa74/Electric': '3' },
+        'group_em29q27/group_oh4fa74/Electric: choice',
+      ],
+      [DROUGHT, { 'g3/g4/TNumDeath': '1' }, 'g3/g4/TNumDeath: unknown field'],
+      [
+        INCIDENT,
+        { 'group_tc1fy38/group_th37h10/NumMeMising': '-2' },
+        'group_tc1fy38/group_th37h10/NumMeMising: min',
+      ],
+    ])('should return 400 for %s %j', async (disasterType, data, message) => {
       const patchFormSpy = jest.spyOn(koboService, 'patchForm').mockImplementation();
 
       const user = await userFactory.createOne({ roles: ['ncdm'] });
       const accessToken = authService.createAccessToken(user, 10000);
       await request(app.getHttpServer())
-        .patch(`/kobo/form/${FLOOD}/formTest`)
+        .patch(`/kobo/form/${disasterType}/formTest`)
         .set('Authorization', `Bearer ${accessToken}`)
         .send(data)
         .expect(400)

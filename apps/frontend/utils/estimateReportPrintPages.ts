@@ -9,12 +9,12 @@ import {
 } from '@wfp-dmp/interfaces';
 import { groupBy, map } from 'lodash';
 
-import { incidentTablesMapping } from 'components/FormValidation/IncidentFormValidation/incidentTablesMapping';
 import { droughtReportTablesMapping } from 'components/Report/DroughtReport/droughtReportTablesMapping';
 import { SummaryDroughtReportColumnSettings } from 'components/Report/DroughtReport/tablesConfig/SummaryReport';
 import { floodReportTablesMapping } from 'components/Report/FloodReport/floodReportTablesMapping';
 import { SummaryFloodReportColumnSettings } from 'components/Report/FloodReport/tablesConfig/SummaryReport';
 import { SummaryIncidentReportColumnSettings } from 'components/Report/IncidentReport/SummaryReport';
+import { incidentReportTablesMapping } from 'components/Report/IncidentReport/incidentReportTablesMapping';
 import {
   generateDroughtCommuneLevelReport,
   generateDroughtProvinceLevelReport,
@@ -167,7 +167,7 @@ const estimateIncidentPages = (
       : generateIncidentProvinceLevelReport(incidentSpecificForms),
   );
   const mappings = isAllColumnReport
-    ? incidentTablesMapping
+    ? incidentReportTablesMapping
     : [SummaryIncidentReportColumnSettings];
 
   const tablePages = reports.reduce(

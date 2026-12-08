@@ -22,8 +22,12 @@ export type FieldType =
  */
 export type Visibility = 'table' | 'report' | 'summary' | 'hidden';
 
-/** How a field is rolled up across submissions in reports. */
-export type Aggregate = 'sum' | 'none';
+/**
+ * How a field is rolled up across submissions in reports. `countByChoice`
+ * counts the submissions per choice, shown as one report column per choice
+ * named `<key>_<choice>`.
+ */
+export type Aggregate = 'sum' | 'none' | 'countByChoice';
 
 /** Mirrors XLSForm `constraint` expressions that DMP enforces when editing. */
 export interface FieldConstraint {
@@ -43,6 +47,14 @@ export interface FieldDisplay {
   width?: number;
   /** Bold header, and highlighted cells outside the detailed report. */
   emphasis?: boolean;
+}
+
+/** Report-only layout of a field. */
+export interface ReportDisplay {
+  /** Width of the report column, or of each choice column for `countByChoice`. */
+  width?: number;
+  /** Header group path in the report, replaces `group`. */
+  group?: string;
 }
 
 export interface FieldDef<
@@ -71,10 +83,13 @@ export interface FieldDef<
   choiceLabelKeys?: Record<string, string>;
   /**
    * Header group the column sits under inside its section's table, e.g.
-   * `deathToll`. Fields of a group must be next to each other in `fields`.
+   * `deathToll`. Nested groups are written as a path, outer group first, e.g.
+   * `plantation/crops`. Fields of a group must be next to each other in `fields`.
    */
   group?: string;
   display?: FieldDisplay;
+  /** Overrides for the detailed report, which can lay the field out differently. */
+  report?: ReportDisplay;
   /** Free-form note for maintainers. */
   note?: string;
 }

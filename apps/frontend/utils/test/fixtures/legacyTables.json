@@ -1,0 +1,3160 @@
+{
+  "droughtValidation": [
+    {
+      "columns": [
+        {
+          "field": "NumVillAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumVillAff",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFamAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumFamAff",
+          "highlighted": ""
+        },
+        {
+          "field": "NumPeoAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumPeoAff",
+          "highlighted": ""
+        },
+        {
+          "field": "NumMe",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumMe",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFe",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumFe",
+          "highlighted": ""
+        },
+        {
+          "field": "NumKid",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumKid",
+          "highlighted": ""
+        },
+        {
+          "field": "NumOld",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumOld",
+          "highlighted": ""
+        },
+        {
+          "field": "NumDisMising",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumDisMising",
+          "highlighted": ""
+        },
+        {
+          "field": "TNumDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.TNumDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumMeDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumMeDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFeDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumFeDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumKidDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumKidDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumOldDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumOldDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumDisDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumDisDeath",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "noWater",
+          "headerId": "table.DROUGHT.groupId.noWater",
+          "children": [
+            {
+              "field": "NumFamAff"
+            },
+            {
+              "field": "NumPeoAff"
+            },
+            {
+              "field": "NumMe"
+            },
+            {
+              "field": "NumFe"
+            },
+            {
+              "field": "NumKid"
+            },
+            {
+              "field": "NumOld"
+            },
+            {
+              "field": "NumDisMising"
+            }
+          ]
+        },
+        {
+          "groupId": "deathToll",
+          "headerId": "table.DROUGHT.groupId.deathToll",
+          "children": [
+            {
+              "field": "TNumDeath"
+            },
+            {
+              "field": "NumMeDeath"
+            },
+            {
+              "field": "NumFeDeath"
+            },
+            {
+              "field": "NumKidDeath"
+            },
+            {
+              "field": "NumOldDeath"
+            },
+            {
+              "field": "NumDisDeath"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "victimsAffected",
+        "disaster": "DROUGHT",
+        "additionalChildren": [
+          {
+            "field": "NumVillAff"
+          }
+        ]
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "FamAgriAff",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.FamAgriAff",
+          "highlighted": ""
+        },
+        {
+          "field": "FarmAff",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.FarmAff",
+          "highlighted": ""
+        },
+        {
+          "field": "FarmDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.FarmDam",
+          "highlighted": ""
+        },
+        {
+          "field": "SamNabAff",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.SamNabAff",
+          "highlighted": ""
+        },
+        {
+          "field": "SamNabDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.SamNabDam",
+          "highlighted": ""
+        },
+        {
+          "field": "PaddyAff",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PaddyAff",
+          "highlighted": ""
+        },
+        {
+          "field": "PaddyDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PaddyDam",
+          "highlighted": ""
+        },
+        {
+          "field": "CowDeath",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.CowDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "BaffoDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.BaffoDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "PigDeath",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PigDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "BirdDeath",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.BirdDeath",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "plantation",
+          "headerId": "table.DROUGHT.groupId.plantation",
+          "children": [
+            {
+              "field": "FamAgriAff"
+            },
+            {
+              "groupId": "crops",
+              "headerId": "table.DROUGHT.groupId.crops",
+              "children": [
+                {
+                  "field": "FarmAff"
+                },
+                {
+                  "field": "FarmDam"
+                }
+              ]
+            },
+            {
+              "groupId": "transplanted",
+              "headerId": "table.DROUGHT.groupId.transplanted",
+              "children": [
+                {
+                  "field": "SamNabAff"
+                },
+                {
+                  "field": "SamNabDam"
+                }
+              ]
+            },
+            {
+              "groupId": "paddy",
+              "headerId": "table.DROUGHT.groupId.paddy",
+              "children": [
+                {
+                  "field": "PaddyAff"
+                },
+                {
+                  "field": "PaddyDam"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "groupId": "livestock",
+          "headerId": "table.DROUGHT.groupId.livestock",
+          "children": [
+            {
+              "field": "CowDeath"
+            },
+            {
+              "field": "BaffoDeath"
+            },
+            {
+              "field": "PigDeath"
+            },
+            {
+              "field": "BirdDeath"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "agriculture",
+        "disaster": "DROUGHT",
+        "additionalChildren": []
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "NumSchNoHo2",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumSchNoHo2",
+          "highlighted": ""
+        },
+        {
+          "field": "BotSourTang",
+          "width": 150,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.BotSourTang",
+          "highlighted": ""
+        },
+        {
+          "field": "HSourNoTang",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.HSourNoTang",
+          "highlighted": ""
+        },
+        {
+          "field": "NoSourHtang",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NoSourHtang",
+          "highlighted": ""
+        },
+        {
+          "field": "NoBtSourTan",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NoBtSourTan",
+          "highlighted": ""
+        },
+        {
+          "field": "Electric",
+          "width": 100,
+          "type": "singleSelect",
+          "headerId": "table.DROUGHT.column.Electric",
+          "highlighted": "",
+          "valueOptions": [
+            {
+              "value": "1",
+              "label": "table.DROUGHT.dropdowns.elecPresent"
+            },
+            {
+              "value": "2",
+              "label": "table.DROUGHT.dropdowns.elecNotPresent"
+            },
+            {
+              "value": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "field": "HealCenNoHo2",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.HealCenNoHo2",
+          "highlighted": ""
+        },
+        {
+          "field": "HBotSourTang",
+          "width": 150,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.HBotSourTang",
+          "highlighted": ""
+        },
+        {
+          "field": "HaSouNoTang",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.HaSouNoTang",
+          "highlighted": ""
+        },
+        {
+          "field": "NoSourHatan",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NoSourHatan",
+          "highlighted": ""
+        },
+        {
+          "field": "NoBtSouTan",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NoBtSouTan",
+          "highlighted": ""
+        },
+        {
+          "field": "ElecForHeal",
+          "width": 100,
+          "type": "singleSelect",
+          "headerId": "table.DROUGHT.column.ElecForHeal",
+          "highlighted": "",
+          "valueOptions": [
+            {
+              "value": "1",
+              "label": "table.DROUGHT.dropdowns.elecPresent"
+            },
+            {
+              "value": "2",
+              "label": "table.DROUGHT.dropdowns.elecNotPresent"
+            },
+            {
+              "value": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "socialSectorAffected",
+          "headerId": "table.DROUGHT.groupId.socialSectorAffected",
+          "children": [
+            {
+              "groupId": "schoolsNoWater",
+              "headerId": "table.DROUGHT.groupId.schoolsNoWater",
+              "children": [
+                {
+                  "field": "NumSchNoHo2"
+                },
+                {
+                  "field": "BotSourTang"
+                },
+                {
+                  "field": "HSourNoTang"
+                },
+                {
+                  "field": "NoSourHtang"
+                },
+                {
+                  "field": "NoBtSourTan"
+                },
+                {
+                  "field": "Electric"
+                }
+              ]
+            },
+            {
+              "groupId": "healthCentersNoWater",
+              "headerId": "table.DROUGHT.groupId.healthCentersNoWater",
+              "children": [
+                {
+                  "field": "HealCenNoHo2"
+                },
+                {
+                  "field": "HBotSourTang"
+                },
+                {
+                  "field": "HaSouNoTang"
+                },
+                {
+                  "field": "NoSourHatan"
+                },
+                {
+                  "field": "NoBtSouTan"
+                },
+                {
+                  "field": "ElecForHeal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "columns": [
+        {
+          "field": "DamHavWater",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.DamHavWater",
+          "highlighted": ""
+        },
+        {
+          "field": "DamNoWater",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.DamNoWater",
+          "highlighted": ""
+        },
+        {
+          "field": "PondHavWat",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PondHavWat",
+          "highlighted": ""
+        },
+        {
+          "field": "PondNoWate",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PondNoWate",
+          "highlighted": ""
+        },
+        {
+          "field": "PlumWelHaWat",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PlumWelHaWat",
+          "highlighted": ""
+        },
+        {
+          "field": "PluWelNoWat",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PluWelNoWat",
+          "highlighted": ""
+        },
+        {
+          "field": "DigWelHaWat",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.DigWelHaWat",
+          "highlighted": ""
+        },
+        {
+          "field": "DigWelNoWat",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.DigWelNoWat",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "dam",
+          "headerId": "table.DROUGHT.groupId.dam",
+          "children": [
+            {
+              "field": "DamHavWater"
+            },
+            {
+              "field": "DamNoWater"
+            }
+          ]
+        },
+        {
+          "groupId": "pond",
+          "headerId": "table.DROUGHT.groupId.pond",
+          "children": [
+            {
+              "field": "PondHavWat"
+            },
+            {
+              "field": "PondNoWate"
+            }
+          ]
+        },
+        {
+          "groupId": "pumpWell",
+          "headerId": "table.DROUGHT.groupId.pumpWell",
+          "children": [
+            {
+              "field": "PlumWelHaWat"
+            },
+            {
+              "field": "PluWelNoWat"
+            }
+          ]
+        },
+        {
+          "groupId": "digWell",
+          "headerId": "table.DROUGHT.groupId.digWell",
+          "children": [
+            {
+              "field": "DigWelHaWat"
+            },
+            {
+              "field": "DigWelNoWat"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "irrigation",
+        "disaster": "DROUGHT",
+        "additionalChildren": []
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "NuVilNedHep",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NuVilNedHep",
+          "highlighted": ""
+        },
+        {
+          "field": "TNuFamNeHo2",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.TNuFamNeHo2",
+          "highlighted": ""
+        },
+        {
+          "field": "NumPeople",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumPeople",
+          "highlighted": ""
+        },
+        {
+          "field": "NumMen",
+          "width": 60,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumMen",
+          "highlighted": ""
+        },
+        {
+          "field": "NumWomen",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumWomen",
+          "highlighted": ""
+        },
+        {
+          "field": "NumKids",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumKids",
+          "highlighted": ""
+        },
+        {
+          "field": "NumElder",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumElder",
+          "highlighted": ""
+        },
+        {
+          "field": "NumDis",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumDis",
+          "highlighted": ""
+        },
+        {
+          "field": "NumWatTank",
+          "width": 128,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumWatTank",
+          "highlighted": ""
+        },
+        {
+          "field": "NuStorageFam",
+          "width": 152,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NuStorageFam",
+          "highlighted": ""
+        },
+        {
+          "field": "NumWateTank",
+          "width": 80,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumWateTank",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFilter",
+          "width": 96,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumFilter",
+          "highlighted": ""
+        },
+        {
+          "field": "NumWatePur",
+          "width": 112,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumWatePur",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "waterPeople",
+          "headerId": "table.DROUGHT.groupId.waterPeople",
+          "children": [
+            {
+              "field": "NuVilNedHep"
+            },
+            {
+              "field": "TNuFamNeHo2"
+            },
+            {
+              "field": "NumPeople"
+            },
+            {
+              "field": "NumMen"
+            },
+            {
+              "field": "NumWomen"
+            },
+            {
+              "field": "NumKids"
+            },
+            {
+              "field": "NumElder"
+            },
+            {
+              "field": "NumDis"
+            }
+          ]
+        },
+        {
+          "groupId": "waterConsumable",
+          "headerId": "table.DROUGHT.groupId.waterConsumable",
+          "children": [
+            {
+              "field": "NumWatTank"
+            },
+            {
+              "field": "NuStorageFam"
+            },
+            {
+              "field": "NumWateTank"
+            },
+            {
+              "field": "NumFilter"
+            },
+            {
+              "field": "NumWatePur"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "waterHousehold",
+        "disaster": "DROUGHT",
+        "additionalChildren": []
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "NumWatStor",
+          "width": 96,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumWatStor",
+          "highlighted": ""
+        },
+        {
+          "field": "WatSorRepar",
+          "width": 160,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.WatSorRepar",
+          "highlighted": ""
+        },
+        {
+          "field": "WatStoRepar",
+          "width": 160,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.WatStoRepar",
+          "highlighted": ""
+        },
+        {
+          "field": "SolarNeed",
+          "width": 112,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.SolarNeed",
+          "highlighted": ""
+        },
+        {
+          "field": "FanNeed",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.FanNeed",
+          "highlighted": ""
+        },
+        {
+          "field": "WatStorNed",
+          "width": 128,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.WatStorNed",
+          "highlighted": ""
+        },
+        {
+          "field": "WatSorRep",
+          "width": 160,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.WatSorRep",
+          "highlighted": ""
+        },
+        {
+          "field": "WatStoRep",
+          "width": 160,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.WatStoRep",
+          "highlighted": ""
+        },
+        {
+          "field": "NuSolarNeed",
+          "width": 128,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NuSolarNeed",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFanNeed",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumFanNeed",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "waterEducation",
+          "headerId": "table.DROUGHT.groupId.waterEducation",
+          "children": [
+            {
+              "field": "NumWatStor"
+            },
+            {
+              "field": "WatSorRepar"
+            },
+            {
+              "field": "WatStoRepar"
+            },
+            {
+              "field": "SolarNeed"
+            },
+            {
+              "field": "FanNeed"
+            }
+          ]
+        },
+        {
+          "groupId": "waterHealth",
+          "headerId": "table.DROUGHT.groupId.waterHealth",
+          "children": [
+            {
+              "field": "WatStorNed"
+            },
+            {
+              "field": "WatSorRep"
+            },
+            {
+              "field": "WatStoRep"
+            },
+            {
+              "field": "NuSolarNeed"
+            },
+            {
+              "field": "NumFanNeed"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "waterEducationHealth",
+        "disaster": "DROUGHT",
+        "additionalChildren": []
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "LandSize",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.LandSize",
+          "highlighted": ""
+        },
+        {
+          "field": "PumMachine",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PumMachine",
+          "highlighted": ""
+        },
+        {
+          "field": "NumGasoline",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumGasoline",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFam",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumFam",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [],
+      "groupParams": {
+        "groupId": "waterAgriculture",
+        "disaster": "DROUGHT",
+        "additionalChildren": [
+          {
+            "field": "LandSize"
+          },
+          {
+            "field": "PumMachine"
+          },
+          {
+            "field": "NumGasoline"
+          },
+          {
+            "field": "NumFam"
+          }
+        ]
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "FamNoIncom",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.FamNoIncom",
+          "highlighted": ""
+        },
+        {
+          "field": "PeoNoIncom",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PeoNoIncom",
+          "highlighted": ""
+        },
+        {
+          "field": "FamNoFod",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.FamNoFod",
+          "highlighted": ""
+        },
+        {
+          "field": "PeoNoFod",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PeoNoFod",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "workLoss",
+          "headerId": "table.DROUGHT.groupId.workLoss",
+          "children": [
+            {
+              "field": "FamNoIncom"
+            },
+            {
+              "field": "PeoNoIncom"
+            }
+          ]
+        },
+        {
+          "groupId": "foodNeed",
+          "headerId": "table.DROUGHT.groupId.foodNeed",
+          "children": [
+            {
+              "field": "FamNoFod"
+            },
+            {
+              "field": "PeoNoFod"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "foodWork",
+        "disaster": "DROUGHT",
+        "additionalChildren": []
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "NuKidColWat",
+          "width": 150,
+          "type": "singleSelect",
+          "headerId": "table.DROUGHT.column.NuKidColWat",
+          "highlighted": "",
+          "valueOptions": [
+            {
+              "value": "1",
+              "label": "table.DROUGHT.dropdowns.yes"
+            },
+            {
+              "value": "2",
+              "label": "table.DROUGHT.dropdowns.no"
+            },
+            {
+              "value": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "field": "IfYes",
+          "width": 120,
+          "type": "singleSelect",
+          "headerId": "table.DROUGHT.column.IfYes",
+          "highlighted": "",
+          "valueOptions": [
+            {
+              "value": "1",
+              "label": "table.DROUGHT.dropdowns.smallIncrease"
+            },
+            {
+              "value": "2",
+              "label": "table.DROUGHT.dropdowns.bigIncrease"
+            },
+            {
+              "value": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "field": "NuWoCollWat",
+          "width": 150,
+          "type": "singleSelect",
+          "headerId": "table.DROUGHT.column.NuWoCollWat",
+          "highlighted": "",
+          "valueOptions": [
+            {
+              "value": "1",
+              "label": "table.DROUGHT.dropdowns.yes"
+            },
+            {
+              "value": "2",
+              "label": "table.DROUGHT.dropdowns.no"
+            },
+            {
+              "value": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "field": "Yes",
+          "width": 120,
+          "type": "singleSelect",
+          "headerId": "table.DROUGHT.column.Yes",
+          "highlighted": "",
+          "valueOptions": [
+            {
+              "value": "1",
+              "label": "table.DROUGHT.dropdowns.smallIncrease"
+            },
+            {
+              "value": "2",
+              "label": "table.DROUGHT.dropdowns.bigIncrease"
+            },
+            {
+              "value": "",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "field": "TreatOccur",
+          "width": 120,
+          "type": "singleSelect",
+          "headerId": "table.DROUGHT.column.TreatOccur",
+          "highlighted": "",
+          "valueOptions": [
+            {
+              "value": "1",
+              "label": "table.DROUGHT.dropdowns.waterDispute"
+            },
+            {
+              "value": "2",
+              "label": "table.DROUGHT.dropdowns.sexualAbuse"
+            },
+            {
+              "value": "",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "defenseSecurity",
+          "headerId": "table.DROUGHT.groupId.defenseSecurity",
+          "children": [
+            {
+              "field": "NuKidColWat"
+            },
+            {
+              "field": "IfYes"
+            },
+            {
+              "field": "NuWoCollWat"
+            },
+            {
+              "field": "Yes"
+            },
+            {
+              "field": "TreatOccur"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "droughtReport": [
+    {
+      "columns": [
+        {
+          "field": "NumVillAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumVillAff",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFamAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumFamAff",
+          "highlighted": ""
+        },
+        {
+          "field": "NumPeoAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumPeoAff",
+          "highlighted": ""
+        },
+        {
+          "field": "NumMe",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumMe",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFe",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumFe",
+          "highlighted": ""
+        },
+        {
+          "field": "NumKid",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumKid",
+          "highlighted": ""
+        },
+        {
+          "field": "NumOld",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumOld",
+          "highlighted": ""
+        },
+        {
+          "field": "NumDisMising",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumDisMising",
+          "highlighted": ""
+        },
+        {
+          "field": "TNumDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.TNumDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumMeDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumMeDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFeDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumFeDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumKidDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumKidDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumOldDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumOldDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumDisDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumDisDeath",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "noWater",
+          "headerId": "table.DROUGHT.groupId.noWater",
+          "children": [
+            {
+              "field": "NumFamAff"
+            },
+            {
+              "field": "NumPeoAff"
+            },
+            {
+              "field": "NumMe"
+            },
+            {
+              "field": "NumFe"
+            },
+            {
+              "field": "NumKid"
+            },
+            {
+              "field": "NumOld"
+            },
+            {
+              "field": "NumDisMising"
+            }
+          ]
+        },
+        {
+          "groupId": "deathToll",
+          "headerId": "table.DROUGHT.groupId.deathToll",
+          "children": [
+            {
+              "field": "TNumDeath"
+            },
+            {
+              "field": "NumMeDeath"
+            },
+            {
+              "field": "NumFeDeath"
+            },
+            {
+              "field": "NumKidDeath"
+            },
+            {
+              "field": "NumOldDeath"
+            },
+            {
+              "field": "NumDisDeath"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "victimsAffected",
+        "disaster": "DROUGHT",
+        "additionalChildren": [
+          {
+            "field": "NumVillAff"
+          }
+        ]
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "FamAgriAff",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.FamAgriAff",
+          "highlighted": ""
+        },
+        {
+          "field": "FarmAff",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.FarmAff",
+          "highlighted": ""
+        },
+        {
+          "field": "FarmDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.FarmDam",
+          "highlighted": ""
+        },
+        {
+          "field": "SamNabAff",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.SamNabAff",
+          "highlighted": ""
+        },
+        {
+          "field": "SamNabDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.SamNabDam",
+          "highlighted": ""
+        },
+        {
+          "field": "PaddyAff",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PaddyAff",
+          "highlighted": ""
+        },
+        {
+          "field": "PaddyDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PaddyDam",
+          "highlighted": ""
+        },
+        {
+          "field": "CowDeath",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.CowDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "BaffoDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.BaffoDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "PigDeath",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PigDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "BirdDeath",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.BirdDeath",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "plantation",
+          "headerId": "table.DROUGHT.groupId.plantation",
+          "children": [
+            {
+              "field": "FamAgriAff"
+            },
+            {
+              "groupId": "crops",
+              "headerId": "table.DROUGHT.groupId.crops",
+              "children": [
+                {
+                  "field": "FarmAff"
+                },
+                {
+                  "field": "FarmDam"
+                }
+              ]
+            },
+            {
+              "groupId": "transplanted",
+              "headerId": "table.DROUGHT.groupId.transplanted",
+              "children": [
+                {
+                  "field": "SamNabAff"
+                },
+                {
+                  "field": "SamNabDam"
+                }
+              ]
+            },
+            {
+              "groupId": "paddy",
+              "headerId": "table.DROUGHT.groupId.paddy",
+              "children": [
+                {
+                  "field": "PaddyAff"
+                },
+                {
+                  "field": "PaddyDam"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "groupId": "livestock",
+          "headerId": "table.DROUGHT.groupId.livestock",
+          "children": [
+            {
+              "field": "CowDeath"
+            },
+            {
+              "field": "BaffoDeath"
+            },
+            {
+              "field": "PigDeath"
+            },
+            {
+              "field": "BirdDeath"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "agriculture",
+        "disaster": "DROUGHT",
+        "additionalChildren": []
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "NumSchNoHo2",
+          "width": 98,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumSchNoHo2",
+          "highlighted": ""
+        },
+        {
+          "field": "BotSourTang",
+          "width": 98,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.BotSourTang",
+          "highlighted": ""
+        },
+        {
+          "field": "HSourNoTang",
+          "width": 80,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.HSourNoTang",
+          "highlighted": ""
+        },
+        {
+          "field": "NoSourHtang",
+          "width": 128,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NoSourHtang",
+          "highlighted": ""
+        },
+        {
+          "field": "NoBtSourTan",
+          "width": 80,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NoBtSourTan",
+          "highlighted": ""
+        },
+        {
+          "field": "Electric_1",
+          "width": 65,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.Electric_1",
+          "highlighted": ""
+        },
+        {
+          "field": "Electric_2",
+          "width": 65,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.Electric_2",
+          "highlighted": ""
+        },
+        {
+          "field": "HealCenNoHo2",
+          "width": 105,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.HealCenNoHo2",
+          "highlighted": ""
+        },
+        {
+          "field": "HBotSourTang",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.HBotSourTang",
+          "highlighted": ""
+        },
+        {
+          "field": "HaSouNoTang",
+          "width": 80,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.HaSouNoTang",
+          "highlighted": ""
+        },
+        {
+          "field": "NoSourHatan",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NoSourHatan",
+          "highlighted": ""
+        },
+        {
+          "field": "NoBtSouTan",
+          "width": 75,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NoBtSouTan",
+          "highlighted": ""
+        },
+        {
+          "field": "ElecForHeal_1",
+          "width": 65,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.ElecForHeal_1",
+          "highlighted": ""
+        },
+        {
+          "field": "ElecForHeal_2",
+          "width": 65,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.ElecForHeal_2",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "schoolsNoWater",
+          "headerId": "table.DROUGHT.groupId.schoolsNoWater",
+          "children": [
+            {
+              "field": "NumSchNoHo2"
+            },
+            {
+              "field": "BotSourTang"
+            },
+            {
+              "field": "HSourNoTang"
+            },
+            {
+              "field": "NoSourHtang"
+            },
+            {
+              "field": "NoBtSourTan"
+            },
+            {
+              "groupId": "reportSchoolsElectric",
+              "headerId": "table.DROUGHT.groupId.reportSchoolsElectric",
+              "children": [
+                {
+                  "field": "Electric_1"
+                },
+                {
+                  "field": "Electric_2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "groupId": "healthCentersNoWater",
+          "headerId": "table.DROUGHT.groupId.healthCentersNoWater",
+          "children": [
+            {
+              "field": "HealCenNoHo2"
+            },
+            {
+              "field": "HBotSourTang"
+            },
+            {
+              "field": "HaSouNoTang"
+            },
+            {
+              "field": "NoSourHatan"
+            },
+            {
+              "field": "NoBtSouTan"
+            },
+            {
+              "groupId": "reportHealthElectric",
+              "headerId": "table.DROUGHT.groupId.reportHealthElectric",
+              "children": [
+                {
+                  "field": "ElecForHeal_1"
+                },
+                {
+                  "field": "ElecForHeal_2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "socialSectorAffected",
+        "disaster": "DROUGHT",
+        "additionalChildren": []
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "DamHavWater",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.DamHavWater",
+          "highlighted": ""
+        },
+        {
+          "field": "DamNoWater",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.DamNoWater",
+          "highlighted": ""
+        },
+        {
+          "field": "PondHavWat",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PondHavWat",
+          "highlighted": ""
+        },
+        {
+          "field": "PondNoWate",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PondNoWate",
+          "highlighted": ""
+        },
+        {
+          "field": "PlumWelHaWat",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PlumWelHaWat",
+          "highlighted": ""
+        },
+        {
+          "field": "PluWelNoWat",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PluWelNoWat",
+          "highlighted": ""
+        },
+        {
+          "field": "DigWelHaWat",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.DigWelHaWat",
+          "highlighted": ""
+        },
+        {
+          "field": "DigWelNoWat",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.DigWelNoWat",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "dam",
+          "headerId": "table.DROUGHT.groupId.dam",
+          "children": [
+            {
+              "field": "DamHavWater"
+            },
+            {
+              "field": "DamNoWater"
+            }
+          ]
+        },
+        {
+          "groupId": "pond",
+          "headerId": "table.DROUGHT.groupId.pond",
+          "children": [
+            {
+              "field": "PondHavWat"
+            },
+            {
+              "field": "PondNoWate"
+            }
+          ]
+        },
+        {
+          "groupId": "pumpWell",
+          "headerId": "table.DROUGHT.groupId.pumpWell",
+          "children": [
+            {
+              "field": "PlumWelHaWat"
+            },
+            {
+              "field": "PluWelNoWat"
+            }
+          ]
+        },
+        {
+          "groupId": "digWell",
+          "headerId": "table.DROUGHT.groupId.digWell",
+          "children": [
+            {
+              "field": "DigWelHaWat"
+            },
+            {
+              "field": "DigWelNoWat"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "irrigation",
+        "disaster": "DROUGHT",
+        "additionalChildren": []
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "NuVilNedHep",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NuVilNedHep",
+          "highlighted": ""
+        },
+        {
+          "field": "TNuFamNeHo2",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.TNuFamNeHo2",
+          "highlighted": ""
+        },
+        {
+          "field": "NumPeople",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumPeople",
+          "highlighted": ""
+        },
+        {
+          "field": "NumMen",
+          "width": 60,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumMen",
+          "highlighted": ""
+        },
+        {
+          "field": "NumWomen",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumWomen",
+          "highlighted": ""
+        },
+        {
+          "field": "NumKids",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumKids",
+          "highlighted": ""
+        },
+        {
+          "field": "NumElder",
+          "width": 70,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumElder",
+          "highlighted": ""
+        },
+        {
+          "field": "NumDis",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumDis",
+          "highlighted": ""
+        },
+        {
+          "field": "NumWatTank",
+          "width": 128,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumWatTank",
+          "highlighted": ""
+        },
+        {
+          "field": "NuStorageFam",
+          "width": 152,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NuStorageFam",
+          "highlighted": ""
+        },
+        {
+          "field": "NumWateTank",
+          "width": 80,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumWateTank",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFilter",
+          "width": 96,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumFilter",
+          "highlighted": ""
+        },
+        {
+          "field": "NumWatePur",
+          "width": 112,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumWatePur",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "waterPeople",
+          "headerId": "table.DROUGHT.groupId.waterPeople",
+          "children": [
+            {
+              "field": "NuVilNedHep"
+            },
+            {
+              "field": "TNuFamNeHo2"
+            },
+            {
+              "field": "NumPeople"
+            },
+            {
+              "field": "NumMen"
+            },
+            {
+              "field": "NumWomen"
+            },
+            {
+              "field": "NumKids"
+            },
+            {
+              "field": "NumElder"
+            },
+            {
+              "field": "NumDis"
+            }
+          ]
+        },
+        {
+          "groupId": "waterConsumable",
+          "headerId": "table.DROUGHT.groupId.waterConsumable",
+          "children": [
+            {
+              "field": "NumWatTank"
+            },
+            {
+              "field": "NuStorageFam"
+            },
+            {
+              "field": "NumWateTank"
+            },
+            {
+              "field": "NumFilter"
+            },
+            {
+              "field": "NumWatePur"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "waterHousehold",
+        "disaster": "DROUGHT",
+        "additionalChildren": []
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "NumWatStor",
+          "width": 96,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumWatStor",
+          "highlighted": ""
+        },
+        {
+          "field": "WatSorRepar",
+          "width": 160,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.WatSorRepar",
+          "highlighted": ""
+        },
+        {
+          "field": "WatStoRepar",
+          "width": 160,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.WatStoRepar",
+          "highlighted": ""
+        },
+        {
+          "field": "SolarNeed",
+          "width": 112,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.SolarNeed",
+          "highlighted": ""
+        },
+        {
+          "field": "FanNeed",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.FanNeed",
+          "highlighted": ""
+        },
+        {
+          "field": "WatStorNed",
+          "width": 128,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.WatStorNed",
+          "highlighted": ""
+        },
+        {
+          "field": "WatSorRep",
+          "width": 160,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.WatSorRep",
+          "highlighted": ""
+        },
+        {
+          "field": "WatStoRep",
+          "width": 160,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.WatStoRep",
+          "highlighted": ""
+        },
+        {
+          "field": "NuSolarNeed",
+          "width": 128,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NuSolarNeed",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFanNeed",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumFanNeed",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "waterEducation",
+          "headerId": "table.DROUGHT.groupId.waterEducation",
+          "children": [
+            {
+              "field": "NumWatStor"
+            },
+            {
+              "field": "WatSorRepar"
+            },
+            {
+              "field": "WatStoRepar"
+            },
+            {
+              "field": "SolarNeed"
+            },
+            {
+              "field": "FanNeed"
+            }
+          ]
+        },
+        {
+          "groupId": "waterHealth",
+          "headerId": "table.DROUGHT.groupId.waterHealth",
+          "children": [
+            {
+              "field": "WatStorNed"
+            },
+            {
+              "field": "WatSorRep"
+            },
+            {
+              "field": "WatStoRep"
+            },
+            {
+              "field": "NuSolarNeed"
+            },
+            {
+              "field": "NumFanNeed"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "waterEducationHealth",
+        "disaster": "DROUGHT",
+        "additionalChildren": []
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "LandSize",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.LandSize",
+          "highlighted": ""
+        },
+        {
+          "field": "PumMachine",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PumMachine",
+          "highlighted": ""
+        },
+        {
+          "field": "NumGasoline",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumGasoline",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFam",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NumFam",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [],
+      "groupParams": {
+        "groupId": "waterAgriculture",
+        "disaster": "DROUGHT",
+        "additionalChildren": [
+          {
+            "field": "LandSize"
+          },
+          {
+            "field": "PumMachine"
+          },
+          {
+            "field": "NumGasoline"
+          },
+          {
+            "field": "NumFam"
+          }
+        ]
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "FamNoIncom",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.FamNoIncom",
+          "highlighted": ""
+        },
+        {
+          "field": "PeoNoIncom",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PeoNoIncom",
+          "highlighted": ""
+        },
+        {
+          "field": "FamNoFod",
+          "width": 120,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.FamNoFod",
+          "highlighted": ""
+        },
+        {
+          "field": "PeoNoFod",
+          "width": 100,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.PeoNoFod",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "workLoss",
+          "headerId": "table.DROUGHT.groupId.workLoss",
+          "children": [
+            {
+              "field": "FamNoIncom"
+            },
+            {
+              "field": "PeoNoIncom"
+            }
+          ]
+        },
+        {
+          "groupId": "foodNeed",
+          "headerId": "table.DROUGHT.groupId.foodNeed",
+          "children": [
+            {
+              "field": "FamNoFod"
+            },
+            {
+              "field": "PeoNoFod"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "foodWork",
+        "disaster": "DROUGHT",
+        "additionalChildren": []
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "NuKidColWat_1",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NuKidColWat_1",
+          "highlighted": ""
+        },
+        {
+          "field": "NuKidColWat_2",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NuKidColWat_2",
+          "highlighted": ""
+        },
+        {
+          "field": "IfYes_1",
+          "width": 80,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.IfYes_1",
+          "highlighted": ""
+        },
+        {
+          "field": "IfYes_2",
+          "width": 80,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.IfYes_2",
+          "highlighted": ""
+        },
+        {
+          "field": "NuWoCollWat_1",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NuWoCollWat_1",
+          "highlighted": ""
+        },
+        {
+          "field": "NuWoCollWat_2",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.NuWoCollWat_2",
+          "highlighted": ""
+        },
+        {
+          "field": "Yes_1",
+          "width": 80,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.Yes_1",
+          "highlighted": ""
+        },
+        {
+          "field": "Yes_2",
+          "width": 80,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.Yes_2",
+          "highlighted": ""
+        },
+        {
+          "field": "TreatOccur_1",
+          "width": 96,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.TreatOccur_1",
+          "highlighted": ""
+        },
+        {
+          "field": "TreatOccur_2",
+          "width": 96,
+          "type": "number",
+          "headerId": "table.DROUGHT.column.TreatOccur_2",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "reportKidColWater",
+          "headerId": "table.DROUGHT.groupId.reportKidColWater",
+          "children": [
+            {
+              "field": "NuKidColWat_1"
+            },
+            {
+              "field": "NuKidColWat_2"
+            }
+          ]
+        },
+        {
+          "groupId": "reportKidColWaterIncrease",
+          "headerId": "table.DROUGHT.groupId.reportKidColWaterIncrease",
+          "children": [
+            {
+              "field": "IfYes_1"
+            },
+            {
+              "field": "IfYes_2"
+            }
+          ]
+        },
+        {
+          "groupId": "reportWomenColWater",
+          "headerId": "table.DROUGHT.groupId.reportWomenColWater",
+          "children": [
+            {
+              "field": "NuWoCollWat_1"
+            },
+            {
+              "field": "NuWoCollWat_2"
+            }
+          ]
+        },
+        {
+          "groupId": "reportWomenColWaterIncrease",
+          "headerId": "table.DROUGHT.groupId.reportWomenColWaterIncrease",
+          "children": [
+            {
+              "field": "Yes_1"
+            },
+            {
+              "field": "Yes_2"
+            }
+          ]
+        },
+        {
+          "groupId": "reportThreat",
+          "headerId": "table.DROUGHT.groupId.reportThreat",
+          "children": [
+            {
+              "field": "TreatOccur_1"
+            },
+            {
+              "field": "TreatOccur_2"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "defenseSecurity",
+        "disaster": "DROUGHT",
+        "additionalChildren": []
+      }
+    }
+  ],
+  "incidentValidation": [
+    {
+      "columns": [
+        {
+          "field": "NumVillAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumVillAff",
+          "highlighted": ""
+        },
+        {
+          "field": "NumPeoAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumPeoAff",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFamAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumFamAff",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFeAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumFeAff",
+          "highlighted": ""
+        },
+        {
+          "field": "NumDeathTo",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumDeathTo",
+          "highlighted": ""
+        },
+        {
+          "field": "NumMeDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumMeDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFeDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumFeDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumKidDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumKidDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumOldDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumOldDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumDisDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumDisDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "ToNumMising",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.ToNumMising",
+          "highlighted": ""
+        },
+        {
+          "field": "NumMeMising",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumMeMising",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFeMising",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumFeMising",
+          "highlighted": ""
+        },
+        {
+          "field": "NumKidMising",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumKidMising",
+          "highlighted": ""
+        },
+        {
+          "field": "NumOldMising",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumOldMising",
+          "highlighted": ""
+        },
+        {
+          "field": "NumDisMising",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumDisMising",
+          "highlighted": ""
+        },
+        {
+          "field": "ToNumInjure",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.ToNumInjure",
+          "highlighted": ""
+        },
+        {
+          "field": "NumMeInjure",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumMeInjure",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFeInjure",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumFeInjure",
+          "highlighted": ""
+        },
+        {
+          "field": "NumKidInjure",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumKidInjure",
+          "highlighted": ""
+        },
+        {
+          "field": "NumOldInjure",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumOldInjure",
+          "highlighted": ""
+        },
+        {
+          "field": "NumDisInjure",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumDisInjure",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "totalAffected",
+          "headerId": "table.INCIDENT.groupId.totalAffected",
+          "children": [
+            {
+              "field": "NumPeoAff"
+            },
+            {
+              "field": "NumFamAff"
+            },
+            {
+              "field": "NumFeAff"
+            }
+          ]
+        },
+        {
+          "groupId": "deathToll",
+          "headerId": "table.INCIDENT.groupId.deathToll",
+          "children": [
+            {
+              "field": "NumDeathTo"
+            },
+            {
+              "field": "NumMeDeath"
+            },
+            {
+              "field": "NumFeDeath"
+            },
+            {
+              "field": "NumKidDeath"
+            },
+            {
+              "field": "NumOldDeath"
+            },
+            {
+              "field": "NumDisDeath"
+            }
+          ]
+        },
+        {
+          "groupId": "missing",
+          "headerId": "table.INCIDENT.groupId.missing",
+          "children": [
+            {
+              "field": "ToNumMising"
+            },
+            {
+              "field": "NumMeMising"
+            },
+            {
+              "field": "NumFeMising"
+            },
+            {
+              "field": "NumKidMising"
+            },
+            {
+              "field": "NumOldMising"
+            },
+            {
+              "field": "NumDisMising"
+            }
+          ]
+        },
+        {
+          "groupId": "injured",
+          "headerId": "table.INCIDENT.groupId.injured",
+          "children": [
+            {
+              "field": "ToNumInjure"
+            },
+            {
+              "field": "NumMeInjure"
+            },
+            {
+              "field": "NumFeInjure"
+            },
+            {
+              "field": "NumKidInjure"
+            },
+            {
+              "field": "NumOldInjure"
+            },
+            {
+              "field": "NumDisInjure"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "victimsAffected",
+        "disaster": "INCIDENT",
+        "additionalChildren": [
+          {
+            "field": "NumVillAff"
+          }
+        ]
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "NumPeoEva",
+          "width": 96,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumPeoEva",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFamEva",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumFamEva",
+          "highlighted": ""
+        },
+        {
+          "field": "NumMeEva",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumMeEva",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFeEva",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumFeEva",
+          "highlighted": ""
+        },
+        {
+          "field": "NumKidEva",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumKidEva",
+          "highlighted": ""
+        },
+        {
+          "field": "NumOldEva",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumOldEva",
+          "highlighted": ""
+        },
+        {
+          "field": "NumDisEva",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumDisEva",
+          "highlighted": ""
+        },
+        {
+          "field": "NumPeoRe",
+          "width": 96,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumPeoRe",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFamRe",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumFamRe",
+          "highlighted": ""
+        },
+        {
+          "field": "NumMeRe",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumMeRe",
+          "highlighted": ""
+        },
+        {
+          "field": "NumFeRe",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumFeRe",
+          "highlighted": ""
+        },
+        {
+          "field": "NumKidRe",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumKidRe",
+          "highlighted": ""
+        },
+        {
+          "field": "NumOldRe",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumOldRe",
+          "highlighted": ""
+        },
+        {
+          "field": "NumDisRe",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumDisRe",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "evacuated",
+          "headerId": "table.INCIDENT.groupId.evacuated",
+          "children": [
+            {
+              "field": "NumFamEva"
+            },
+            {
+              "field": "NumPeoEva"
+            },
+            {
+              "field": "NumMeEva"
+            },
+            {
+              "field": "NumFeEva"
+            },
+            {
+              "field": "NumKidEva"
+            },
+            {
+              "field": "NumOldEva"
+            },
+            {
+              "field": "NumDisEva"
+            }
+          ]
+        },
+        {
+          "groupId": "relocated",
+          "headerId": "table.INCIDENT.groupId.relocated",
+          "children": [
+            {
+              "field": "NumFamRe"
+            },
+            {
+              "field": "NumPeoRe"
+            },
+            {
+              "field": "NumMeRe"
+            },
+            {
+              "field": "NumFeRe"
+            },
+            {
+              "field": "NumKidRe"
+            },
+            {
+              "field": "NumOldRe"
+            },
+            {
+              "field": "NumDisRe"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "victimsAffected",
+        "disaster": "INCIDENT",
+        "additionalChildren": []
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "PartlyBurn",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.PartlyBurn",
+          "highlighted": ""
+        },
+        {
+          "field": "CompletBurn",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.CompletBurn",
+          "highlighted": ""
+        },
+        {
+          "field": "SchAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.SchAff",
+          "highlighted": ""
+        },
+        {
+          "field": "SchDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.SchDam",
+          "highlighted": ""
+        },
+        {
+          "field": "HealthAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.HealthAff",
+          "highlighted": ""
+        },
+        {
+          "field": "HealthDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.HealthDam",
+          "highlighted": ""
+        },
+        {
+          "field": "RivBreakLo",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.RivBreakLo",
+          "highlighted": ""
+        },
+        {
+          "field": "RivBreakWid",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.RivBreakWid",
+          "highlighted": ""
+        },
+        {
+          "field": "NationalRod",
+          "width": 96,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NationalRod",
+          "highlighted": ""
+        },
+        {
+          "field": "RuralRoad",
+          "width": 96,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.RuralRoad",
+          "highlighted": ""
+        },
+        {
+          "field": "Bridge",
+          "width": 96,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.Bridge",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "house",
+          "headerId": "table.INCIDENT.groupId.house",
+          "children": [
+            {
+              "field": "PartlyBurn"
+            },
+            {
+              "field": "CompletBurn"
+            }
+          ]
+        },
+        {
+          "groupId": "school",
+          "headerId": "table.INCIDENT.groupId.school",
+          "children": [
+            {
+              "field": "SchAff"
+            },
+            {
+              "field": "SchDam"
+            }
+          ]
+        },
+        {
+          "groupId": "health",
+          "headerId": "table.INCIDENT.groupId.health",
+          "children": [
+            {
+              "field": "HealthAff"
+            },
+            {
+              "field": "HealthDam"
+            }
+          ]
+        },
+        {
+          "groupId": "landslides",
+          "headerId": "table.INCIDENT.groupId.landslides",
+          "children": [
+            {
+              "field": "RivBreakLo"
+            },
+            {
+              "field": "RivBreakWid"
+            },
+            {
+              "field": "NationalRod"
+            },
+            {
+              "field": "RuralRoad"
+            },
+            {
+              "field": "Bridge"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "buildingInfrastructure",
+        "disaster": "INCIDENT",
+        "additionalChildren": []
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "PagoAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.PagoAff",
+          "highlighted": ""
+        },
+        {
+          "field": "PagoDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.PagoDam",
+          "highlighted": ""
+        },
+        {
+          "field": "BuildingAff",
+          "width": 80,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.BuildingAff",
+          "highlighted": ""
+        },
+        {
+          "field": "BuildingDam",
+          "width": 80,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.BuildingDam",
+          "highlighted": ""
+        },
+        {
+          "field": "MarketAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.MarketAff",
+          "highlighted": ""
+        },
+        {
+          "field": "MarketDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.MarketDam",
+          "highlighted": ""
+        },
+        {
+          "field": "StorageAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.StorageAff",
+          "highlighted": ""
+        },
+        {
+          "field": "StorageDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.StorageDam",
+          "highlighted": ""
+        },
+        {
+          "field": "CraftAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.CraftAff",
+          "highlighted": ""
+        },
+        {
+          "field": "CraftDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.CraftDam",
+          "highlighted": ""
+        },
+        {
+          "field": "FactoryAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.FactoryAff",
+          "highlighted": ""
+        },
+        {
+          "field": "FactoryDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.FactoryDam",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "pagoda",
+          "headerId": "table.INCIDENT.groupId.pagoda",
+          "children": [
+            {
+              "field": "PagoAff"
+            },
+            {
+              "field": "PagoDam"
+            }
+          ]
+        },
+        {
+          "groupId": "admin",
+          "headerId": "table.INCIDENT.groupId.admin",
+          "children": [
+            {
+              "field": "BuildingAff"
+            },
+            {
+              "field": "BuildingDam"
+            }
+          ]
+        },
+        {
+          "groupId": "market",
+          "headerId": "table.INCIDENT.groupId.market",
+          "children": [
+            {
+              "field": "MarketAff"
+            },
+            {
+              "field": "MarketDam"
+            }
+          ]
+        },
+        {
+          "groupId": "warehouse",
+          "headerId": "table.INCIDENT.groupId.warehouse",
+          "children": [
+            {
+              "field": "StorageAff"
+            },
+            {
+              "field": "StorageDam"
+            }
+          ]
+        },
+        {
+          "groupId": "workshop",
+          "headerId": "table.INCIDENT.groupId.workshop",
+          "children": [
+            {
+              "field": "CraftAff"
+            },
+            {
+              "field": "CraftDam"
+            }
+          ]
+        },
+        {
+          "groupId": "factory",
+          "headerId": "table.INCIDENT.groupId.factory",
+          "children": [
+            {
+              "field": "FactoryAff"
+            },
+            {
+              "field": "FactoryDam"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "social",
+        "disaster": "INCIDENT",
+        "additionalChildren": []
+      }
+    },
+    {
+      "columns": [
+        {
+          "field": "CropAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.CropAff",
+          "highlighted": ""
+        },
+        {
+          "field": "CropDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.CropDam",
+          "highlighted": ""
+        },
+        {
+          "field": "SamnabAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.SamnabAff",
+          "highlighted": ""
+        },
+        {
+          "field": "SamnabDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.SamnabDam",
+          "highlighted": ""
+        },
+        {
+          "field": "PaddyAff",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.PaddyAff",
+          "highlighted": ""
+        },
+        {
+          "field": "PaddyDam",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.PaddyDam",
+          "highlighted": ""
+        },
+        {
+          "field": "CowDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.CowDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "BaffoDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.BaffoDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "PigDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.PigDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "ChickDeath",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.ChickDeath",
+          "highlighted": ""
+        },
+        {
+          "field": "NumJungleAf",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.NumJungleAf",
+          "highlighted": ""
+        },
+        {
+          "field": "FarmAf",
+          "width": 72,
+          "type": "number",
+          "headerId": "table.INCIDENT.column.FarmAf",
+          "highlighted": ""
+        }
+      ],
+      "columnGroup": [
+        {
+          "groupId": "crop",
+          "headerId": "table.INCIDENT.groupId.crop",
+          "children": [
+            {
+              "field": "CropAff"
+            },
+            {
+              "field": "CropDam"
+            }
+          ]
+        },
+        {
+          "groupId": "transplanted",
+          "headerId": "table.INCIDENT.groupId.transplanted",
+          "children": [
+            {
+              "field": "SamnabAff"
+            },
+            {
+              "field": "SamnabDam"
+            }
+          ]
+        },
+        {
+          "groupId": "paddy",
+          "headerId": "table.INCIDENT.groupId.paddy",
+          "children": [
+            {
+              "field": "PaddyAff"
+            },
+            {
+              "field": "PaddyDam"
+            }
+          ]
+        },
+        {
+          "groupId": "livestock",
+          "headerId": "table.INCIDENT.groupId.livestock",
+          "children": [
+            {
+              "field": "CowDeath"
+            },
+            {
+              "field": "BaffoDeath"
+            },
+            {
+              "field": "PigDeath"
+            },
+            {
+              "field": "ChickDeath"
+            }
+          ]
+        },
+        {
+          "groupId": "forestFarm",
+          "headerId": "table.INCIDENT.groupId.forestFarm",
+          "children": [
+            {
+              "field": "NumJungleAf"
+            },
+            {
+              "field": "FarmAf"
+            }
+          ]
+        }
+      ],
+      "groupParams": {
+        "groupId": "social",
+        "disaster": "INCIDENT",
+        "additionalChildren": []
+      }
+    }
+  ]
+}

@@ -23,6 +23,10 @@ const getFieldRules = (config: FormConfig): FieldRule[] => [
     (field) => field.aggregate === 'sum' && !isNumericField(field),
     'aggregate "sum" on a non-numeric field',
   ],
+  [
+    (field) => field.aggregate === 'countByChoice' && field.allowedValues === undefined,
+    'aggregate "countByChoice" on a field without allowedValues',
+  ],
   [(field) => isShown(field) && field.labelKey === undefined, 'visible field has no labelKey'],
   [
     (field) =>
@@ -33,13 +37,44 @@ const getFieldRules = (config: FormConfig): FieldRule[] => [
   ],
 ];
 
-/** A header group must cover consecutive columns of a single section. */
-const findSplitGroups = (config: FormConfig): string[] => {
-  const runs = getFields(config)
-    .map((field) => (field.group === undefined ? '' : `${field.section}/${field.group}`))
-    .filter((run, index, all) => index === 0 || all[index - 1] !== run);
+const getGroupPrefixes = (group: string | undefined): string[] =>
+  (group ?? '')
+    .split('/')
+    .filter((segment) => segment !== '')
+    .map((_, index, segments) => segments.slice(0, index + 1).join('/'));
 
-  return findDuplicates(runs).filter((run) => run !== '');
+/**
+ * A header group, and each of its outer groups, must cover consecutive columns
+ * of a single section, in the tables and in the report.
+ */
+const findSplitGroups = (config: FormConfig): string[] => {
+  const fields = getFields(config);
+  const groupOf = [
+    (field: FieldDef) => field.group,
+    (field: FieldDef) => field.report?.group ?? field.group,
+  ];
+  const maxDepth = Math.max(
+    0,
+    ...fields.flatMap((field) => groupOf.map((get) => getGroupPrefixes(get(field)).length)),
+  );
+
+  return [
+    ...new Set(
+      groupOf.flatMap((get) =>
+        Array.from({ length: maxDepth }, (_, depth) => {
+          const runs = fields
+            .map((field) => {
+              const prefixes = getGroupPrefixes(get(field));
+
+              return depth < prefixes.length ? `${field.section}/${prefixes[depth]}` : '';
+            })
+            .filter((run, index, all) => index === 0 || all[index - 1] !== run);
+
+          return findDuplicates(runs).filter((run) => run !== '');
+        }).flat(),
+      ),
+    ),
+  ];
 };
 
 /** Structural checks run in CI. Returns a list of errors, empty when the config is valid. */

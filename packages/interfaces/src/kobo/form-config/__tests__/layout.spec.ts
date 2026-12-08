@@ -5,6 +5,7 @@ import { FLOOD } from '../../constants';
 import { FloodSpecific, floodSpecificKeys } from '../../mapping/flood';
 import { koboKeys } from '../../mapping/keys';
 import { floodFormConfig } from '../forms/flood.config';
+import { FORM_REGISTRY } from '../index';
 import { buildSectionLayouts, getHeaderGroups } from '../layout';
 import { FieldDef, FormConfig } from '../types';
 import { validateConfig } from '../validateConfig';
@@ -29,12 +30,12 @@ const previousTables = JSON.parse(
 
 const enTranslations = JSON.parse(
   readFileSync(join(__dirname, '../../../../../../apps/frontend/translations/en.json'), 'utf8'),
-) as { table: { FLOOD: { groupId: Record<string, string> } } };
+) as { table: Record<string, { groupId: Record<string, string> }> };
 
-const toColumn = (field: FieldDef): LayoutColumn => ({
-  field: field.key,
-  ...(field.display?.width === undefined ? {} : { width: field.display.width }),
-  ...(field.display?.emphasis === true ? { emphasis: true } : {}),
+const toColumn = (column: { key: string; width?: number; emphasis?: boolean }): LayoutColumn => ({
+  field: column.key,
+  ...(column.width === undefined ? {} : { width: column.width }),
+  ...(column.emphasis === true ? { emphasis: true } : {}),
 });
 
 describe('flood table layout', () => {
@@ -51,7 +52,7 @@ describe('flood table layout', () => {
         titleGroup: layout.titleGroup,
         runs: layout.runs.map((run) => ({
           ...(run.group === undefined ? {} : { group: run.group }),
-          columns: run.fields.map(toColumn),
+          columns: run.columns.map(toColumn),
         })),
       })),
     ).toEqual(previousTables);
@@ -74,11 +75,14 @@ describe('flood table layout', () => {
     );
   });
 
-  it('has a translation for every header group', () => {
-    const groupIds = enTranslations.table.FLOOD.groupId;
+  it.each(Object.values(FORM_REGISTRY))(
+    'has a translation for every $formType header group',
+    (config) => {
+      const groupIds = enTranslations.table[config.formType].groupId;
 
-    expect(getHeaderGroups(floodFormConfig).filter((group) => !(group in groupIds))).toEqual([]);
-  });
+      expect(getHeaderGroups(config).filter((group) => !(group in groupIds))).toEqual([]);
+    },
+  );
 });
 
 describe('mapping derived from the config', () => {
