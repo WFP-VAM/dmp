@@ -7,8 +7,7 @@ import {
 } from '@nestjs/common';
 
 // Comma-separated "partnerName:apiKey" pairs, e.g. "idpoor:abc123,someOtherPartner:def456".
-// See docs/adr/003-partner-api-approach.md: a shared/per-partner API key plus request logging
-// is the agreed baseline for the current partner scale.
+// A per-partner API key plus request logging is enough at the current partner scale.
 const parsePartnerApiKeys = (raw: string | undefined): Map<string, string> => {
   const entries = (raw ?? '')
     .split(',')

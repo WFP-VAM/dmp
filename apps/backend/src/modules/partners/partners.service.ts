@@ -4,7 +4,7 @@ import {
   FLOOD,
   FloodAffectedVillageDto,
   FloodQueryResponseDto,
-  koboKeys,
+  floodSharedKeys,
   parseAffectedVillageCodes,
   villageToCommune,
 } from '@wfp-dmp/interfaces';
@@ -21,8 +21,8 @@ export class PartnersService {
     startDate: string,
     endDate: string,
   ): Promise<FloodQueryResponseDto> {
-    // Approved-only filter is enforced here, not by Kobo permissions — see
-    // docs/adr/003-partner-api-approach.md. The service account behind this HttpService
+    // Approved-only filter is enforced here, not by Kobo permissions: Kobo's "View
+    // submissions" grant ignores validation status. The service account behind this HttpService
     // (KOBO_PUBLIC_API_TOKEN) can technically see all submissions; every call from this
     // service must include this filter.
     //
@@ -34,7 +34,7 @@ export class PartnersService {
 
     const query = {
       ...(skipApprovalFilter ? {} : { '_validation_status.uid': 'validation_status_approved' }),
-      [koboKeys[FLOOD].disasterDate]: { $gte: startDate, $lte: endDate },
+      [floodSharedKeys.disasterDate]: { $gte: startDate, $lte: endDate },
     };
 
     const { data: firstPage } = await this.httpService.axiosRef.get<FloodQueryResponseDto>(
@@ -64,7 +64,7 @@ export class PartnersService {
     const { results } = await this.getAllApprovedFloodPages(startDate, endDate);
 
     return results.flatMap((submission) => {
-      const villageCodes = parseAffectedVillageCodes(submission['g2/village']);
+      const villageCodes = parseAffectedVillageCodes(submission[floodSharedKeys.village]);
 
       return villageCodes.map(
         (villageCode): FloodAffectedVillageDto => ({
@@ -72,7 +72,7 @@ export class PartnersService {
           gazetteerLevel: 'village',
           communeCode: villageToCommune[villageCode],
           floodAffected: true,
-          disasterDate: submission['g2/Date_Dis'],
+          disasterDate: submission[floodSharedKeys.disasterDate],
           submissionId: submission._id,
         }),
       );

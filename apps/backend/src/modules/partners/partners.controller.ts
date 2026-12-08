@@ -17,7 +17,7 @@ export class PartnersController {
     @Req() request: PartnerRequest,
     @Query() filters: GetFloodAffectedVillagesDto,
   ): Promise<FloodAffectedVillageDto[]> {
-    // Minimal audit trail per docs/adr/003-partner-api-approach.md: who queried what, when.
+    // Minimal audit trail: who queried what, when.
     this.logger.log(
       `partner=${request.partnerName ?? 'unknown'} startDate=${filters.startDate} endDate=${
         filters.endDate

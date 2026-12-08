@@ -81,7 +81,8 @@ class EnvironmentVariables {
   @IsString()
   TELEGRAM_NCDM_CHAT_ID!: string;
 
-  // Separate read-only Kobo credential for the partners API (see docs/adr/003-partner-api-approach.md).
+  // Separate read-only Kobo credential for the partners API, so rotating it never touches
+  // the validation workflow token (KOBO_TOKEN).
   // Optional until the partners module is deployed/enabled for a given environment.
   @IsOptional()
   @IsString()
