@@ -19,20 +19,10 @@
 
 If changes have been made to the KOBO forms, you can follow the step by step below to update the DMP tables and reports.
 
-1. In `/packages/interfaces`:
-
-- Add the new fields to the corresponding Dto file. Eg. [FloodDto.ts](../../packages/interfaces/src/kobo/FloodDto.ts)
-- Update the mapping file. Eg. [flood.ts](../../packages/interfaces/src/kobo/mapping/flood.ts)
-
-2. In `frontend`:
-
-- Add the new fields to the table configuration for the main tables. Eg. `FloodFormValidation/tablesConfig/Agriculture.tsx`
-- Add the new fields to the report table configuration if required. Eg. `Report/FloodReport/tablesConfig/ReportFoodNeeds.tsx`
-- Add the new fields to the summary table configuration if requried. Eg. `Report/FloodReport/tablesConfig/SummaryReport.tsx`
-
-3. In `translations`
-
-- Add the necessary key mapping to both the `en.json` and `km.json` files.
+1. Add or change the field in its form config, in [`packages/interfaces/src/kobo/form-config/forms`](../../packages/interfaces/src/kobo/form-config/forms) (`flood.config.ts`, `drought.config.ts` or `incident.config.ts`). The Kobo paths, the DTO types, the validation and report tables, the report sums and the checks on edits are all built from it. See the [form config README](../../packages/interfaces/src/kobo/form-config/README.md).
+2. Add the labels to both `translations/en.json` and `translations/km.json`.
+3. The summary reports and the flood food needs and threat tables are still written by hand: update them in `components/Report` if the field belongs there.
+4. Run `pnpm --filter @wfp-dmp/interfaces test`, which checks the configs and their labels.
 
 To dump every English/Khmer string (UI chrome, communes, villages) into one CSV for translation review:
 

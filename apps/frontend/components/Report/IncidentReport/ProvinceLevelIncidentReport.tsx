@@ -1,5 +1,5 @@
 import { ProvinceLevelReportTable } from 'components/DisasterTable/ProvinceLevelReportTable';
-import { incidentTablesMapping } from 'components/FormValidation/IncidentFormValidation/incidentTablesMapping';
+import { incidentReportTablesMapping } from 'components/Report/IncidentReport/incidentReportTablesMapping';
 import ReportTablesWrapper from 'components/ReportTablesWrapper';
 
 export const ProvinceLevelIncidentReport = ({
@@ -9,11 +9,11 @@ export const ProvinceLevelIncidentReport = ({
 }) => {
   return (
     <ReportTablesWrapper>
-      {incidentTablesMapping.map(
+      {incidentReportTablesMapping.map(
         ({ columns, columnGroup, groupParams }, index) => (
           <ProvinceLevelReportTable
             locationParams={{
-              columns,
+              columns: columns(true),
               columnGroup,
               groupParams,
             }}

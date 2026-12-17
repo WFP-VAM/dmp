@@ -1,29 +1,15 @@
-import { GridColDef, GridColumnGroupingModel } from '@mui/x-data-grid';
+import { droughtFormConfig, FormConfig } from '@wfp-dmp/interfaces';
 
-import { AgricultureColumnSettings } from 'components/FormValidation/DroughtFormValidation/tablesConfig/Agriculture';
-import { IrrigationColumnSettings } from 'components/FormValidation/DroughtFormValidation/tablesConfig/Irrigation';
-import { NumAffectedColumnSettings } from 'components/FormValidation/DroughtFormValidation/tablesConfig/NumAffected';
-import { WaterEducationHealthColumnSettings } from 'components/FormValidation/DroughtFormValidation/tablesConfig/WaterEducationHealth';
-import { WaterHouseholdColumnSettings } from 'components/FormValidation/DroughtFormValidation/tablesConfig/WaterHousehold';
-import { FoodWorkColumnSettings } from 'components/FormValidation/DroughtFormValidation/tablesConfig/foodWork';
-import { WaterAgricultureColumnSettings } from 'components/FormValidation/DroughtFormValidation/tablesConfig/waterAgriculture';
-import { ColumnSetupParams } from 'utils/tableFormatting';
+import {
+  ConfigTableSettings,
+  getConfigTables,
+  getTableSections,
+} from 'utils/formConfigTables';
 
-import { ReportDefenseSecurityColumnSettings } from './tablesConfig/ReportDefenseSecurity';
-import { ReportSocialSectorAffectedColumnSettings } from './tablesConfig/ReportSocialSectorAffected';
+const config = droughtFormConfig as FormConfig;
 
-export const droughtReportTablesMapping: {
-  columns: GridColDef[];
-  columnGroup: GridColumnGroupingModel;
-  groupParams: ColumnSetupParams;
-}[] = [
-  NumAffectedColumnSettings,
-  AgricultureColumnSettings,
-  ReportSocialSectorAffectedColumnSettings,
-  IrrigationColumnSettings,
-  WaterHouseholdColumnSettings,
-  WaterEducationHealthColumnSettings,
-  WaterAgricultureColumnSettings,
-  FoodWorkColumnSettings,
-  ReportDefenseSecurityColumnSettings,
-];
+// Select fields are counted per choice in the report, one column per choice.
+export const droughtReportTablesMapping: ConfigTableSettings[] =
+  getConfigTables(config, 'report', getTableSections(config), {
+    titleOnLeadingColumnsOnly: true,
+  });

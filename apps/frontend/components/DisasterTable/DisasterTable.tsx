@@ -47,6 +47,16 @@ const isLastCovered = (group: GridColumnNode[], field: string): boolean => {
   return false;
 };
 
+/**
+ * Enter commits a cell. Without this it also submits the surrounding form,
+ * before the grid has passed the new value on.
+ */
+const preventSubmitOnEnter = (event: React.KeyboardEvent) => {
+  if (event.key === 'Enter' && event.target instanceof HTMLInputElement) {
+    event.preventDefault();
+  }
+};
+
 export type DisasterTableVariant = 'open' | 'bordered';
 
 export interface DisasterTableProps {
@@ -309,6 +319,7 @@ export const DisasterTable = ({
           ref={outerRef}
           onMouseEnter={() => setHovering(true)}
           onMouseLeave={() => setHovering(false)}
+          onKeyDown={preventSubmitOnEnter}
           sx={{
             overflow: 'scroll',
             '@media print': {

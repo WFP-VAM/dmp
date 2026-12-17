@@ -12,7 +12,7 @@ import { useIntl } from 'react-intl';
 
 import { useAuth } from 'context/auth';
 import villages from 'translations/villages.json';
-import { getVillageOptions, isVillageInCommune } from 'utils/villages';
+import { getVillageOptions, shouldKeepVillage } from 'utils/villages';
 
 import MultiSelect from './MultiSelect';
 
@@ -27,6 +27,7 @@ const getCommunesFilteredByDistrict = (districtValue: string[]) => {
   });
 };
 const allVillages = Object.keys(villages.en);
+const knownVillages = new Set(allVillages);
 
 const VillageFilter = ({
   villages: selectedVillages,
@@ -210,7 +211,7 @@ export const RegionFilters = ({
               ...(value.village !== undefined
                 ? {
                     village: value.village.filter(village =>
-                      v.some(commune => isVillageInCommune(village, commune)),
+                      shouldKeepVillage(village, v, knownVillages),
                     ),
                   }
                 : {}),

@@ -30,15 +30,11 @@ export const FloodTables = ({
           return (
             <DisasterTable
               columns={cols}
-              columnGroup={
-                groupParams
-                  ? wrapGroupAsTitle({
-                      columns: cols,
-                      columnGroup: group,
-                      groupParams,
-                    })
-                  : group
-              }
+              columnGroup={wrapGroupAsTitle({
+                columns: cols,
+                columnGroup: group,
+                groupParams,
+              })}
               data={[{ id: 1, ...value }]}
               onChange={onChange}
               isEditable={isEditMode}

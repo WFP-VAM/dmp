@@ -1,5 +1,9 @@
-import { DroughtSpecific, KoboCommonKeys } from '@wfp-dmp/interfaces';
-import { omit } from 'lodash';
+import {
+  droughtFormConfig,
+  getCountByChoiceKeys,
+  getSumKeys,
+  KoboCommonKeys,
+} from '@wfp-dmp/interfaces';
 
 import { aggregate } from './aggregate';
 import {
@@ -7,17 +11,9 @@ import {
   provinceLevelReportCountKeys,
 } from './commonReportAggregateKeys';
 
-const countCategoriesKeys = [
-  DroughtSpecific.Electric,
-  DroughtSpecific.ElecForHeal,
-  DroughtSpecific.NuKidColWat,
-  DroughtSpecific.IfYes,
-  DroughtSpecific.NuWoCollWat,
-  DroughtSpecific.Yes,
-  DroughtSpecific.TreatOccur,
-];
+const countCategoriesKeys = getCountByChoiceKeys(droughtFormConfig);
 
-const sumKeys = Object.values(omit(DroughtSpecific, countCategoriesKeys));
+const sumKeys = getSumKeys(droughtFormConfig);
 
 export const generateDroughtCommuneLevelReport = (
   data: Record<string, string | undefined>[],

@@ -9,6 +9,17 @@ export const isVillageInCommune = (village: string, commune: string) =>
     .padStart(VILLAGE_CODE_LENGTH, '0')
     .startsWith(commune.padStart(COMMUNE_CODE_LENGTH, '0'));
 
+// Gazetteer villages stay only when they belong to a still-selected commune.
+// A code that is not in the gazetteer is kept, so an unknown value is not
+// dropped just because the commune selection changed.
+export const shouldKeepVillage = (
+  village: string,
+  selectedCommunes: string[],
+  knownVillages: ReadonlySet<string>,
+) =>
+  selectedCommunes.some(commune => isVillageInCommune(village, commune)) ||
+  !knownVillages.has(village);
+
 // Villages of the selected communes, plus any already selected village that
 // cannot be matched (unknown code, data inconsistency), so it is never dropped
 // silently from the form state.

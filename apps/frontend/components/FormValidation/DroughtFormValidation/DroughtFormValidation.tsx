@@ -8,13 +8,13 @@ import {
   koboKeys,
 } from '@wfp-dmp/interfaces';
 import dayjs from 'dayjs';
-import { pick } from 'lodash';
+import { isEmpty, pick } from 'lodash';
 import { useRouter } from 'next/router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 
 import { usePatchForm } from 'services/api/kobo/usePatchForm';
-import { formatFormToRaw } from 'utils/formatFormToRaw';
+import { formatChangesToRaw } from 'utils/formatFormToRaw';
 import {
   formatDroughtFields,
   formatVillageValues,
@@ -27,6 +27,28 @@ import FormValidationHeader from '../FormValidationHeader';
 import { DroughtFormType } from './DroughtFormType';
 import { DroughtTables } from './DroughtTables';
 
+const toFormValues = (validationForm: DroughtDto): DroughtFormType => {
+  const formattedForm = formatDroughtFields(validationForm);
+
+  return {
+    region: {
+      province: [formattedForm.province],
+      district: [formattedForm.district],
+      commune: [formattedForm.commune],
+      village: formatVillageValues(formattedForm.village),
+    },
+    interviewer: formattedForm.entryName ?? '',
+    disTyp: formattedForm.disTyp,
+    phone: formattedForm.phone ?? '',
+    reportDate: dayjs(formattedForm.entryDate, 'YYYY-MM-DD'),
+    incidentDate: dayjs(formattedForm.disasterDate, 'YYYY-MM-DD'),
+    specific: pick(
+      formattedForm,
+      Object.keys(droughtSpecificKeys) as (keyof typeof droughtSpecificKeys)[],
+    ),
+  };
+};
+
 export const DroughtFormValidation = ({
   validationForm,
 }: {
@@ -37,30 +59,11 @@ export const DroughtFormValidation = ({
   const showFormUpdateError = useShowFormUpdateError();
   const { disaster: disasterType, formId: id } = router.query;
 
-  const formattedForm = useMemo(
-    () => formatDroughtFields(validationForm),
-    [validationForm],
-  );
+  // Kept as loaded: a refetch updates `validationForm` but not the values being
+  // edited, and answers that only changed on the server must not be sent back.
+  const [initialValues] = useState(() => toFormValues(validationForm));
   const { control, handleSubmit, reset } = useForm<DroughtFormType>({
-    defaultValues: {
-      region: {
-        province: [formattedForm.province],
-        district: [formattedForm.district],
-        commune: [formattedForm.commune],
-        village: formatVillageValues(formattedForm.village),
-      },
-      interviewer: formattedForm.entryName,
-      disTyp: formattedForm.disTyp,
-      phone: formattedForm.phone,
-      reportDate: dayjs(formattedForm.entryDate, 'YYYY-MM-DD'),
-      incidentDate: dayjs(formattedForm.disasterDate, 'YYYY-MM-DD'),
-      specific: pick(
-        formattedForm,
-        Object.keys(
-          droughtSpecificKeys,
-        ) as (keyof typeof droughtSpecificKeys)[],
-      ),
-    },
+    defaultValues: initialValues,
   });
 
   const { trigger, isMutating } = usePatchForm(
@@ -86,9 +89,20 @@ export const DroughtFormValidation = ({
 
     setIsSaving(true);
     try {
-      const status = await trigger(
-        formatFormToRaw(data, koboKeys[DROUGHT], droughtSpecificKeys),
+      const changes = formatChangesToRaw(
+        initialValues,
+        data,
+        koboKeys[DROUGHT],
+        droughtSpecificKeys,
       );
+      if (isEmpty(changes)) {
+        setIsEditMode(false);
+        setIsSaving(false);
+
+        return;
+      }
+
+      const status = await trigger(changes);
       if (status === 201) {
         setIsEditMode(false);
         // Reload current page to refresh form data and prevent navigation issues
