@@ -1,5 +1,5 @@
 import { KoboCommonKeys } from '@wfp-dmp/interfaces';
-import { mapKeys, omit } from 'lodash';
+import { mapKeys, omit, pickBy } from 'lodash';
 
 import { DroughtFormType } from 'components/FormValidation/DroughtFormValidation/DroughtFormType';
 import { FloodFormType } from 'components/FormValidation/FloodFormValidation/FloodFormType';
@@ -38,6 +38,32 @@ export const formatFormToRaw = (
       .filter(([key]) => key !== '' && key !== 'undefined')
       .map(([key, value]) => [key, toKoboValue(value)]),
   );
+};
+
+/**
+ * The answers that differ from the loaded submission, so that saving one field
+ * never rewrites, or revalidates, the others. A cleared answer is sent as `null`.
+ */
+export const formatChangesToRaw = <
+  T extends FloodFormType | DroughtFormType | IncidentFormType,
+>(
+  initialValues: T,
+  formValues: T,
+  commonKeysMapping: Record<string, string>,
+  specificKeysMapping: Record<string, string>,
+): Record<string, string | null> => {
+  const initial = formatFormToRaw(
+    initialValues,
+    commonKeysMapping,
+    specificKeysMapping,
+  );
+  const current = formatFormToRaw(
+    formValues,
+    commonKeysMapping,
+    specificKeysMapping,
+  );
+
+  return pickBy(current, (value, key) => value !== (initial[key] ?? null));
 };
 
 const toKoboList = (values: readonly unknown[]): string | null => {

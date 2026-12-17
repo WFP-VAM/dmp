@@ -229,4 +229,11 @@ describe('KoboService - nested params', () => {
       },
     });
   });
+
+  it('does not call Kobo when there is nothing to write', async () => {
+    const status = await koboService.patchForm(FLOOD, '815732335', { 'g1/q_Phone': null } as never);
+
+    expect(status).toBe(201);
+    expect(httpService.axiosRef.patch).not.toHaveBeenCalled();
+  });
 });

@@ -8,13 +8,13 @@ import {
   koboKeys,
 } from '@wfp-dmp/interfaces';
 import dayjs from 'dayjs';
-import { pick } from 'lodash';
+import { isEmpty, pick } from 'lodash';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 
 import { usePatchForm } from 'services/api/kobo/usePatchForm';
-import { formatFormToRaw } from 'utils/formatFormToRaw';
+import { formatChangesToRaw } from 'utils/formatFormToRaw';
 import {
   formatIncidentFields,
   formatVillageValues,
@@ -41,17 +41,17 @@ export const IncidentFormValidation = ({
     () => formatIncidentFields(validationForm),
     [validationForm],
   );
-  const { control, handleSubmit, reset } = useForm<IncidentFormType>({
-    defaultValues: {
+  const initialValues = useMemo<IncidentFormType>(
+    () => ({
       region: {
         province: [formattedForm.province],
         district: [formattedForm.district],
         commune: [formattedForm.commune],
         village: formatVillageValues(formattedForm.village),
       },
-      interviewer: formattedForm.entryName,
+      interviewer: formattedForm.entryName ?? '',
       disTyp: formattedForm.disTyp,
-      phone: formattedForm.phone,
+      phone: formattedForm.phone ?? '',
       reportDate: dayjs(formattedForm.entryDate, 'YYYY-MM-DD'),
       incidentDate: dayjs(formattedForm.disasterDate, 'YYYY-MM-DD'),
       specific: pick(
@@ -60,7 +60,11 @@ export const IncidentFormValidation = ({
           incidentSpecificKeys,
         ) as (keyof typeof incidentSpecificKeys)[],
       ),
-    },
+    }),
+    [formattedForm],
+  );
+  const { control, handleSubmit, reset } = useForm<IncidentFormType>({
+    defaultValues: initialValues,
   });
 
   const { trigger, isMutating } = usePatchForm(
@@ -84,11 +88,21 @@ export const IncidentFormValidation = ({
       return;
     }
 
+    const changes = formatChangesToRaw(
+      initialValues,
+      data,
+      koboKeys[INCIDENT],
+      incidentSpecificKeys,
+    );
+    if (isEmpty(changes)) {
+      setIsEditMode(false);
+
+      return;
+    }
+
     setIsSaving(true);
     try {
-      const status = await trigger(
-        formatFormToRaw(data, koboKeys[INCIDENT], incidentSpecificKeys),
-      );
+      const status = await trigger(changes);
       if (status === 201) {
         setIsEditMode(false);
         // Reload current page to refresh form data and prevent navigation issues

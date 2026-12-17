@@ -1,15 +1,17 @@
 import {
   FLOOD,
+  floodAnswerFields,
   floodSpecificKeys,
   INCIDENT,
   incidentSpecificKeys,
   koboKeys,
+  validateAnswers,
 } from '@wfp-dmp/interfaces';
 import dayjs from 'dayjs';
 
 import { FloodFormType } from 'components/FormValidation/FloodFormValidation/FloodFormType';
 import { IncidentFormType } from 'components/FormValidation/IncidentFormValidation/IncidentFormType';
-import { formatFormToRaw } from 'utils/formatFormToRaw';
+import { formatChangesToRaw, formatFormToRaw } from 'utils/formatFormToRaw';
 
 describe('formatFormToRaw', () => {
   it('stringifies numeric DataGrid values and omits unmapped keys', () => {
@@ -91,5 +93,65 @@ describe('formatFormToRaw', () => {
     const raw = formatFormToRaw(formValues, koboKeys[FLOOD], floodSpecificKeys);
 
     expect(raw['g2/village']).toBeNull();
+  });
+});
+
+describe('formatChangesToRaw', () => {
+  const initial = {
+    region: {
+      province: ['01'],
+      district: ['0102'],
+      commune: ['010203'],
+      village: ['01020301'],
+    },
+    interviewer: 'tester',
+    disTyp: '1',
+    phone: undefined,
+    reportDate: dayjs('2024-01-02'),
+    incidentDate: dayjs('2024-01-01'),
+    // Saved before the form config, which now rejects both values.
+    specific: { floodN: '12', NumTDeath: '-1', NumFamAff: '50' },
+  } as unknown as FloodFormType;
+
+  const getChanges = (changes: Record<string, unknown>) =>
+    formatChangesToRaw(
+      initial,
+      { ...initial, ...changes } as FloodFormType,
+      koboKeys[FLOOD],
+      floodSpecificKeys,
+    );
+  const validate = (body: unknown) =>
+    validateAnswers(floodAnswerFields, body, { partial: true });
+
+  it('is empty when nothing changed', () => {
+    expect(
+      getChanges({
+        phone: '',
+        reportDate: dayjs('2024-01-02'),
+        specific: { ...initial.specific, NumFamAff: 50 },
+      }),
+    ).toEqual({});
+  });
+
+  it('leaves untouched values the config rejects out of the request', () => {
+    const changes = getChanges({
+      specific: { ...initial.specific, NumFamAff: 60 },
+    });
+
+    expect(changes).toEqual({ 'g3/g3_1/g3_2/NumFamAff': '60' });
+    expect(validate(changes)).toEqual([]);
+  });
+
+  it('still rejects a new bad value and a cleared required field', () => {
+    const changes = getChanges({
+      interviewer: '',
+      specific: { ...initial.specific, floodN: '11' },
+    });
+
+    expect(changes).toEqual({ 'g1/q_Enum': null, 'g2/flood_n': '11' });
+    expect(validate(changes)).toEqual([
+      'g1/q_Enum: required',
+      'g2/flood_n: choice',
+    ]);
   });
 });

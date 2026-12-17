@@ -7,13 +7,13 @@ import {
   koboKeys,
 } from '@wfp-dmp/interfaces';
 import dayjs from 'dayjs';
-import { pick } from 'lodash';
+import { isEmpty, pick } from 'lodash';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 
 import { usePatchForm } from 'services/api/kobo/usePatchForm';
-import { formatFormToRaw } from 'utils/formatFormToRaw';
+import { formatChangesToRaw } from 'utils/formatFormToRaw';
 import { formatFloodFields, formatVillageValues } from 'utils/formatRawToForm';
 import { reloadPage } from 'utils/reloadPage';
 
@@ -38,24 +38,28 @@ export const FloodFormValidation = ({
     () => formatFloodFields(validationForm),
     [validationForm],
   );
-  const { control, handleSubmit, reset } = useForm<FloodFormType>({
-    defaultValues: {
+  const initialValues = useMemo<FloodFormType>(
+    () => ({
       region: {
         province: [formattedForm.province],
         district: [formattedForm.district],
         commune: [formattedForm.commune],
         village: formatVillageValues(formattedForm.village),
       },
-      interviewer: formattedForm.entryName,
+      interviewer: formattedForm.entryName ?? '',
       disTyp: formattedForm.disTyp,
-      phone: formattedForm.phone,
+      phone: formattedForm.phone ?? '',
       reportDate: dayjs(formattedForm.entryDate, 'YYYY-MM-DD'),
       incidentDate: dayjs(formattedForm.disasterDate, 'YYYY-MM-DD'),
       specific: pick(
         formattedForm,
         Object.keys(floodSpecificKeys) as (keyof typeof floodSpecificKeys)[],
       ),
-    },
+    }),
+    [formattedForm],
+  );
+  const { control, handleSubmit, reset } = useForm<FloodFormType>({
+    defaultValues: initialValues,
   });
 
   const { trigger, isMutating } = usePatchForm(
@@ -80,11 +84,21 @@ export const FloodFormValidation = ({
       return;
     }
 
+    const changes = formatChangesToRaw(
+      initialValues,
+      data,
+      koboKeys[FLOOD],
+      floodSpecificKeys,
+    );
+    if (isEmpty(changes)) {
+      setIsEditMode(false);
+
+      return;
+    }
+
     setIsSaving(true);
     try {
-      const status = await trigger(
-        formatFormToRaw(data, koboKeys[FLOOD], floodSpecificKeys),
-      );
+      const status = await trigger(changes);
       if (status === 201) {
         setIsEditMode(false);
         // Reload current page to refresh form data and prevent navigation issues
