@@ -48,7 +48,7 @@ describe('formatFormToRaw', () => {
         province: ['05'],
         district: ['0503'],
         commune: ['050303'],
-        village: 'village',
+        village: ['05030301'],
       },
       interviewer: 'tester',
       disTyp: '11',
@@ -69,10 +69,11 @@ describe('formatFormToRaw', () => {
 
     expect(raw['group_pk03i04/group_az7bv13/FactoryAff']).toBe('7');
     expect(raw['group_pk03i04/group_az7bv13/FactoryDam']).toBe('4');
+    expect(raw['G2/Village']).toBe('05030301');
     expect(raw).not.toHaveProperty('group_gh6ag70/group_az7bv13/FactoryAff');
   });
 
-  it('writes null when no villages are selected', () => {
+  it('writes an empty string when no villages are selected', () => {
     const formValues = {
       region: {
         province: ['01'],
@@ -90,6 +91,6 @@ describe('formatFormToRaw', () => {
 
     const raw = formatFormToRaw(formValues, koboKeys[FLOOD], floodSpecificKeys);
 
-    expect(raw['g2/village']).toBeNull();
+    expect(raw['g2/village']).toBe('');
   });
 });

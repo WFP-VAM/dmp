@@ -40,10 +40,11 @@ export const formatFormToRaw = (
   );
 };
 
-const toKoboList = (values: readonly unknown[]): string | null => {
+const toKoboList = (values: readonly unknown[]): string => {
   const joined = values.join(' ');
 
-  return joined === '' ? null : joined;
+  // Kobo clears a select_multiple when the bulk payload sends "".
+  return joined;
 };
 
 const toKoboValue = (value: unknown): string | null => {

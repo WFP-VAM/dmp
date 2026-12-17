@@ -1,5 +1,10 @@
 export const toKoboBulkValue = (value: unknown): string | undefined => {
-  if (value === null || value === undefined || value === '') {
+  // "" clears a field (empty select_multiple). null and undefined leave it unchanged.
+  if (value === '') {
+    return '';
+  }
+
+  if (value === null || value === undefined) {
     return undefined;
   }
 
