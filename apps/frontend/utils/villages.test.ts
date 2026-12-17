@@ -1,4 +1,8 @@
-import { getVillageOptions, isVillageInCommune } from './villages';
+import {
+  getVillageOptions,
+  isVillageInCommune,
+  shouldKeepVillage,
+} from './villages';
 
 // Codes as stored in Kobo and villages.json
 const allVillages = [
@@ -30,6 +34,23 @@ describe('isVillageInCommune', () => {
   it('does not mix up communes across provinces', () => {
     expect(isVillageInCommune('10010101', '010201')).toBe(false);
     expect(isVillageInCommune('1020101', '100101')).toBe(false);
+  });
+});
+
+describe('shouldKeepVillage', () => {
+  const known = new Set(allVillages);
+
+  it('keeps a village in a still-selected commune', () => {
+    expect(shouldKeepVillage('1020101', ['010201'], known)).toBe(true);
+  });
+
+  it('drops a gazetteer village whose commune was removed', () => {
+    expect(shouldKeepVillage('1020201', ['010201'], known)).toBe(false);
+  });
+
+  it('keeps an unknown code when the commune selection changes', () => {
+    expect(shouldKeepVillage('9999999', ['010201'], known)).toBe(true);
+    expect(shouldKeepVillage('9999999', [], known)).toBe(true);
   });
 });
 
