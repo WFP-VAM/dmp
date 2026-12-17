@@ -100,7 +100,11 @@ const droughtFieldList = [
           [SCHOOLS_ELECTRICITY]: 'table.DROUGHT.dropdowns.elecSchools',
         },
         display: { width: 100 },
-        report: { width: 65, group: 'schoolsNoWater/reportSchoolsElectric' },
+        report: {
+          width: 65,
+          choiceWidths: { [SCHOOLS_ELECTRICITY]: 150 },
+          group: 'schoolsNoWater/reportSchoolsElectric',
+        },
       }),
     ]),
     ...group('healthCentersNoWater', [
@@ -140,7 +144,11 @@ const droughtFieldList = [
           [HEALTH_CENTERS_ELECTRICITY]: 'table.DROUGHT.dropdowns.elecHealthCenters',
         },
         display: { width: 100 },
-        report: { width: 65, group: 'healthCentersNoWater/reportHealthElectric' },
+        report: {
+          width: 65,
+          choiceWidths: { [HEALTH_CENTERS_ELECTRICITY]: 180 },
+          group: 'healthCentersNoWater/reportHealthElectric',
+        },
       }),
     ]),
   ]),

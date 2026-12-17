@@ -16,7 +16,7 @@ Most fields are counts and fit on one line:
 ]),
 ```
 
-Nested header groups are nested `group` calls (`plantation/crops`). A field can be laid out differently in the detailed report with `report: { width, group }`. A select field with `aggregate: 'countByChoice'` gets one report column per choice, `<key>_<choice>`, labelled `table.<FORM>.column.<key>_<choice>`.
+Nested header groups are nested `group` calls (`plantation/crops`). A field can be laid out differently in the detailed report with `report: { width, group }`. A select field with `aggregate: 'countByChoice'` gets one report column per choice, `<key>_<choice>`, labelled `table.<FORM>.column.<key>_<choice>`; `report.choiceWidths` sets the width of single choices.
 
 The summary report tables, and the flood report's food needs and threat tables, are still hand-written.
 

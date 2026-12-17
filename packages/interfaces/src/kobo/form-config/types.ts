@@ -53,6 +53,8 @@ export interface FieldDisplay {
 export interface ReportDisplay {
   /** Width of the report column, or of each choice column for `countByChoice`. */
   width?: number;
+  /** Width of single choice columns of a `countByChoice` field, by choice value. */
+  choiceWidths?: Record<string, number>;
   /** Header group path in the report, replaces `group`. */
   group?: string;
 }

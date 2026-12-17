@@ -55,7 +55,12 @@ const toColumns = <K extends string>(
     return [{ ...base, key: field.key }];
   }
 
-  return choices.map((choice) => ({ ...base, key: `${field.key}_${choice}`, choice }));
+  return choices.map((choice) => ({
+    ...base,
+    key: `${field.key}_${choice}`,
+    choice,
+    width: field.report?.choiceWidths?.[choice] ?? base.width,
+  }));
 };
 
 const toRuns = <K extends string>(columns: LayoutColumn<K>[]): ColumnRun<K>[] =>
