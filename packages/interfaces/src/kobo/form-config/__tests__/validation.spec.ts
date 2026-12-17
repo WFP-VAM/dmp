@@ -1,6 +1,9 @@
 import { checkFieldValue } from '../checkValue';
+import { droughtSpecificFields } from '../forms/drought.config';
+import { droughtAnswerFields } from '../forms/drought.submission';
 import { floodSpecificFields } from '../forms/flood.config';
 import { floodAnswerFields } from '../forms/flood.submission';
+import { incidentAnswerFields } from '../forms/incident.submission';
 import { validateAnswers } from '../submission';
 
 const { NumTDeath, floodN, RicePrice, threat } = floodSpecificFields;
@@ -27,6 +30,20 @@ describe('checkFieldValue', () => {
     expect(checkFieldValue(RicePrice, '3')).toBe('choice');
     expect(checkFieldValue(threat, '1 14')).toBeUndefined();
     expect(checkFieldValue(threat, '1 15')).toBe('choice');
+  });
+
+  it('accepts the current and earlier electricity choices of the drought form', () => {
+    const { Electric, ElecForHeal } = droughtSpecificFields;
+
+    expect(checkFieldValue(Electric, 'អគ្គិសនី_សម្រាប់សាលាដែលខ្វះទឹក')).toBeUndefined();
+    expect(
+      checkFieldValue(ElecForHeal, 'អគ្គិសនី_សម្រាប់_មន្ទីរពេទ្យ_និងមណ្ឌលសុខភាពដែលខ្វះទឹក'),
+    ).toBeUndefined();
+    ['1', '2'].forEach((choice) => {
+      expect(checkFieldValue(Electric, choice)).toBeUndefined();
+      expect(checkFieldValue(ElecForHeal, choice)).toBeUndefined();
+    });
+    expect(checkFieldValue(Electric, '3')).toBe('choice');
   });
 });
 
@@ -72,6 +89,20 @@ describe('validateAnswers', () => {
     ]);
     expect(validateAnswers(floodAnswerFields, { 'g1/q_Enum': null }, { partial: true })).toEqual([
       'g1/q_Enum: required',
+    ]);
+  });
+
+  it('requires the reporter name on floods and incidents, not on droughts', () => {
+    const partial = { partial: true };
+
+    expect(validateAnswers(droughtAnswerFields, { 'group_ve4vz14/q_Enum': null }, partial)).toEqual(
+      [],
+    );
+    expect(validateAnswers(floodAnswerFields, { 'g1/q_Enum': null }, partial)).toEqual([
+      'g1/q_Enum: required',
+    ]);
+    expect(validateAnswers(incidentAnswerFields, { 'G1/q_Enum': null }, partial)).toEqual([
+      'G1/q_Enum: required',
     ]);
   });
 

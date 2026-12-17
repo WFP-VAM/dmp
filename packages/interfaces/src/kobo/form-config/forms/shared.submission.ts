@@ -8,18 +8,25 @@ const shared = <K extends string, P extends string, O extends boolean>(
 /**
  * Reporter, location and disaster type questions, common to every form but
  * under form-specific Kobo groups. They are shown by the common form header,
- * not by the config tables, so they stay out of the forms' `fields`.
+ * not by the config tables, so they stay out of the forms' `fields`. Only the
+ * drought form lets the reporter name be skipped.
  */
-export const buildSharedFieldList = <R extends string, L extends string, V extends string>(
+export const buildSharedFieldList = <
+  R extends string,
+  L extends string,
+  V extends string,
+  O extends boolean,
+>(
   reporterGroup: R,
   locationGroup: L,
   villageName: V,
+  entryNameOptional: O,
 ) => [
   shared({
     key: 'entryName',
     koboPath: `${reporterGroup}/q_Enum` as const,
     type: 'text',
-    optional: false,
+    optional: entryNameOptional,
   }),
   shared({
     key: 'function',
