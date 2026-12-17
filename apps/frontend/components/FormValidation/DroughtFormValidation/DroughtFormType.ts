@@ -11,7 +11,7 @@ export type DroughtFormType = {
   interviewer: string;
   disTyp: string;
   phone: string;
-  reportDate: Dayjs;
-  incidentDate: Dayjs;
+  reportDate: Dayjs | null;
+  incidentDate: Dayjs | null;
   specific: Record<keyof typeof droughtSpecificKeys, string | undefined>;
 };

@@ -142,6 +142,19 @@ describe('formatChangesToRaw', () => {
     expect(validate(changes)).toEqual([]);
   });
 
+  it('sends a cleared or incomplete date as empty, which is rejected', () => {
+    const changes = getChanges({
+      reportDate: null,
+      incidentDate: dayjs('not a date'),
+    });
+
+    expect(changes).toEqual({ 'g1/Date_report': null, 'g2/Date_Dis': null });
+    expect(validate(changes)).toEqual([
+      'g1/Date_report: required',
+      'g2/Date_Dis: required',
+    ]);
+  });
+
   it('still rejects a new bad value and a cleared required field', () => {
     const changes = getChanges({
       interviewer: '',

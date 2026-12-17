@@ -225,8 +225,7 @@ export class KoboService {
   ): Promise<number> {
     const submissionId = /^\d+$/.test(id) ? Number(id) : id;
     const data = toKoboBulkData(fieldsToUpdate as Record<string, unknown>);
-    // Cleared answers are left out of the bulk payload, so a body made only of
-    // them has nothing to write.
+    // Kobo rejects a bulk edit without data.
     if (Object.keys(data).length === 0) {
       return HttpStatus.CREATED;
     }

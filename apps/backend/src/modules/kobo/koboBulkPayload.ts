@@ -1,6 +1,7 @@
+/** Kobo drops an answer whose bulk edit value is empty, so `''` clears it. */
 export const toKoboBulkValue = (value: unknown): string | undefined => {
-  if (value === null || value === undefined || value === '') {
-    return undefined;
+  if (value === null) {
+    return '';
   }
 
   if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {

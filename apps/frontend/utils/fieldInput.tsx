@@ -33,8 +33,14 @@ export const getFieldEditSetup = (field: FieldDef): Partial<GridColDef> => ({
   }),
   ...(isNumericField(field)
     ? {
+        // No debounce: the grid ignores Enter, or a click on Save, while a typed
+        // value still waits for its check.
         renderEditCell: (params: GridRenderEditCellParams) => (
-          <GridEditInputCell {...params} inputProps={getNumericBounds(field)} />
+          <GridEditInputCell
+            {...params}
+            debounceMs={0}
+            inputProps={getNumericBounds(field)}
+          />
         ),
       }
     : {}),

@@ -1,4 +1,5 @@
 import { KoboCommonKeys } from '@wfp-dmp/interfaces';
+import { Dayjs } from 'dayjs';
 import { mapKeys, omit, pickBy } from 'lodash';
 
 import { DroughtFormType } from 'components/FormValidation/DroughtFormValidation/DroughtFormType';
@@ -11,7 +12,7 @@ export const formatFormToRaw = (
   specificKeysMapping: Record<string, string>,
 ) => {
   const commonData: Omit<
-    Record<KoboCommonKeys, string>,
+    Record<KoboCommonKeys, string | null>,
     'id' | 'validationStatus' | 'submissionTime' | 'village'
   > & { village: string[] } = {
     province: formValues.region.province[0],
@@ -22,8 +23,8 @@ export const formatFormToRaw = (
     entryName: formValues.interviewer,
     disTyp: formValues.disTyp,
     phone: formValues.phone,
-    entryDate: formValues.reportDate.format('YYYY-MM-DD'),
-    disasterDate: formValues.incidentDate.format('YYYY-MM-DD'),
+    entryDate: toKoboDate(formValues.reportDate),
+    disasterDate: toKoboDate(formValues.incidentDate),
   };
 
   const specificData = omit(formValues.specific, ['id']);
@@ -65,6 +66,10 @@ export const formatChangesToRaw = <
 
   return pickBy(current, (value, key) => value !== (initial[key] ?? null));
 };
+
+/** `null` for a date that was cleared or only partly typed. */
+const toKoboDate = (date: Dayjs | null): string | null =>
+  date?.isValid() === true ? date.format('YYYY-MM-DD') : null;
 
 const toKoboList = (values: readonly unknown[]): string | null => {
   const joined = values.join(' ');
