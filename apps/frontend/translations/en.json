@@ -2,7 +2,8 @@
   "common": {
     "province": "Province",
     "district": "District / Krong",
-    "commune": "Commune"
+    "commune": "Commune",
+    "village": "Village"
   },
   "generic": {
     "password_input": {
@@ -82,6 +83,7 @@
     "all-province": "All provinces",
     "all-district": "All districts",
     "all-commune": "All communes",
+    "all-village": "All villages",
     "date_range": "Date range",
     "start_date": "From",
     "end_date": "To",
@@ -462,6 +464,7 @@
         "Electric": "Have electricity?",
         "Electric_1": "Yes",
         "Electric_2": "No",
+        "Electric_អគ្គិសនី_សម្រាប់សាលាដែលខ្វះទឹក": "Electricity for schools lacking water",
         "HealCenNoHo2": "Total Health Centers Lacking Water",
         "HBotSourTang": "Water source and reservoir (dry/broken)",
         "HaSouNoTang": "Water source, no reservoir",
@@ -470,6 +473,7 @@
         "ElecForHeal": "Have electricity?",
         "ElecForHeal_1": "Yes",
         "ElecForHeal_2": "No",
+        "ElecForHeal_អគ្គិសនី_សម្រាប់_មន្ទីរពេទ្យ_និងមណ្ឌលសុខភាពដែលខ្វះទឹក": "Electricity for hospitals and health centers lacking water",
         "DamHavWater": "With Water",
         "DamNoWater": "Dry",
         "PondHavWat": "With Water",
@@ -566,6 +570,8 @@
       "dropdowns": {
         "elecPresent": "Having electricity",
         "elecNotPresent": "Not having electricity",
+        "elecSchools": "Electricity for schools lacking water",
+        "elecHealthCenters": "Electricity for hospitals and health centers lacking water",
         "yes": "Yes",
         "no": "No",
         "smallIncrease": "Slight Increase",

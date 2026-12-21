@@ -5,7 +5,7 @@ import { buildSharedFieldList, shared } from './shared.submission';
 
 /** Reporter, location and disaster type questions of the incident form. */
 export const incidentSharedFieldList = [
-  ...buildSharedFieldList('G1', 'G2', 'Village'),
+  ...buildSharedFieldList('G1', 'G2', 'Village', false),
   // Free text shown when the disaster type is "other".
   shared({ key: 'specify', koboPath: 'G2/Specify', type: 'text', optional: true }),
 ];

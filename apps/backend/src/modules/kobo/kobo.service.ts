@@ -225,6 +225,10 @@ export class KoboService {
   ): Promise<number> {
     const submissionId = /^\d+$/.test(id) ? Number(id) : id;
     const data = toKoboBulkData(fieldsToUpdate as Record<string, unknown>);
+    // Kobo rejects a bulk edit without data.
+    if (Object.keys(data).length === 0) {
+      return HttpStatus.CREATED;
+    }
 
     try {
       const { data: response } = await this.httpService.axiosRef.patch<{

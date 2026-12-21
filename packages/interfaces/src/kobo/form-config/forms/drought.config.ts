@@ -6,6 +6,14 @@ import { FormConfig } from '../types';
 const { count, group, section } = createFieldBuilders(DROUGHT);
 
 /**
+ * The only choice of each electricity question in the deployed form (version 12,
+ * October 2024). Kobo generated the value from the Khmer label. Submissions made
+ * with earlier versions hold '1' (yes) or '2' (no) instead.
+ */
+const SCHOOLS_ELECTRICITY = 'អគ្គិសនី_សម្រាប់សាលាដែលខ្វះទឹក';
+const HEALTH_CENTERS_ELECTRICITY = 'អគ្គិសនី_សម្រាប់_មន្ទីរពេទ្យ_និងមណ្ឌលសុខភាពដែលខ្វះទឹក';
+
+/**
  * Every drought-specific field, in table column order. `mapping/drought.ts`, the
  * report aggregation and the drought validation and report tables are derived
  * from it.
@@ -85,13 +93,18 @@ const droughtFieldList = [
         section: '',
         labelKey: 'table.DROUGHT.column.Electric',
         aggregate: 'countByChoice',
-        allowedValues: ['1', '2'],
+        allowedValues: ['1', '2', SCHOOLS_ELECTRICITY],
         choiceLabelKeys: {
           '1': 'table.DROUGHT.dropdowns.elecPresent',
           '2': 'table.DROUGHT.dropdowns.elecNotPresent',
+          [SCHOOLS_ELECTRICITY]: 'table.DROUGHT.dropdowns.elecSchools',
         },
         display: { width: 100 },
-        report: { width: 65, group: 'schoolsNoWater/reportSchoolsElectric' },
+        report: {
+          width: 65,
+          choiceWidths: { [SCHOOLS_ELECTRICITY]: 150 },
+          group: 'schoolsNoWater/reportSchoolsElectric',
+        },
       }),
     ]),
     ...group('healthCentersNoWater', [
@@ -124,13 +137,18 @@ const droughtFieldList = [
         section: '',
         labelKey: 'table.DROUGHT.column.ElecForHeal',
         aggregate: 'countByChoice',
-        allowedValues: ['1', '2'],
+        allowedValues: ['1', '2', HEALTH_CENTERS_ELECTRICITY],
         choiceLabelKeys: {
           '1': 'table.DROUGHT.dropdowns.elecPresent',
           '2': 'table.DROUGHT.dropdowns.elecNotPresent',
+          [HEALTH_CENTERS_ELECTRICITY]: 'table.DROUGHT.dropdowns.elecHealthCenters',
         },
         display: { width: 100 },
-        report: { width: 65, group: 'healthCentersNoWater/reportHealthElectric' },
+        report: {
+          width: 65,
+          choiceWidths: { [HEALTH_CENTERS_ELECTRICITY]: 180 },
+          group: 'healthCentersNoWater/reportHealthElectric',
+        },
       }),
     ]),
   ]),

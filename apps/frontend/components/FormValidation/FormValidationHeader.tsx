@@ -15,7 +15,7 @@ import { FormattedMessage } from 'react-intl';
 import { DisasterFilter } from 'components/Filters/DisasterFilter';
 import { RegionFilters } from 'components/Filters/RegionFilters';
 import { colors } from 'theme/muiTheme';
-import { getNumericBounds, isValidFieldValue } from 'utils/fieldInput';
+import { isValidFieldValue } from 'utils/fieldInput';
 
 import { DroughtFormType } from './DroughtFormValidation/DroughtFormType';
 import { FloodFormType } from './FloodFormValidation/FloodFormType';
@@ -26,12 +26,13 @@ export type BaseFormType = {
     province: string[];
     district: string[];
     commune: string[];
+    village: string[];
   };
   interviewer: string;
   disTyp: string;
   phone: string;
-  reportDate: Dayjs;
-  incidentDate: Dayjs;
+  reportDate: Dayjs | null;
+  incidentDate: Dayjs | null;
 };
 
 interface FormValidationHeaderProps {
@@ -63,6 +64,7 @@ const FormValidationHeader = ({
                   province: value.province,
                   district: value.district,
                   commune: value.commune,
+                  village: value.village,
                 }}
                 onChange={onChange}
                 disableAll={!isEditMode}
@@ -150,7 +152,6 @@ const FormValidationHeader = ({
                     type="number"
                     value={value.floodN}
                     sx={{ width: 75, backgroundColor: 'white' }}
-                    inputProps={getNumericBounds(floodSpecificFields.floodN)}
                     onChange={event => {
                       if (
                         !isValidFieldValue(

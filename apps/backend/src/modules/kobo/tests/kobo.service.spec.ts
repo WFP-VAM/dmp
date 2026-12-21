@@ -212,21 +212,29 @@ describe('KoboService - nested params', () => {
     });
   });
 
-  it('patches Kobo bulk with a trailing slash and string field values', async () => {
+  it('patches Kobo bulk with a trailing slash and string field values, empty when cleared', async () => {
     (httpService.axiosRef.patch as jest.Mock).mockResolvedValueOnce({
       data: { results: [{ status_code: 201 }] },
     });
 
     const status = await koboService.patchForm(FLOOD, '815732335', {
       'g3/g3_1/g3_2/NumFamAff': 10,
+      'g1/q_Phone': null,
     } as never);
 
     expect(status).toBe(201);
     expect(httpService.axiosRef.patch).toHaveBeenCalledWith(`assets/${AssetId[FLOOD]}/data/bulk/`, {
       payload: {
         submission_ids: [815732335],
-        data: { 'g3/g3_1/g3_2/NumFamAff': '10' },
+        data: { 'g3/g3_1/g3_2/NumFamAff': '10', 'g1/q_Phone': '' },
       },
     });
+  });
+
+  it('does not call Kobo when there is nothing to write', async () => {
+    const status = await koboService.patchForm(FLOOD, '815732335', {} as never);
+
+    expect(status).toBe(201);
+    expect(httpService.axiosRef.patch).not.toHaveBeenCalled();
   });
 });

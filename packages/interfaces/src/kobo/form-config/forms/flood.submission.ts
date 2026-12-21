@@ -4,7 +4,7 @@ import { FloodSpecificField, floodSpecificFields } from './flood.config';
 import { buildSharedFieldList } from './shared.submission';
 
 /** Reporter, location and disaster type questions of the flood form. */
-export const floodSharedFieldList = buildSharedFieldList('g1', 'g2', 'village');
+export const floodSharedFieldList = buildSharedFieldList('g1', 'g2', 'village', false);
 
 type FloodSharedField = typeof floodSharedFieldList[number];
 

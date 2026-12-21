@@ -5,7 +5,7 @@ import { buildSharedFieldList } from './shared.submission';
 
 /** Reporter, location and disaster type questions of the drought form. */
 export const droughtSharedFieldList = [
-  ...buildSharedFieldList('group_ve4vz14', 'group_yu9nq00', 'village'),
+  ...buildSharedFieldList('group_ve4vz14', 'group_yu9nq00', 'village', true),
 ];
 
 type DroughtSharedField = typeof droughtSharedFieldList[number];
