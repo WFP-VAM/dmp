@@ -2,7 +2,7 @@ export { PatchFloodFormDto } from './PatchFloodFormDto';
 export { PatchDroughtFormDto } from './PatchDroughtFormDto';
 export { PatchIncidentFormDto } from './PatchIncidentFormDto';
 export { GetFormsDto } from './GetFormsDto';
-export { GetFormDto } from './GetFormDto';
+export { GetFormDto, KOBO_SUBMISSION_ID_PATTERN } from './GetFormDto';
 export {
   GetFloodAffectedVillagesDto,
   FloodAffectedVillageDto,
