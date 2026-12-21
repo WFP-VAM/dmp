@@ -1,4 +1,5 @@
 import { HttpService } from '@nestjs/axios';
+import { ServiceUnavailableException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { FLOOD, koboKeys } from '@wfp-dmp/interfaces';
 
@@ -83,6 +84,43 @@ describe('PartnersService', () => {
         submissionId: 1,
       },
     ]);
+  });
+
+  it.each([
+    ['development', false],
+    ['production', true],
+  ])(
+    'in %s, PARTNER_SKIP_APPROVAL_FILTER leaves the filter on: %p',
+    async (nodeEnv, isFiltered) => {
+      const savedEnv = { ...process.env };
+      Object.assign(process.env, { NODE_ENV: nodeEnv, PARTNER_SKIP_APPROVAL_FILTER: 'true' });
+
+      try {
+        await partnersService.getFloodAffectedVillages('2026-08-01', '2026-08-07');
+      } finally {
+        process.env = savedEnv;
+      }
+
+      const [, config] = (httpService.axiosRef.get as jest.Mock).mock.calls[0] as [
+        string,
+        { params: { query: Record<string, unknown> } },
+      ];
+      expect('_validation_status.uid' in config.params.query).toBe(isFiltered);
+    },
+  );
+
+  it('answers 503 without calling Kobo when the Kobo token is not set', async () => {
+    const savedEnv = { ...process.env };
+    process.env.KOBO_PUBLIC_API_TOKEN = '';
+
+    try {
+      await expect(
+        partnersService.getFloodAffectedVillages('2026-08-01', '2026-08-07'),
+      ).rejects.toThrow(ServiceUnavailableException);
+    } finally {
+      process.env = savedEnv;
+    }
+    expect(httpService.axiosRef.get).not.toHaveBeenCalled();
   });
 
   it('drops unknown village codes and submissions with no village list', async () => {

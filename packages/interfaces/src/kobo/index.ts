@@ -22,4 +22,3 @@ export {
   isDroughtArray,
 } from './utils';
 export * from './constants';
-export { villageToCommune, villages, parseAffectedVillageCodes } from './villages';

@@ -1,5 +1,5 @@
 import { Get } from '@decorators/httpDecorators';
-import { Controller, Logger, Query, Req, UseGuards } from '@nestjs/common';
+import { BadRequestException, Controller, Logger, Query, Req, UseGuards } from '@nestjs/common';
 import { FloodAffectedVillageDto, GetFloodAffectedVillagesDto } from '@wfp-dmp/interfaces';
 
 import { PartnerApiKeyGuard, PartnerRequest } from './partnerApiKey.guard';
@@ -17,6 +17,11 @@ export class PartnersController {
     @Req() request: PartnerRequest,
     @Query() filters: GetFloodAffectedVillagesDto,
   ): Promise<FloodAffectedVillageDto[]> {
+    // Kobo would answer an inverted range with no reports, which reads as "no floods".
+    if (filters.startDate > filters.endDate) {
+      throw new BadRequestException('startDate must not be after endDate');
+    }
+
     // Minimal audit trail: who queried what, when.
     this.logger.log(
       `partner=${request.partnerName ?? 'unknown'} startDate=${filters.startDate} endDate=${

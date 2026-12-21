@@ -10,7 +10,7 @@ import { PartnersService } from './partners.service';
 // must never touch the validation write path.
 //
 // Left optional (unlike KOBO_TOKEN) so environments that haven't provisioned the partners
-// feature yet don't fail to boot; calls simply fail against Kobo (401) until it's set.
+// feature yet don't fail to boot; the endpoint answers 503 until it's set.
 const koboPublicApiToken = process.env.KOBO_PUBLIC_API_TOKEN;
 
 @Module({

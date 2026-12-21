@@ -1,40 +1,40 @@
 import {
   CanActivate,
   ExecutionContext,
-  HttpException,
-  HttpStatus,
   Injectable,
+  Logger,
+  UnauthorizedException,
 } from '@nestjs/common';
 
-// Comma-separated "partnerName:apiKey" pairs, e.g. "idpoor:abc123,someOtherPartner:def456".
-// A per-partner API key plus request logging is enough at the current partner scale.
-const parsePartnerApiKeys = (raw: string | undefined): Map<string, string> => {
-  const entries = (raw ?? '')
-    .split(',')
-    .map((pair) => pair.trim())
-    .filter((pair) => pair !== '')
-    .map((pair) => pair.split(':').map((part) => part.trim()) as [string, string]);
-
-  return new Map(entries.map(([partnerName, apiKey]) => [apiKey, partnerName]));
-};
+import { parsePartnerApiKeys } from './partnerApiKeys';
 
 export interface PartnerRequest {
   headers: { 'x-api-key'?: string };
   partnerName?: string;
 }
 
+// A per-partner API key plus request logging is enough at the current partner scale.
 @Injectable()
 export class PartnerApiKeyGuard implements CanActivate {
-  private readonly apiKeysByKey = parsePartnerApiKeys(process.env.PARTNER_API_KEYS);
+  private readonly logger = new Logger(PartnerApiKeyGuard.name);
+  private readonly apiKeys = parsePartnerApiKeys(process.env.PARTNER_API_KEYS);
+
+  constructor() {
+    if (this.apiKeys.invalidEntries.length > 0) {
+      this.logger.warn(
+        `PARTNER_API_KEYS: ignored invalid entries at positions ${this.apiKeys.invalidEntries.join(
+          ', ',
+        )}`,
+      );
+    }
+  }
 
   canActivate(context: ExecutionContext): boolean {
     const request = context.switchToHttp().getRequest<PartnerRequest>();
-    const apiKey = request.headers['x-api-key'];
-
-    const partnerName = apiKey === undefined ? undefined : this.apiKeysByKey.get(apiKey);
+    const partnerName = this.apiKeys.findPartner(request.headers['x-api-key']);
 
     if (partnerName === undefined) {
-      throw new HttpException('Invalid or missing API key', HttpStatus.UNAUTHORIZED);
+      throw new UnauthorizedException('Invalid or missing API key');
     }
 
     // Attach the resolved partner identity for downstream request logging.
