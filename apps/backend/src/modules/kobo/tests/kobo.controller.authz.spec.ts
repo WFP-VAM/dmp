@@ -106,6 +106,26 @@ describe('KoboController authorization', () => {
         .expect(404);
     });
 
+    it.each(['pcdm', 'ncdm'])('returns 404 to a %s when Kobo has no such record', async (role) => {
+      jest.spyOn(httpService.axiosRef, 'get').mockRejectedValue(koboError(404));
+      const token = await tokenFor([role], role === 'pcdm' ? FLOOD_PROVINCE : undefined);
+
+      await request(app.getHttpServer())
+        .get(`/kobo/form/${FLOOD}/${ID}`)
+        .set('Authorization', `Bearer ${token}`)
+        .expect(404);
+    });
+
+    it.each(['pcdm', 'ncdm'])('does not hide a Kobo outage from a %s as a 404', async (role) => {
+      jest.spyOn(httpService.axiosRef, 'get').mockRejectedValue(koboError(503));
+      const token = await tokenFor([role], role === 'pcdm' ? FLOOD_PROVINCE : undefined);
+
+      await request(app.getHttpServer())
+        .get(`/kobo/form/${FLOOD}/${ID}`)
+        .set('Authorization', `Bearer ${token}`)
+        .expect(500);
+    });
+
     it('rejects an id that would change the Kobo path, without calling Kobo', async () => {
       const getSpy = mockKoboRecord();
       const token = await tokenFor(['ncdm']);
@@ -269,6 +289,7 @@ describe('KoboController authorization', () => {
       { 'g2/Province': OTHER_PROVINCE },
       { 'g2/District': '1004' },
       { 'g2/Commune': '100402' },
+      { 'g2/village': '24010301 10040201' },
     ])('returns 403 to a PCDM moving a record out of their province: %p', async (data) => {
       mockKoboRecord();
       const patchSpy = jest.spyOn(koboService, 'patchForm');

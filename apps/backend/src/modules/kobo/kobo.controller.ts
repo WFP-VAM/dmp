@@ -4,7 +4,6 @@ import { Get } from '@decorators/httpDecorators';
 import {
   Body,
   Controller,
-  HttpException,
   HttpStatus,
   NotFoundException,
   Param,
@@ -84,13 +83,7 @@ export class KoboController {
     @UseProvince() province: string | undefined,
     @Param() params: GetFormDto,
   ): Promise<DisasterDtoType> {
-    try {
-      const response = await this.koboService.getForm(province, params.disasterType, params.id);
-
-      return response;
-    } catch (error) {
-      throw new HttpException('Not Found', HttpStatus.NOT_FOUND);
-    }
+    return this.readForm(province, params.disasterType, params.id);
   }
 
   @Patch('form/validationStatus')
@@ -156,21 +149,25 @@ export class KoboController {
   }
 
   // A caller scoped to a province (PCDM) may only write records of that province.
-  // A missing record, or one outside the province, is a 404 so the caller cannot tell
-  // those cases apart. Any other failure to read the record is rethrown.
   private async assertFormInProvince(
     province: string | undefined,
     disasterType: DisasterType,
     id: string,
   ): Promise<void> {
-    if (province === undefined) return;
+    if (province !== undefined) await this.readForm(province, disasterType, id);
+  }
 
+  // A missing record, or one outside the caller's province, is a 404 so the caller cannot tell
+  // those cases apart. Any other failure to read the record is rethrown.
+  private async readForm(
+    province: string | undefined,
+    disasterType: DisasterType,
+    id: string,
+  ): Promise<DisasterDtoType> {
     try {
-      await this.koboService.getForm(province, disasterType, id);
+      return await this.koboService.getForm(province, disasterType, id);
     } catch (error) {
-      if (this.isMissingRecord(error)) {
-        throw new NotFoundException();
-      }
+      if (this.isMissingRecord(error)) throw new NotFoundException();
 
       throw error;
     }
