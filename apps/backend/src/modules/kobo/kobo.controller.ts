@@ -1,9 +1,21 @@
+import { RolesGuard } from '@auth/role.guard';
 import { UseProvince } from '@auth/user.decorator';
 import { Get } from '@decorators/httpDecorators';
-import { Body, Controller, HttpException, HttpStatus, Param, Patch, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  HttpException,
+  HttpStatus,
+  NotFoundException,
+  Param,
+  Patch,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { OriginGuard } from '@utils/originGuard';
 import {
   DisasterDtoType,
+  DisasterType,
   DROUGHT,
   droughtAnswerFields,
   FLOOD,
@@ -18,9 +30,14 @@ import {
   PatchValidationStatusDto,
   ValidationStatusDto,
 } from '@wfp-dmp/interfaces';
+import { isAxiosError } from 'axios';
 
 import { AnswersValidationPipe } from './answersValidation.pipe';
+import { KoboSubmissionIdParamDto } from './kobo.dto';
 import { KoboService } from './kobo.service';
+import { assertLocationInProvince } from './koboProvinceAccess';
+
+const KOBO_WRITER_ROLES = ['admin', 'ncdm', 'pcdm'];
 
 @Controller('kobo')
 export class KoboController {
@@ -78,49 +95,90 @@ export class KoboController {
 
   @Patch('form/validationStatus')
   @OriginGuard()
+  @UseGuards(new RolesGuard(KOBO_WRITER_ROLES))
   async patchValidationStatus(
+    @UseProvince() province: string | undefined,
     @Body() body: PatchValidationStatusDto,
   ): Promise<ValidationStatusDto> {
-    // TODO add province guard for PCDM
-    const response = await this.koboService.patchValidationStatus(
+    await this.assertFormInProvince(province, body.disasterType, body.id);
+
+    return this.koboService.patchValidationStatus(
       body.disasterType,
       body.id,
       body.validationStatusValue,
     );
-
-    return response;
   }
 
   @Patch(`form/${FLOOD}/:id`)
   @OriginGuard()
+  @UseGuards(new RolesGuard(KOBO_WRITER_ROLES))
   async patchFloodForm(
-    @Param('id') id: string,
+    @UseProvince() province: string | undefined,
+    @Param() { id }: KoboSubmissionIdParamDto,
     @Body(new AnswersValidationPipe(floodAnswerFields)) body: PatchFloodFormDto,
   ): Promise<{ status: number }> {
-    const status = await this.koboService.patchForm(FLOOD, id, body);
-
-    return { status };
+    return this.patchForm(province, FLOOD, id, body);
   }
 
   @Patch(`form/${DROUGHT}/:id`)
   @OriginGuard()
+  @UseGuards(new RolesGuard(KOBO_WRITER_ROLES))
   async patchDroughtForm(
-    @Param('id') id: string,
+    @UseProvince() province: string | undefined,
+    @Param() { id }: KoboSubmissionIdParamDto,
     @Body(new AnswersValidationPipe(droughtAnswerFields)) body: PatchDroughtFormDto,
   ): Promise<{ status: number }> {
-    const status = await this.koboService.patchForm(DROUGHT, id, body);
-
-    return { status };
+    return this.patchForm(province, DROUGHT, id, body);
   }
 
   @Patch(`form/${INCIDENT}/:id`)
   @OriginGuard()
+  @UseGuards(new RolesGuard(KOBO_WRITER_ROLES))
   async patchIncidentForm(
-    @Param('id') id: string,
+    @UseProvince() province: string | undefined,
+    @Param() { id }: KoboSubmissionIdParamDto,
     @Body(new AnswersValidationPipe(incidentAnswerFields)) body: PatchIncidentFormDto,
   ): Promise<{ status: number }> {
-    const status = await this.koboService.patchForm(INCIDENT, id, body);
+    return this.patchForm(province, INCIDENT, id, body);
+  }
+
+  private async patchForm(
+    province: string | undefined,
+    disasterType: DisasterType,
+    id: string,
+    body: PatchFloodFormDto | PatchDroughtFormDto | PatchIncidentFormDto,
+  ): Promise<{ status: number }> {
+    await this.assertFormInProvince(province, disasterType, id);
+    assertLocationInProvince(province, disasterType, body as Record<string, unknown>);
+    const status = await this.koboService.patchForm(disasterType, id, body);
 
     return { status };
+  }
+
+  // A caller scoped to a province (PCDM) may only write records of that province.
+  // A missing record, or one outside the province, is a 404 so the caller cannot tell
+  // those cases apart. Any other failure to read the record is rethrown.
+  private async assertFormInProvince(
+    province: string | undefined,
+    disasterType: DisasterType,
+    id: string,
+  ): Promise<void> {
+    if (province === undefined) return;
+
+    try {
+      await this.koboService.getForm(province, disasterType, id);
+    } catch (error) {
+      if (this.isMissingRecord(error)) {
+        throw new NotFoundException();
+      }
+
+      throw error;
+    }
+  }
+
+  private isMissingRecord(error: unknown): boolean {
+    if (error instanceof NotFoundException) return true;
+
+    return isAxiosError(error) && error.response?.status === HttpStatus.NOT_FOUND;
   }
 }
