@@ -1,7 +1,7 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { GridColDef } from '@mui/x-data-grid';
 import React from 'react';
 
+import { ReportRow, sumReportRows } from 'utils/sumReportRows';
 import {
   addCommuneLevelReportLocationColumns,
   AddProvinceLevelReportLocationColumnsParams,
@@ -36,29 +36,7 @@ export const CommuneLevelReportTable = ({
     // Group data by commune within each district and sum the values
     const groupedByCommune = Array.from(districtMap.values());
     const districtsSummed = groupedByCommune.map(arr => {
-      const [head, ...rest] = arr;
-      const acc = { ...head, commune: undefined } as Record<
-        string,
-        string | string[] | number | undefined
-      >;
-      const keys = Object.keys(acc);
-      rest.forEach(x => {
-        keys.forEach(k => {
-          if (k === 'village') {
-            // @ts-ignore
-            // eslint-disable-next-line
-            acc[k] = (acc[k] ?? []).concat(x[k] ?? []);
-
-            return;
-          }
-          if (typeof acc[k] === 'number' && typeof x[k] === 'number') {
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unnecessary-type-assertion
-            acc[k] = (acc[k] as number) + (x[k] as number);
-          } else if (typeof x[k] === 'number') {
-            acc[k] = x[k];
-          }
-        });
-      });
+      const acc: ReportRow = { ...sumReportRows(arr), commune: undefined };
 
       return [acc, ...arr];
     });
@@ -72,31 +50,11 @@ export const CommuneLevelReportTable = ({
     });
     const groupedByDistrict = Array.from(provinceMap.values());
     const provincesSummed = groupedByDistrict.map(arr => {
-      const [head, ...rest] = arr;
-      const acc = { ...head[0], district: undefined } as Record<
-        string,
-        string | string[] | number | undefined
-      >;
-      const keys = Object.keys(acc);
-      rest.forEach(x => {
-        const first = x[0]; // the sum of the communes are here
-        keys.forEach(k => {
-          if (k === 'village') {
-            // @ts-ignore
-            // eslint-disable-next-line
-            acc[k] = (acc[k] || []).concat(first[k] || []);
-
-            return;
-          }
-          const accNumber = typeof acc[k] === 'number';
-          const xNumber = typeof first[k] === 'number';
-          if (xNumber) {
-            acc[k] = accNumber
-              ? (acc[k] as number) + (first[k] as number)
-              : first[k];
-          }
-        });
-      });
+      // The first row of each district is the sum of its communes
+      const acc: ReportRow = {
+        ...sumReportRows(arr.map(([districtRow]) => districtRow)),
+        district: undefined,
+      };
 
       return [acc, ...arr];
     });

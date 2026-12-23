@@ -37,7 +37,7 @@ export const koboKeys = {
     [KoboCommonKeys.district]: 'group_yu9nq00/District',
     [KoboCommonKeys.commune]: 'group_yu9nq00/Commune',
     [KoboCommonKeys.province]: 'group_yu9nq00/Province',
-    [KoboCommonKeys.village]: 'group_yu9nq00/Village',
+    [KoboCommonKeys.village]: 'group_yu9nq00/village',
     [KoboCommonKeys.disasterDate]: 'group_yu9nq00/Date_Dis',
     [KoboCommonKeys.entryName]: 'group_ve4vz14/q_Enum',
     [KoboCommonKeys.phone]: 'group_ve4vz14/q_Phone',

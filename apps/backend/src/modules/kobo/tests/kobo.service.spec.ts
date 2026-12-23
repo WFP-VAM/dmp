@@ -1,11 +1,13 @@
+/* eslint-disable max-lines */
 import { HttpService } from '@nestjs/axios';
-import { HttpException, HttpStatus } from '@nestjs/common';
+import { HttpException, HttpStatus, NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { FLOOD, KOBO_WRITE_FORBIDDEN, koboKeys, ValidationStatusValue } from '@wfp-dmp/interfaces';
 import { AxiosError } from 'axios';
 
 import { AssetId } from '../constants';
 import { KoboService } from '../kobo.service';
+import { floodMock } from './__mocks__/flood';
 
 describe('KoboService - nested params', () => {
   let koboService: KoboService;
@@ -212,21 +214,58 @@ describe('KoboService - nested params', () => {
     });
   });
 
-  it('patches Kobo bulk with a trailing slash and string field values', async () => {
+  it('patches Kobo bulk with a trailing slash and string field values, empty when cleared', async () => {
     (httpService.axiosRef.patch as jest.Mock).mockResolvedValueOnce({
       data: { results: [{ status_code: 201 }] },
     });
 
     const status = await koboService.patchForm(FLOOD, '815732335', {
       'g3/g3_1/g3_2/NumFamAff': 10,
+      'g1/q_Phone': null,
     } as never);
 
     expect(status).toBe(201);
     expect(httpService.axiosRef.patch).toHaveBeenCalledWith(`assets/${AssetId[FLOOD]}/data/bulk/`, {
       payload: {
         submission_ids: [815732335],
-        data: { 'g3/g3_1/g3_2/NumFamAff': '10' },
+        data: { 'g3/g3_1/g3_2/NumFamAff': '10', 'g1/q_Phone': '' },
       },
     });
+  });
+
+  it('does not call Kobo when there is nothing to write', async () => {
+    const status = await koboService.patchForm(FLOOD, '815732335', {} as never);
+
+    expect(status).toBe(201);
+    expect(httpService.axiosRef.patch).not.toHaveBeenCalled();
+  });
+
+  it('returns a single record to a caller of its province, or to a caller with no province', async () => {
+    (httpService.axiosRef.get as jest.Mock).mockResolvedValue({ data: floodMock });
+
+    await expect(koboService.getForm('24', FLOOD, '1')).resolves.toEqual(floodMock);
+    await expect(koboService.getForm(undefined, FLOOD, '1')).resolves.toEqual(floodMock);
+    expect(httpService.axiosRef.get).toHaveBeenCalledWith(`assets/${AssetId[FLOOD]}/data/1.json`);
+  });
+
+  it('reports a record of another province as not found', async () => {
+    (httpService.axiosRef.get as jest.Mock).mockResolvedValue({ data: floodMock });
+
+    await expect(koboService.getForm('10', FLOOD, '1')).rejects.toBeInstanceOf(NotFoundException);
+  });
+
+  it('encodes the submission id in Kobo paths', async () => {
+    (httpService.axiosRef.get as jest.Mock).mockResolvedValue({ data: floodMock });
+
+    await koboService.getForm(undefined, FLOOD, '../x?');
+    await koboService.patchValidationStatus(FLOOD, '../x?', ValidationStatusValue.approved);
+
+    expect(httpService.axiosRef.get).toHaveBeenCalledWith(
+      `assets/${AssetId[FLOOD]}/data/..%2Fx%3F.json`,
+    );
+    expect(httpService.axiosRef.patch).toHaveBeenCalledWith(
+      `assets/${AssetId[FLOOD]}/data/..%2Fx%3F/validation_status/`,
+      { 'validation_status.uid': ValidationStatusValue.approved },
+    );
   });
 });

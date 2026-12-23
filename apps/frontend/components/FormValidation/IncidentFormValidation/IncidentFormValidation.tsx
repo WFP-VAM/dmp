@@ -8,14 +8,17 @@ import {
   koboKeys,
 } from '@wfp-dmp/interfaces';
 import dayjs from 'dayjs';
-import { pick } from 'lodash';
+import { isEmpty, pick } from 'lodash';
 import { useRouter } from 'next/router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 
 import { usePatchForm } from 'services/api/kobo/usePatchForm';
-import { formatFormToRaw } from 'utils/formatFormToRaw';
-import { formatIncidentFields } from 'utils/formatRawToForm';
+import { formatChangesToRaw } from 'utils/formatFormToRaw';
+import {
+  formatIncidentFields,
+  formatVillageValues,
+} from 'utils/formatRawToForm';
 import { reloadPage } from 'utils/reloadPage';
 
 import { useShowFormUpdateError } from '../FormUpdateError';
@@ -23,6 +26,30 @@ import FormValidationFooter from '../FormValidationFooter';
 import FormValidationHeader from '../FormValidationHeader';
 import { IncidentFormType } from './IncidentFormType';
 import { IncidentTables } from './IncidentTables';
+
+const toFormValues = (validationForm: IncidentDto): IncidentFormType => {
+  const formattedForm = formatIncidentFields(validationForm);
+
+  return {
+    region: {
+      province: [formattedForm.province],
+      district: [formattedForm.district],
+      commune: [formattedForm.commune],
+      village: formatVillageValues(formattedForm.village),
+    },
+    interviewer: formattedForm.entryName ?? '',
+    disTyp: formattedForm.disTyp,
+    phone: formattedForm.phone ?? '',
+    reportDate: dayjs(formattedForm.entryDate, 'YYYY-MM-DD'),
+    incidentDate: dayjs(formattedForm.disasterDate, 'YYYY-MM-DD'),
+    specific: pick(
+      formattedForm,
+      Object.keys(
+        incidentSpecificKeys,
+      ) as (keyof typeof incidentSpecificKeys)[],
+    ),
+  };
+};
 
 export const IncidentFormValidation = ({
   validationForm,
@@ -34,30 +61,11 @@ export const IncidentFormValidation = ({
   const showFormUpdateError = useShowFormUpdateError();
   const { disaster: disasterType, formId: id } = router.query;
 
-  const formattedForm = useMemo(
-    () => formatIncidentFields(validationForm),
-    [validationForm],
-  );
+  // Kept as loaded: a refetch updates `validationForm` but not the values being
+  // edited, and answers that only changed on the server must not be sent back.
+  const [initialValues] = useState(() => toFormValues(validationForm));
   const { control, handleSubmit, reset } = useForm<IncidentFormType>({
-    defaultValues: {
-      region: {
-        province: [formattedForm.province],
-        district: [formattedForm.district],
-        commune: [formattedForm.commune],
-        village: formattedForm.village,
-      },
-      interviewer: formattedForm.entryName,
-      disTyp: formattedForm.disTyp,
-      phone: formattedForm.phone,
-      reportDate: dayjs(formattedForm.entryDate, 'YYYY-MM-DD'),
-      incidentDate: dayjs(formattedForm.disasterDate, 'YYYY-MM-DD'),
-      specific: pick(
-        formattedForm,
-        Object.keys(
-          incidentSpecificKeys,
-        ) as (keyof typeof incidentSpecificKeys)[],
-      ),
-    },
+    defaultValues: initialValues,
   });
 
   const { trigger, isMutating } = usePatchForm(
@@ -83,9 +91,20 @@ export const IncidentFormValidation = ({
 
     setIsSaving(true);
     try {
-      const status = await trigger(
-        formatFormToRaw(data, koboKeys[INCIDENT], incidentSpecificKeys),
+      const changes = formatChangesToRaw(
+        initialValues,
+        data,
+        koboKeys[INCIDENT],
+        incidentSpecificKeys,
       );
+      if (isEmpty(changes)) {
+        setIsEditMode(false);
+        setIsSaving(false);
+
+        return;
+      }
+
+      const status = await trigger(changes);
       if (status === 201) {
         setIsEditMode(false);
         // Reload current page to refresh form data and prevent navigation issues

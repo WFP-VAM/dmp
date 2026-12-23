@@ -14,7 +14,7 @@ export const CommuneLevelDroughtReport = ({
         ({ columns, columnGroup, groupParams }, index) => (
           <CommuneLevelReportTable
             locationParams={{
-              columns,
+              columns: columns(true),
               columnGroup,
               groupParams,
             }}

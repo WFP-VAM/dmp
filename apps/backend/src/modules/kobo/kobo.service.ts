@@ -1,5 +1,5 @@
 import { HttpService } from '@nestjs/axios';
-import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 import { formatDateToStringDate, substractDaysToDate } from '@utils/date';
 import {
   computeDisasterTypeFromDistTyps,
@@ -178,23 +178,22 @@ export class KoboService {
     });
   }
 
+  // Kobo documents its `query` filter for list requests only, so the province of a single record
+  // is checked here. A record outside the caller's province is reported as missing.
   async getForm<T extends DisasterType>(
     province: string | undefined,
     disasterType: DisasterType,
     id: string,
   ): Promise<GetFormResponse<T>> {
     const { data } = await this.httpService.axiosRef.get<GetFormResponse<T>>(
-      `assets/${AssetId[disasterType]}/data/${id}.json`,
-      {
-        params: {
-          ...(province !== undefined && {
-            query: {
-              [koboKeys[disasterType].province]: province,
-            },
-          }),
-        },
-      },
+      `assets/${AssetId[disasterType]}/data/${encodeURIComponent(id)}.json`,
     );
+
+    const record = data as unknown as Record<string, unknown>;
+    const recordProvince = record[koboKeys[disasterType].province];
+    if (province !== undefined && recordProvince !== province) {
+      throw new NotFoundException();
+    }
 
     return data;
   }
@@ -206,7 +205,7 @@ export class KoboService {
   ): Promise<ValidationStatusDto> {
     try {
       const { data } = await this.httpService.axiosRef.patch<ValidationStatusDto>(
-        `assets/${AssetId[disasterType]}/data/${id}/validation_status/`,
+        `assets/${AssetId[disasterType]}/data/${encodeURIComponent(id)}/validation_status/`,
         {
           'validation_status.uid': validationStatusValue,
         },
@@ -225,6 +224,10 @@ export class KoboService {
   ): Promise<number> {
     const submissionId = /^\d+$/.test(id) ? Number(id) : id;
     const data = toKoboBulkData(fieldsToUpdate as Record<string, unknown>);
+    // Kobo rejects a bulk edit without data.
+    if (Object.keys(data).length === 0) {
+      return HttpStatus.CREATED;
+    }
 
     try {
       const { data: response } = await this.httpService.axiosRef.patch<{

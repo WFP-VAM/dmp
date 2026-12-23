@@ -2,7 +2,8 @@
   "common": {
     "province": "Province",
     "district": "District / Krong",
-    "commune": "Commune"
+    "commune": "Commune",
+    "village": "Village"
   },
   "generic": {
     "password_input": {
@@ -82,6 +83,7 @@
     "all-province": "All provinces",
     "all-district": "All districts",
     "all-commune": "All communes",
+    "all-village": "All villages",
     "date_range": "Date range",
     "start_date": "From",
     "end_date": "To",
@@ -94,7 +96,11 @@
     "edit": "Edit Report",
     "cancel": "Cancel",
     "action_error": "Unable to update this form. Please try again.",
-    "write_access_disabled": "The app does not have sufficient Kobo access to update this report."
+    "write_access_disabled": "The app does not have sufficient Kobo access to update this report.",
+    "confirm_approve_title": "Approve this report?",
+    "confirm_approve_message": "Are you sure you want to approve this report? It will be marked as approved and included in reports.",
+    "confirm_reject_title": "Reject this report?",
+    "confirm_reject_message": "Are you sure you want to reject this report? It will be marked as not approved."
   },
   "disasters": {
     "FLOOD": "Flood",
@@ -458,6 +464,7 @@
         "Electric": "Have electricity?",
         "Electric_1": "Yes",
         "Electric_2": "No",
+        "Electric_អគ្គិសនី_សម្រាប់សាលាដែលខ្វះទឹក": "Electricity for schools lacking water",
         "HealCenNoHo2": "Total Health Centers Lacking Water",
         "HBotSourTang": "Water source and reservoir (dry/broken)",
         "HaSouNoTang": "Water source, no reservoir",
@@ -466,6 +473,7 @@
         "ElecForHeal": "Have electricity?",
         "ElecForHeal_1": "Yes",
         "ElecForHeal_2": "No",
+        "ElecForHeal_អគ្គិសនី_សម្រាប់_មន្ទីរពេទ្យ_និងមណ្ឌលសុខភាពដែលខ្វះទឹក": "Electricity for hospitals and health centers lacking water",
         "DamHavWater": "With Water",
         "DamNoWater": "Dry",
         "PondHavWat": "With Water",
@@ -562,6 +570,8 @@
       "dropdowns": {
         "elecPresent": "Having electricity",
         "elecNotPresent": "Not having electricity",
+        "elecSchools": "Electricity for schools lacking water",
+        "elecHealthCenters": "Electricity for hospitals and health centers lacking water",
         "yes": "Yes",
         "no": "No",
         "smallIncrease": "Slight Increase",
@@ -922,6 +932,7 @@
     "1803": "Stueng Hav",
     "1804": "Kampong Seila",
     "1805": "Kaoh Rung",
+    "1806": "Kampong Soam",
     "1901": "Sesan",
     "1902": "Siem Bouk",
     "1903": "Siem Pang",

@@ -7,6 +7,9 @@ import React from 'react';
 
 import { colors } from 'theme/muiTheme';
 
+// next/image leaves string src untouched (unoptimized export), so add basePath
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 interface NavBarInfoProps {
   shrink: boolean;
 }
@@ -52,7 +55,7 @@ const NavBarInfo = ({ shrink }: NavBarInfoProps) => {
               style={logoStyle}
               width={60}
               height={60}
-              src="/logo.svg"
+              src={`${basePath}/logo.svg`}
               alt="logo"
               priority={true} //preloads image
             />
@@ -75,7 +78,7 @@ const NavBarInfo = ({ shrink }: NavBarInfoProps) => {
               style={logoStyle}
               width={60}
               height={60}
-              src="/wfp-logo.png"
+              src={`${basePath}/wfp-logo.png`}
               alt="WFP"
               priority={true} //preloads image
             />

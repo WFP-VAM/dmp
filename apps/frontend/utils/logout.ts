@@ -24,7 +24,7 @@ export const logout = (router?: NextRouter): void => {
   // Hard redirect immediately - this clears all React state, SWR cache, etc.
   // No need to manually clear cache since hard redirect does it
   if (typeof window !== 'undefined') {
-    window.location.href = '/login';
+    window.location.href = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/login`;
   } else if (router) {
     void router.push('/login');
   }

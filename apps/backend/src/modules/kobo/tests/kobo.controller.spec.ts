@@ -223,7 +223,7 @@ describe('KoboController', () => {
       const role = 'pcdm';
       const province = '10';
       const disasterType = FLOOD;
-      const id = 'test';
+      const id = '1';
 
       const getFormsSpy = jest.spyOn(koboService, 'getForm').mockImplementation(getFormMock);
 
@@ -243,7 +243,7 @@ describe('KoboController', () => {
     it('should return 200 and the service should use the right params', async () => {
       const role = 'ncdm';
       const disasterType = FLOOD;
-      const id = 'formTest';
+      const id = '815732335';
       const validationStatusValue = ValidationStatusValue.approved;
 
       const getFormsSpy = jest
@@ -267,7 +267,7 @@ describe('KoboController', () => {
     it('should return 200 and the service should use the right params', async () => {
       const role = 'ncdm';
       const disasterType = FLOOD;
-      const id = 'formTest';
+      const id = '815732335';
       const data = { 'g3/g3_1/g3_2/NumFamAff': '10', 'g1/q_Phone': null };
 
       const patchFormSpy = jest.spyOn(koboService, 'patchForm').mockImplementation();
@@ -285,11 +285,46 @@ describe('KoboController', () => {
     });
   });
 
+  describe('PATCH form answers validation', () => {
+    it.each([
+      [FLOOD, { 'g3/g4/TNumDeath': '-1' }, 'g3/g4/TNumDeath: min'],
+      [FLOOD, { 'g2/flood_n': '11' }, 'g2/flood_n: choice'],
+      [FLOOD, { 'g2/Province': '123' }, 'g2/Province: length'],
+      [FLOOD, { 'g1/q_Enum': null }, 'g1/q_Enum: required'],
+      [FLOOD, { 'g99/unknown': '1' }, 'g99/unknown: unknown field'],
+      [
+        DROUGHT,
+        { 'group_em29q27/group_oh4fa74/Electric': '3' },
+        'group_em29q27/group_oh4fa74/Electric: choice',
+      ],
+      [DROUGHT, { 'g3/g4/TNumDeath': '1' }, 'g3/g4/TNumDeath: unknown field'],
+      [
+        INCIDENT,
+        { 'group_tc1fy38/group_th37h10/NumMeMising': '-2' },
+        'group_tc1fy38/group_th37h10/NumMeMising: min',
+      ],
+    ])('should return 400 for %s %j', async (disasterType, data, message) => {
+      const patchFormSpy = jest.spyOn(koboService, 'patchForm').mockImplementation();
+
+      const user = await userFactory.createOne({ roles: ['ncdm'] });
+      const accessToken = authService.createAccessToken(user, 10000);
+      await request(app.getHttpServer())
+        .patch(`/kobo/form/${disasterType}/815732335`)
+        .set('Authorization', `Bearer ${accessToken}`)
+        .send(data)
+        .expect(400)
+        .expect((response: { body: { message: string[] } }) => {
+          expect(response.body.message).toEqual([message]);
+          expect(patchFormSpy).not.toHaveBeenCalled();
+        });
+    });
+  });
+
   describe('PATCH form drought', () => {
     it('should return 200 and the service should use the right params', async () => {
       const role = 'ncdm';
       const disasterType = DROUGHT;
-      const id = 'formTest';
+      const id = '815732335';
       const data = {
         'group_dg01m69/group_kx2wb92/NumMe': '10',
         'group_em29q27/group_oh4fa74/Electric': '2',
@@ -315,7 +350,7 @@ describe('KoboController', () => {
     it('should return 200 and the service should use the right params', async () => {
       const role = 'ncdm';
       const disasterType = INCIDENT;
-      const id = 'formTest';
+      const id = '815732335';
       const data = {
         'G2/Specify': 'specify',
         'group_tc1fy38/group_th37h10/NumMeMising': '2',
