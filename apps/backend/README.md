@@ -111,3 +111,16 @@ Check first that the telegram secrets have been setup in the AWS Secret Manager.
 
 ![](images/kobo_rest_services.png)
 ![](images/kobo_rest_services_webhook.png)
+
+## Partner API
+
+`GET /partners/flood-affected-villages?startDate=YYYY-MM-DD&endDate=YYYY-MM-DD` returns one row per village affected by an **approved** flood report whose disaster date is in the range (both days included). Partners authenticate with their own key in the `x-api-key` header.
+
+| Variable                | Purpose                                                                                      |
+| ----------------------- | -------------------------------------------------------------------------------------------- |
+| `PARTNER_API_KEYS`      | Comma-separated `partnerName:apiKey` pairs. Without it, every request gets a 401.            |
+| `KOBO_PUBLIC_API_TOKEN` | Read-only Kobo token, separate from `KOBO_TOKEN`. Without it, the endpoint answers with 503. |
+
+Both are optional, and the CDK stack does not set them yet.
+
+To try the endpoint locally on reports that are not approved yet, set `PARTNER_SKIP_APPROVAL_FILTER=true`. It only works with `NODE_ENV=development`.

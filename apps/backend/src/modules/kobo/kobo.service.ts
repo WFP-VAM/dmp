@@ -25,6 +25,7 @@ import { isAxiosError } from 'axios';
 
 import { AssetId } from './constants';
 import { toKoboBulkData } from './koboBulkPayload';
+import { getAllKoboPages } from './koboPages';
 
 type QueryResponse<T> = T extends typeof FLOOD
   ? FloodQueryResponseDto
@@ -42,7 +43,6 @@ type GetFormResponse<T> = T extends typeof FLOOD
   ? IncidentDto
   : never;
 
-const KOBO_PAGE_LIMIT = 1000;
 const KOBO_INSUFFICIENT_RIGHTS_MESSAGE =
   'The app does not have sufficient Kobo access to update this report.';
 
@@ -103,28 +103,7 @@ export class KoboService {
     path: string,
     params?: Record<string, unknown>,
   ): Promise<QueryResponse<T>> {
-    const { data: firstPage } = await this.httpService.axiosRef.get<QueryResponse<T>>(path, {
-      params: {
-        ...params,
-        limit: KOBO_PAGE_LIMIT,
-      },
-    });
-
-    const results = [...firstPage.results];
-    let nextUrl = firstPage.next;
-
-    while (nextUrl !== null) {
-      const { data: nextPage } = await this.httpService.axiosRef.get<QueryResponse<T>>(nextUrl);
-
-      results.push(...nextPage.results);
-      nextUrl = nextPage.next;
-    }
-
-    return {
-      ...firstPage,
-      next: null,
-      results,
-    };
+    return getAllKoboPages<QueryResponse<T>>(this.httpService, path, params);
   }
 
   async getLastForms<T extends DisasterType>(
