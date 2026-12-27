@@ -1,5 +1,5 @@
 import { GridColDef, GridColumnGroupingModel } from '@mui/x-data-grid';
-import { FLOOD, FloodSpecific } from '@wfp-dmp/interfaces';
+import { FLOOD, floodFormConfig, FloodSpecific } from '@wfp-dmp/interfaces';
 
 import {
   ColumnSetupParams,
@@ -16,6 +16,7 @@ const ReportFoodNeedsColumns: GridColDef[] = [
   getColumnSetup({
     field: FloodSpecific.NumPeoNoFod,
     disaster: FLOOD,
+    labelKey: floodFormConfig.fields.NumPeoNoFod.labelKey,
     width: 140,
   }),
   getColumnSetup({

@@ -21,6 +21,8 @@ import { formatVillageListWithOverflow } from './formatVillageList';
 interface GetColumnSetupParams {
   field: string;
   disaster: DisasterType | 'COMMON';
+  /** Translation key of the header, defaults to the field's own label. */
+  labelKey?: string;
   width?: number;
   opts?: {
     type: 'singleSelect' | 'number';
@@ -34,6 +36,7 @@ interface GetColumnSetupParams {
 export const getColumnSetup = ({
   field,
   disaster,
+  labelKey = undefined,
   width = 72,
   opts = { type: 'number' },
   isSummary = false,
@@ -49,9 +52,12 @@ export const getColumnSetup = ({
     renderHeader: (params: GridColumnHeaderParams) => (
       <Typography variant="body2" textAlign="center" fontWeight={fontWeight}>
         <FormattedMessage
-          id={`table.${disaster}.${isSummary ? 'summary_' : ''}column.${
-            params.field
-          }`}
+          id={
+            labelKey ??
+            `table.${disaster}.${isSummary ? 'summary_' : ''}column.${
+              params.field
+            }`
+          }
         />
       </Typography>
     ),

@@ -61,6 +61,7 @@ const toColumn = (
     ...getColumnSetup({
       field: column.key,
       disaster: config.formType,
+      labelKey: column.labelKey,
       width: column.width,
       opts:
         field.type === 'select_one' && !isChoiceCount

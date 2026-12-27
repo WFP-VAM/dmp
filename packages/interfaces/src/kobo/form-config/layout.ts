@@ -10,6 +10,8 @@ export interface LayoutColumn<K extends string = string> {
   field: FieldDef<K>;
   /** Set on the per-choice columns of a `countByChoice` field. */
   choice?: string;
+  /** Translation key of the header. */
+  labelKey?: string;
   width?: number;
   emphasis?: boolean;
   /** Header group path, outer group first, e.g. `plantation/crops`. */
@@ -43,7 +45,12 @@ const getPlacement = (field: FieldDef, isReport: boolean) => {
   };
 };
 
+/** Choice columns have their own label, `table.<FORM>.column.<key>_<choice>`. */
+const getChoiceLabelKey = (config: FormConfig, key: string): string =>
+  `table.${config.formType}.column.${key}`;
+
 const toColumns = <K extends string>(
+  config: FormConfig,
   field: FieldDef<K>,
   visibility: Visibility,
 ): LayoutColumn<K>[] => {
@@ -52,13 +59,14 @@ const toColumns = <K extends string>(
   const choices =
     isReport && getAggregate(field) === 'countByChoice' ? field.allowedValues ?? [] : [];
   if (choices.length === 0) {
-    return [{ ...base, key: field.key }];
+    return [{ ...base, key: field.key, labelKey: field.labelKey }];
   }
 
   return choices.map((choice) => ({
     ...base,
     key: `${field.key}_${choice}`,
     choice,
+    labelKey: getChoiceLabelKey(config, `${field.key}_${choice}`),
     width: field.report?.choiceWidths?.[choice] ?? base.width,
   }));
 };
@@ -91,7 +99,7 @@ export const buildSectionLayouts = <K extends string>(
       : sections.flatMap((section) => bySection.filter((entry) => entry.section === section));
 
   return selected.map(({ section, fields }) => {
-    const columns = fields.flatMap((field) => toColumns(field, visibility));
+    const columns = fields.flatMap((field) => toColumns(config, field, visibility));
 
     return {
       section,

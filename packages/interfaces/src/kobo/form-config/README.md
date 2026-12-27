@@ -20,10 +20,12 @@ Nested header groups are nested `group` calls (`plantation/crops`). A field can 
 
 The summary report tables, and the flood report's food needs and threat tables, are still hand-written.
 
+Labels used by several fields are listed in `sharedLabels.ts` and translated once, under `table.COMMON.label`. A field only uses one if both its English and Khmer labels match it.
+
 ## Adding a field
 
 1. Add it to `forms/<form>.config.ts` where its column should appear, with `count(...)` or `field({...})`.
-2. Add its label to `en.json` and `km.json`. Tests fail otherwise.
+2. If its label is one of the shared ones ("Affected", "Women"...), name it: `count('NumFeAff', '...', { label: 'women' })`. Otherwise add `table.<FORM>.column.<key>` to `en.json` and `km.json`. Tests fail if a label is missing, or repeats a shared one.
 3. Run `pnpm --filter @wfp-dmp/interfaces test`.
 
 ## Validation

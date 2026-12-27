@@ -20,39 +20,69 @@ const HEALTH_CENTERS_ELECTRICITY = 'អគ្គិសនី_សម្រាប�
  */
 const droughtFieldList = [
   ...section('affected', [
-    count('NumVillAff', 'group_dg01m69/NumVillAff', { summary: true }),
+    count('NumVillAff', 'group_dg01m69/NumVillAff', { label: 'villagesAffected', summary: true }),
     ...group('noWater', [
-      count('NumFamAff', 'group_dg01m69/group_kx2wb92/NumFamAff', { summary: true }),
-      count('NumPeoAff', 'group_dg01m69/group_kx2wb92/NumPeoAff', { summary: true }),
-      count('NumMe', 'group_dg01m69/group_kx2wb92/NumMe'),
-      count('NumFe', 'group_dg01m69/group_kx2wb92/NumFe', { summary: true }),
-      count('NumKid', 'group_dg01m69/group_kx2wb92/NumKid'),
-      count('NumOld', 'group_dg01m69/group_kx2wb92/NumOld'),
-      count('NumDisMising', 'group_dg01m69/group_kx2wb92/NumDisMising'),
+      count('NumFamAff', 'group_dg01m69/group_kx2wb92/NumFamAff', {
+        label: 'families',
+        summary: true,
+      }),
+      count('NumPeoAff', 'group_dg01m69/group_kx2wb92/NumPeoAff', {
+        label: 'totalPeople',
+        summary: true,
+      }),
+      count('NumMe', 'group_dg01m69/group_kx2wb92/NumMe', { label: 'men' }),
+      count('NumFe', 'group_dg01m69/group_kx2wb92/NumFe', { label: 'women', summary: true }),
+      count('NumKid', 'group_dg01m69/group_kx2wb92/NumKid', { label: 'children' }),
+      count('NumOld', 'group_dg01m69/group_kx2wb92/NumOld', { label: 'elderly' }),
+      count('NumDisMising', 'group_dg01m69/group_kx2wb92/NumDisMising', { label: 'disabled' }),
     ]),
     ...group('deathToll', [
-      count('TNumDeath', 'group_dg01m69/group_nk3zh15/TNumDeath', { summary: true }),
-      count('NumMeDeath', 'group_dg01m69/group_nk3zh15/NumMeDeath'),
-      count('NumFeDeath', 'group_dg01m69/group_nk3zh15/NumFeDeath'),
-      count('NumKidDeath', 'group_dg01m69/group_nk3zh15/NumKidDeath'),
-      count('NumOldDeath', 'group_dg01m69/group_nk3zh15/NumOldDeath'),
-      count('NumDisDeath', 'group_dg01m69/group_nk3zh15/NumDisDeath'),
+      count('TNumDeath', 'group_dg01m69/group_nk3zh15/TNumDeath', {
+        label: 'totalDead',
+        summary: true,
+      }),
+      count('NumMeDeath', 'group_dg01m69/group_nk3zh15/NumMeDeath', { label: 'men' }),
+      count('NumFeDeath', 'group_dg01m69/group_nk3zh15/NumFeDeath', { label: 'women' }),
+      count('NumKidDeath', 'group_dg01m69/group_nk3zh15/NumKidDeath', { label: 'children' }),
+      count('NumOldDeath', 'group_dg01m69/group_nk3zh15/NumOldDeath', { label: 'elderly' }),
+      count('NumDisDeath', 'group_dg01m69/group_nk3zh15/NumDisDeath', { label: 'disabled' }),
     ]),
   ]),
   ...section('agriculture', [
     ...group('plantation', [
       count('FamAgriAff', 'group_yn34m57/group_rg2xt75/FamAgriAff', { summary: true, width: 70 }),
       ...group('crops', [
-        count('FarmAff', 'group_yn34m57/group_rg2xt75/FarmAff', { summary: true, width: 70 }),
-        count('FarmDam', 'group_yn34m57/group_rg2xt75/FarmDam', { summary: true }),
+        count('FarmAff', 'group_yn34m57/group_rg2xt75/FarmAff', {
+          label: 'affected',
+          summary: true,
+          width: 70,
+        }),
+        count('FarmDam', 'group_yn34m57/group_rg2xt75/FarmDam', {
+          label: 'damaged',
+          summary: true,
+        }),
       ]),
       ...group('transplanted', [
-        count('SamNabAff', 'group_yn34m57/group_rg2xt75/SamNabAff', { summary: true, width: 70 }),
-        count('SamNabDam', 'group_yn34m57/group_rg2xt75/SamNabDam', { summary: true }),
+        count('SamNabAff', 'group_yn34m57/group_rg2xt75/SamNabAff', {
+          label: 'affected',
+          summary: true,
+          width: 70,
+        }),
+        count('SamNabDam', 'group_yn34m57/group_rg2xt75/SamNabDam', {
+          label: 'damaged',
+          summary: true,
+        }),
       ]),
       ...group('paddy', [
-        count('PaddyAff', 'group_yn34m57/group_rg2xt75/PaddyAff', { summary: true, width: 70 }),
-        count('PaddyDam', 'group_yn34m57/group_rg2xt75/PaddyDam', { summary: true }),
+        count('PaddyAff', 'group_yn34m57/group_rg2xt75/PaddyAff', {
+          label: 'affected',
+          summary: true,
+          width: 70,
+        }),
+        count('PaddyDam', 'group_yn34m57/group_rg2xt75/PaddyDam', {
+          label: 'damaged',
+          summary: true,
+        }),
       ]),
     ]),
     ...group('livestock', [
@@ -154,32 +184,44 @@ const droughtFieldList = [
   ]),
   ...section('irrigation', [
     ...group('dam', [
-      count('DamHavWater', 'group_pa74w20/group_qu0fl63/DamHavWater', { width: 120 }),
-      count('DamNoWater', 'group_pa74w20/group_qu0fl63/DamNoWater', { width: 120 }),
+      count('DamHavWater', 'group_pa74w20/group_qu0fl63/DamHavWater', {
+        label: 'withWater',
+        width: 120,
+      }),
+      count('DamNoWater', 'group_pa74w20/group_qu0fl63/DamNoWater', { label: 'dry', width: 120 }),
     ]),
     ...group('pond', [
-      count('PondHavWat', 'group_pa74w20/group_om0vk80/PondHavWat', { width: 120 }),
-      count('PondNoWate', 'group_pa74w20/group_om0vk80/PondNoWate', { width: 120 }),
+      count('PondHavWat', 'group_pa74w20/group_om0vk80/PondHavWat', {
+        label: 'withWater',
+        width: 120,
+      }),
+      count('PondNoWate', 'group_pa74w20/group_om0vk80/PondNoWate', { label: 'dry', width: 120 }),
     ]),
     ...group('pumpWell', [
-      count('PlumWelHaWat', 'group_pa74w20/group_uv6lk64/PlumWelHaWat', { width: 120 }),
-      count('PluWelNoWat', 'group_pa74w20/group_uv6lk64/PluWelNoWat', { width: 120 }),
+      count('PlumWelHaWat', 'group_pa74w20/group_uv6lk64/PlumWelHaWat', {
+        label: 'withWater',
+        width: 120,
+      }),
+      count('PluWelNoWat', 'group_pa74w20/group_uv6lk64/PluWelNoWat', { label: 'dry', width: 120 }),
     ]),
     ...group('digWell', [
-      count('DigWelHaWat', 'group_pa74w20/group_nr51r72/DigWelHaWat', { width: 120 }),
-      count('DigWelNoWat', 'group_pa74w20/group_nr51r72/DigWelNoWat', { width: 120 }),
+      count('DigWelHaWat', 'group_pa74w20/group_nr51r72/DigWelHaWat', {
+        label: 'withWater',
+        width: 120,
+      }),
+      count('DigWelNoWat', 'group_pa74w20/group_nr51r72/DigWelNoWat', { label: 'dry', width: 120 }),
     ]),
   ]),
   ...section('waterHousehold', [
     ...group('waterPeople', [
       count('NuVilNedHep', 'group_gn6qw58/group_sx5lq59/NuVilNedHep'),
-      count('TNuFamNeHo2', 'group_gn6qw58/group_sx5lq59/TNuFamNeHo2'),
-      count('NumPeople', 'group_gn6qw58/group_sx5lq59/NumPeople', { width: 70 }),
-      count('NumMen', 'group_gn6qw58/group_sx5lq59/NumMen', { width: 60 }),
-      count('NumWomen', 'group_gn6qw58/group_sx5lq59/NumWomen', { width: 70 }),
-      count('NumKids', 'group_gn6qw58/group_sx5lq59/NumKids', { width: 70 }),
-      count('NumElder', 'group_gn6qw58/group_sx5lq59/NumElder', { width: 70 }),
-      count('NumDis', 'group_gn6qw58/group_sx5lq59/NumDis'),
+      count('TNuFamNeHo2', 'group_gn6qw58/group_sx5lq59/TNuFamNeHo2', { label: 'families' }),
+      count('NumPeople', 'group_gn6qw58/group_sx5lq59/NumPeople', { label: 'people', width: 70 }),
+      count('NumMen', 'group_gn6qw58/group_sx5lq59/NumMen', { label: 'men', width: 60 }),
+      count('NumWomen', 'group_gn6qw58/group_sx5lq59/NumWomen', { label: 'women', width: 70 }),
+      count('NumKids', 'group_gn6qw58/group_sx5lq59/NumKids', { label: 'children', width: 70 }),
+      count('NumElder', 'group_gn6qw58/group_sx5lq59/NumElder', { label: 'elderly', width: 70 }),
+      count('NumDis', 'group_gn6qw58/group_sx5lq59/NumDis', { label: 'disabled' }),
     ]),
     ...group('waterConsumable', [
       count('NumWatTank', 'group_gn6qw58/group_ot4yf02/NumWatTank', { width: 128 }),
@@ -213,12 +255,12 @@ const droughtFieldList = [
   ]),
   ...section('foodWork', [
     ...group('workLoss', [
-      count('FamNoIncom', 'group_wi2jc00/FamNoIncom', { width: 120 }),
-      count('PeoNoIncom', 'group_wi2jc00/PeoNoIncom', { width: 120 }),
+      count('FamNoIncom', 'group_wi2jc00/FamNoIncom', { label: 'families', width: 120 }),
+      count('PeoNoIncom', 'group_wi2jc00/PeoNoIncom', { label: 'people', width: 120 }),
     ]),
     ...group('foodNeed', [
-      count('FamNoFod', 'group_wi2jc00/FamNoFod', { width: 120 }),
-      count('PeoNoFod', 'group_wi2jc00/PeoNoFod', { width: 100 }),
+      count('FamNoFod', 'group_wi2jc00/FamNoFod', { label: 'families', width: 120 }),
+      count('PeoNoFod', 'group_wi2jc00/PeoNoFod', { label: 'people', width: 100 }),
     ]),
   ]),
   ...section('defenseSecurity', [
