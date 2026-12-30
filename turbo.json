@@ -1,5 +1,12 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  // Files outside a package that change its lint, build or test results
+  "globalDependencies": [
+    ".eslintrc.js",
+    ".nvmrc",
+    "packages/eslint-config-custom/*.js",
+    "packages/tsconfig/*.json"
+  ],
   "pipeline": {
     "dev": {
       "cache": false,
