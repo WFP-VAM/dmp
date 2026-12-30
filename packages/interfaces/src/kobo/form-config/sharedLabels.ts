@@ -12,16 +12,16 @@ export const SHARED_LABELS = [
   'children',
   'elderly',
   'disabled',
-  'villagesAffected',
+  'villagesAffected', // # of Villages Affected
   'totalPeople',
   'totalDead',
-  'evacuated',
-  'dead',
-  'missing',
+  'evacuated', // livestock
+  'dead', // livestock
+  'missing', // livestock
   'schools',
   'students',
-  'withWater',
-  'dry',
+  'withWater', // water sources that still have water
+  'dry', // water sources without water
 ] as const;
 
 export type SharedLabel = typeof SHARED_LABELS[number];
