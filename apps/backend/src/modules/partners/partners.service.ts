@@ -82,6 +82,10 @@ export class PartnersService {
   private toAffectedVillages(submission: FloodDto): FloodAffectedVillageDto[] {
     const villageCodes = (submission[floodSharedKeys.village] ?? '').split(/\s+/).filter(Boolean);
 
+    if (villageCodes.length === 0) {
+      this.logger.warn(`submission=${submission._id}: approved flood report without a village`);
+    }
+
     return villageCodes.flatMap((villageCode): FloodAffectedVillageDto[] => {
       const communeCode = getVillageCommune(villageCode);
 

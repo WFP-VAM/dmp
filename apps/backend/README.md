@@ -114,7 +114,15 @@ Check first that the telegram secrets have been setup in the AWS Secret Manager.
 
 ## Partner API
 
-`GET /partners/flood-affected-villages?startDate=YYYY-MM-DD&endDate=YYYY-MM-DD` returns one row per village affected by an **approved** flood report whose disaster date is in the range (both days included). Partners authenticate with their own key in the `x-api-key` header.
+`GET /partners/flood-affected-villages?startDate=YYYY-MM-DD&endDate=YYYY-MM-DD` returns the villages affected by **approved** flood reports whose disaster date is in the range (both days included). Partners authenticate with their own key in the `x-api-key` header.
+
+Each row is one village of one report: `gazetteerCode`, `gazetteerLevel` (always `village`), `communeCode`, `floodAffected` (always `true`), `disasterDate` and `submissionId`. What partners need to know:
+
+- A village in two approved reports appears twice, with a different `submissionId`.
+- The range is about the disaster date, not the approval date. A report can be approved, edited or rejected later, so query again a window long enough to cover late approvals, and replace the earlier results for it.
+- `lastSyncTime` is accepted but ignored. There is no incremental sync.
+- A village that is missing is not necessarily unaffected: the village question is optional in Kobo, and reports without a village return no row.
+- Errors: 400 for invalid dates, 401 for a missing or unknown key, 502 when Kobo fails and 503 when the Kobo token is not set.
 
 | Variable                | Purpose                                                                                      |
 | ----------------------- | -------------------------------------------------------------------------------------------- |
@@ -126,6 +134,6 @@ Both are optional. The CDK stack creates their secrets with a random placeholder
 - `${applicationName}/partners/apiKeys`: plain text, `partnerName:apiKey` pairs. Use a long random key per partner (`openssl rand -hex 32`).
 - `${applicationName}/kobo/publicApiToken`: plain text, the Kobo token alone.
 
-Do not create these two secrets by hand before the first deployment, or the stack fails because they already exist.
+Do not create these two secrets by hand before the first deployment, or the stack fails because they already exist. Keep a copy of the values: removing the secrets from the stack deletes them.
 
 To try the endpoint locally on reports that are not approved yet, set `PARTNER_SKIP_APPROVAL_FILTER=true`. It only works with `NODE_ENV=development`.

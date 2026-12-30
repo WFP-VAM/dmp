@@ -1,4 +1,4 @@
-import { IsDateString, IsOptional, Matches } from 'class-validator';
+import { IsDateString, IsOptional, IsString, Matches } from 'class-validator';
 
 // Kobo stores the disaster date as YYYY-MM-DD and compares it as text, so a date with a time would
 // silently leave out reports of the first day.
@@ -16,7 +16,8 @@ export class GetFloodAffectedVillagesDto {
 
   // Accepted for compatibility with IDPoor's sync-task bookkeeping; not used to filter results.
   // Results are filtered by disaster event date, not by submission-modification time.
-  @IsOptional() @IsDateString() readonly lastSyncTime?: string;
+  // Its format is not checked, so that a value nothing reads cannot fail a request.
+  @IsOptional() @IsString() readonly lastSyncTime?: string;
 }
 
 export interface FloodAffectedVillageDto {

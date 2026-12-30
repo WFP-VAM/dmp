@@ -60,6 +60,15 @@ describe('PartnersController', () => {
     ]);
   });
 
+  // An unencoded "+07:00" reaches the server with a space instead of the "+".
+  it.each(['', '2026-08-06T01:00:00 07:00'])('ignores lastSyncTime %p', async (lastSyncTime) => {
+    await request(app.getHttpServer())
+      .get(PATH)
+      .query({ ...VALID_RANGE, lastSyncTime })
+      .set('x-api-key', API_KEY)
+      .expect(200);
+  });
+
   it.each([undefined, '', 'wrong', 'testpartner'])('rejects the API key %p', async (apiKey) => {
     const req = request(app.getHttpServer()).get(PATH).query(VALID_RANGE);
     if (apiKey !== undefined) void req.set('x-api-key', apiKey);
