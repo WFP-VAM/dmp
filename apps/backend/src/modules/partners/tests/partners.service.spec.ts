@@ -68,7 +68,7 @@ describe('PartnersService', () => {
 
     expect(result).toEqual([
       {
-        gazetteerCode: '1020101',
+        gazetteerCode: '01020101',
         gazetteerLevel: 'village',
         communeCode: '010201',
         floodAffected: true,
@@ -76,7 +76,7 @@ describe('PartnersService', () => {
         submissionId: 1,
       },
       {
-        gazetteerCode: '1020104',
+        gazetteerCode: '01020104',
         gazetteerLevel: 'village',
         communeCode: '010201',
         floodAffected: true,
@@ -139,7 +139,7 @@ describe('PartnersService', () => {
     const result = await partnersService.getFloodAffectedVillages('2026-08-01', '2026-08-07');
 
     expect(result).toEqual([
-      expect.objectContaining({ gazetteerCode: '1020101', submissionId: 2 }),
+      expect.objectContaining({ gazetteerCode: '01020101', submissionId: 2 }),
     ]);
   });
 

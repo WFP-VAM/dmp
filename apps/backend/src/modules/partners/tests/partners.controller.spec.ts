@@ -50,7 +50,7 @@ describe('PartnersController', () => {
 
     expect(response.body).toEqual([
       {
-        gazetteerCode: '1020101',
+        gazetteerCode: '01020101',
         gazetteerLevel: 'village',
         communeCode: '010201',
         floodAffected: true,
@@ -69,6 +69,14 @@ describe('PartnersController', () => {
       .expect(200);
   });
 
+  it('accepts a range of one year', async () => {
+    await request(app.getHttpServer())
+      .get(PATH)
+      .query({ startDate: '2028-01-01', endDate: '2029-01-01' })
+      .set('x-api-key', API_KEY)
+      .expect(200);
+  });
+
   it.each([undefined, '', 'wrong', 'testpartner'])('rejects the API key %p', async (apiKey) => {
     const req = request(app.getHttpServer()).get(PATH).query(VALID_RANGE);
     if (apiKey !== undefined) void req.set('x-api-key', apiKey);
@@ -81,6 +89,7 @@ describe('PartnersController', () => {
     ['a missing end date', { startDate: '2026-08-01' }],
     ['a date with a time', { ...VALID_RANGE, startDate: '2026-08-01T00:00:00Z' }],
     ['a date that does not exist', { ...VALID_RANGE, endDate: '2026-02-30' }],
+    ['a range longer than a year', { startDate: '2025-08-01', endDate: '2026-08-03' }],
     ['an inverted range', { startDate: '2026-08-07', endDate: '2026-08-01' }],
   ])('rejects %s', async (_case, query) => {
     await request(app.getHttpServer()).get(PATH).query(query).set('x-api-key', API_KEY).expect(400);

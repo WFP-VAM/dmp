@@ -18,7 +18,7 @@ import { isAxiosError } from 'axios';
 
 import { AssetId } from '../kobo/constants';
 import { getAllKoboPages } from '../kobo/koboPages';
-import { getVillageCommune } from './villageCommune';
+import { resolveVillage } from './village';
 
 // Local escape hatch, to try the endpoint on Kobo data nobody has approved yet. Ignored unless
 // NODE_ENV is development, so a deployed environment can never return unapproved reports.
@@ -80,18 +80,18 @@ export class PartnersService {
 
   // Kobo stores a select_multiple answer as space-separated choice codes ("1020101 1020104").
   private toAffectedVillages(submission: FloodDto): FloodAffectedVillageDto[] {
-    const villageCodes = (submission[floodSharedKeys.village] ?? '').split(/\s+/).filter(Boolean);
+    const koboCodes = (submission[floodSharedKeys.village] ?? '').split(/\s+/).filter(Boolean);
 
-    if (villageCodes.length === 0) {
+    if (koboCodes.length === 0) {
       this.logger.warn(`submission=${submission._id}: approved flood report without a village`);
     }
 
-    return villageCodes.flatMap((villageCode): FloodAffectedVillageDto[] => {
-      const communeCode = getVillageCommune(villageCode);
+    return koboCodes.flatMap((koboCode): FloodAffectedVillageDto[] => {
+      const village = resolveVillage(koboCode);
 
-      if (communeCode === undefined) {
+      if (village === undefined) {
         this.logger.warn(
-          `submission=${submission._id}: left out village code ${villageCode}, not in a known commune`,
+          `submission=${submission._id}: left out village code ${koboCode}, not in a known commune`,
         );
 
         return [];
@@ -99,9 +99,9 @@ export class PartnersService {
 
       return [
         {
-          gazetteerCode: villageCode,
+          gazetteerCode: village.villageCode,
           gazetteerLevel: 'village',
-          communeCode,
+          communeCode: village.communeCode,
           floodAffected: true,
           disasterDate: submission[floodSharedKeys.disasterDate],
           submissionId: submission._id,

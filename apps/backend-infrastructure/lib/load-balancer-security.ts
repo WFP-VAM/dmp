@@ -218,6 +218,8 @@ export class LoadBalancerSecurity extends Construct {
           },
         },
         // AWS Managed Rules - Bot Control
+        // Not applied to the partner API: its clients are scripts, which this rule group blocks.
+        // Those routes require an API key, and the other rule groups still apply to them.
         {
           name: 'AWSManagedRulesBotControlRuleSet',
           priority: 5,
@@ -226,6 +228,18 @@ export class LoadBalancerSecurity extends Construct {
             managedRuleGroupStatement: {
               vendorName: 'AWS',
               name: 'AWSManagedRulesBotControlRuleSet',
+              scopeDownStatement: {
+                notStatement: {
+                  statement: {
+                    byteMatchStatement: {
+                      fieldToMatch: { uriPath: {} },
+                      positionalConstraint: 'STARTS_WITH',
+                      searchString: '/partners/',
+                      textTransformations: [{ priority: 0, type: 'NONE' }],
+                    },
+                  },
+                },
+              },
               managedRuleGroupConfigs: [
                 {
                   awsManagedRulesBotControlRuleSet: {

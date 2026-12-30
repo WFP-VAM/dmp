@@ -1,10 +1,16 @@
-import { getVillageCommune } from '../villageCommune';
+import { resolveVillage } from '../village';
 
-describe('getVillageCommune', () => {
+describe('resolveVillage', () => {
   it('restores the leading zero Kobo drops in provinces 01-09', () => {
-    expect(getVillageCommune('1020101')).toBe('010201');
-    expect(getVillageCommune('01020101')).toBe('010201');
-    expect(getVillageCommune('10010101')).toBe('100101');
+    expect(resolveVillage('1020101')).toEqual({
+      villageCode: '01020101',
+      communeCode: '010201',
+    });
+    expect(resolveVillage('01020101')).toEqual(resolveVillage('1020101'));
+    expect(resolveVillage('10010101')).toEqual({
+      villageCode: '10010101',
+      communeCode: '100101',
+    });
   });
 
   // The commune column of the Kobo village choices is wrong for these villages.
@@ -15,13 +21,13 @@ describe('getVillageCommune', () => {
     ['25031401', '250314'], // 150314 in Kobo
     ['5090226', '050902'], // empty in Kobo
   ])('gives village %s its real commune', (village, commune) => {
-    expect(getVillageCommune(village)).toBe(commune);
+    expect(resolveVillage(village)?.communeCode).toBe(commune);
   });
 
   it.each(['9999999', '102010', '010201011', 'abc', 'toString', ''])(
     'does not resolve the unknown code %p',
     (village) => {
-      expect(getVillageCommune(village)).toBeUndefined();
+      expect(resolveVillage(village)).toBeUndefined();
     },
   );
 });

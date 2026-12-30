@@ -120,9 +120,12 @@ Each row is one village of one report: `gazetteerCode`, `gazetteerLevel` (always
 
 - A village in two approved reports appears twice, with a different `submissionId`.
 - The range is about the disaster date, not the approval date. A report can be approved, edited or rejected later, so query again a window long enough to cover late approvals, and replace the earlier results for it.
+- The range can be at most one year.
+- Village codes always have 8 digits and start with the 6-digit commune code. Kobo itself drops the leading zero in provinces 01-09.
 - `lastSyncTime` is accepted but ignored. There is no incremental sync.
 - A village that is missing is not necessarily unaffected: the village question is optional in Kobo, and reports without a village return no row.
-- Errors: 400 for invalid dates, 401 for a missing or unknown key, 502 when Kobo fails and 503 when the Kobo token is not set.
+- Errors: 400 for invalid dates or a range over a year, 401 for a missing or unknown key, 502 when Kobo fails and 503 when the Kobo token is not set.
+- Requests need a `User-Agent` header, or the load balancer's firewall answers 403. Its bot protection does not apply to `/partners/`, so scripts can call it.
 
 | Variable                | Purpose                                                                                      |
 | ----------------------- | -------------------------------------------------------------------------------------------- |
