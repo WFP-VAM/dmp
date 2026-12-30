@@ -4,6 +4,7 @@ import { join } from 'path';
 import { buildColumnsBySection, buildTranslationKeys, getSumKeys } from '../factories';
 import { floodFormConfig } from '../forms/flood.config';
 import { FORM_REGISTRY } from '../index';
+import { SHARED_LABELS } from '../sharedLabels';
 import { FormConfig } from '../types';
 import { validateConfig } from '../validateConfig';
 
@@ -74,6 +75,30 @@ describe('translations', () => {
     const translations = readTranslations(lang);
 
     expect(buildTranslationKeys(config).filter((key) => !hasKey(translations, key))).toEqual([]);
+  });
+
+  it('defines each shared label once', () => {
+    const getLabels = (lang: string, form: string, group: string) =>
+      (readTranslations(lang).table as Record<string, Record<string, Record<string, string>>>)[
+        form
+      ][group];
+    const shared = {
+      en: getLabels('en', 'COMMON', 'label'),
+      km: getLabels('km', 'COMMON', 'label'),
+    };
+    const isShared = (en: string, km: string) =>
+      SHARED_LABELS.some((label) => shared.en[label] === en && shared.km[label] === km);
+    const repeated = Object.keys(FORM_REGISTRY).flatMap((form) => {
+      const km = getLabels('km', form, 'column');
+
+      return Object.entries(getLabels('en', form, 'column'))
+        .filter(([key, label]) => isShared(label, km[key]))
+        .map(([key]) => `${form}.${key}`);
+    });
+
+    expect(Object.keys(shared.en)).toEqual([...SHARED_LABELS]);
+    expect(Object.keys(shared.km)).toEqual([...SHARED_LABELS]);
+    expect(repeated).toEqual([]);
   });
 });
 

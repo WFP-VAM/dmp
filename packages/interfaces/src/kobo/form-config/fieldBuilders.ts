@@ -1,7 +1,10 @@
 import { DisasterType } from '../constants';
+import { getSharedLabelKey, SharedLabel } from './sharedLabels';
 import { FieldDef, FieldDisplay, ReportDisplay, Visibility } from './types';
 
 interface CountOptions {
+  /** Label shared with other fields. Defaults to the field's own `table.<FORM>.column.<key>`. */
+  label?: SharedLabel;
   /** Also shown in the summary report. */
   summary?: boolean;
   /** Stored and validated, never shown. */
@@ -32,14 +35,14 @@ const getCountDisplay = (width?: number, emphasis?: boolean): { display?: FieldD
 /**
  * Short-hands for declaring a form's fields. Most fields are counts: an
  * optional integer, at least 0, shown in the tables and the detailed report,
- * labelled `table.<FORM>.column.<key>`. `section` and `group` set the table
- * placement of the fields they wrap.
+ * labelled `table.<FORM>.column.<key>` unless `label` names a shared label.
+ * `section` and `group` set the table placement of the fields they wrap.
  */
 export const createFieldBuilders = (formType: DisasterType) => {
   const count = <K extends string, P extends string>(
     key: K,
     koboPath: P,
-    { summary = false, hidden = false, width, emphasis, report, note }: CountOptions = {},
+    { label, summary = false, hidden = false, width, emphasis, report, note }: CountOptions = {},
   ): FieldDef<K, P, true> => ({
     key,
     koboPath,
@@ -47,7 +50,12 @@ export const createFieldBuilders = (formType: DisasterType) => {
     optional: true,
     visibility: getCountVisibility(hidden, summary),
     section: '',
-    ...(hidden ? {} : { labelKey: `table.${formType}.column.${key}` }),
+    ...(hidden
+      ? {}
+      : {
+          labelKey:
+            label === undefined ? `table.${formType}.column.${key}` : getSharedLabelKey(label),
+        }),
     constraint: { min: 0 },
     ...getCountDisplay(width, emphasis),
     ...(report === undefined ? {} : { report }),

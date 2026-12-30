@@ -7,6 +7,7 @@ import { FormConfig } from './types';
 export * from './types';
 export * from './factories';
 export * from './fieldBuilders';
+export * from './sharedLabels';
 export * from './layout';
 export * from './validateConfig';
 export * from './forms/flood.config';
