@@ -1,6 +1,14 @@
-import { createHash } from 'crypto';
+import { timingSafeEqual } from 'crypto';
 
-const hashKey = (apiKey: string): string => createHash('sha256').update(apiKey).digest('hex');
+// Takes the same time wherever the first difference is, so a key cannot be guessed bit by bit.
+const isSameKey = (candidate: string, apiKey: string): boolean => {
+  const candidateBytes = Buffer.from(candidate);
+  const apiKeyBytes = Buffer.from(apiKey);
+
+  return (
+    candidateBytes.length === apiKeyBytes.length && timingSafeEqual(candidateBytes, apiKeyBytes)
+  );
+};
 
 export interface PartnerApiKeys {
   findPartner: (apiKey: string | undefined) => string | undefined;
@@ -11,10 +19,9 @@ export interface PartnerApiKeys {
 /**
  * Parses comma-separated "partnerName:apiKey" pairs, e.g. "idpoor:abc123,otherPartner:def456".
  * A key may contain ":". An entry without a name or a key is never accepted as a credential.
- * Keys are looked up by hash, so the response time says nothing about how close a guess is.
  */
 export const parsePartnerApiKeys = (raw: string | undefined): PartnerApiKeys => {
-  const partnersByKeyHash = new Map<string, string>();
+  const partners: { partnerName: string; apiKey: string }[] = [];
   const invalidEntries: number[] = [];
 
   (raw ?? '').split(',').forEach((entry, index) => {
@@ -30,12 +37,14 @@ export const parsePartnerApiKeys = (raw: string | undefined): PartnerApiKeys => 
       return;
     }
 
-    partnersByKeyHash.set(hashKey(apiKey), partnerName);
+    partners.push({ partnerName, apiKey });
   });
 
   return {
     findPartner: (apiKey) =>
-      apiKey === undefined ? undefined : partnersByKeyHash.get(hashKey(apiKey)),
+      apiKey === undefined
+        ? undefined
+        : partners.find((partner) => isSameKey(apiKey, partner.apiKey))?.partnerName,
     invalidEntries,
   };
 };

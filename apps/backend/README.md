@@ -121,6 +121,11 @@ Check first that the telegram secrets have been setup in the AWS Secret Manager.
 | `PARTNER_API_KEYS`      | Comma-separated `partnerName:apiKey` pairs. Without it, every request gets a 401.            |
 | `KOBO_PUBLIC_API_TOKEN` | Read-only Kobo token, separate from `KOBO_TOKEN`. Without it, the endpoint answers with 503. |
 
-Both are optional, and the CDK stack does not set them yet.
+Both are optional. The CDK stack creates their secrets with a random placeholder, which gives no access. After the first deployment, set the real values in the AWS Secrets Manager, then force a new deployment of the ECS service so the backend reads them:
+
+- `${applicationName}/partners/apiKeys`: plain text, `partnerName:apiKey` pairs. Use a long random key per partner (`openssl rand -hex 32`).
+- `${applicationName}/kobo/publicApiToken`: plain text, the Kobo token alone.
+
+Do not create these two secrets by hand before the first deployment, or the stack fails because they already exist.
 
 To try the endpoint locally on reports that are not approved yet, set `PARTNER_SKIP_APPROVAL_FILTER=true`. It only works with `NODE_ENV=development`.

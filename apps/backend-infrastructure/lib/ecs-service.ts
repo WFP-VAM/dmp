@@ -109,6 +109,19 @@ export class ECSService extends NestedStack {
       secretName: `${applicationName}/kobo/WebhookToken`,
     });
 
+    // Created with a random placeholder, so that a deployment never fails because the partner API
+    // is not set up. The placeholders grant no access; the real values are set by hand afterwards.
+    const koboPublicApiToken = new Secret(this, 'koboPublicApiToken', {
+      secretName: `${applicationName}/kobo/publicApiToken`,
+      generateSecretString: { excludePunctuation: true },
+    });
+
+    const partnerApiKeys = new Secret(this, 'partnerApiKeys', {
+      secretName: `${applicationName}/partners/apiKeys`,
+      // Without punctuation there is no "partnerName:apiKey" pair, so no key is accepted.
+      generateSecretString: { excludePunctuation: true },
+    });
+
     const telegramBotToken = Secret.fromSecretNameV2(
       this,
       'telegramBotToken',
@@ -153,6 +166,9 @@ export class ECSService extends NestedStack {
             ADMINJS_SESSION_SECRET:
               ecs_Secret.fromSecretsManager(adminjsSessionSecret),
             KOBO_TOKEN: ecs_Secret.fromSecretsManager(koboToken),
+            KOBO_PUBLIC_API_TOKEN:
+              ecs_Secret.fromSecretsManager(koboPublicApiToken),
+            PARTNER_API_KEYS: ecs_Secret.fromSecretsManager(partnerApiKeys),
             FLOOD_ASSET_ID: ecs_Secret.fromSecretsManager(floodAssetId),
             INCIDENT_ASSET_ID: ecs_Secret.fromSecretsManager(incidentAssetId),
             DROUGHT_ASSET_ID: ecs_Secret.fromSecretsManager(droughtAssetId),
