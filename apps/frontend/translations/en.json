@@ -178,7 +178,8 @@
       "open_filters": "Open Filters",
       "manage_columns": "Manage Columns",
       "download_csv": "Download CSV",
-      "download_json": "Download JSON"
+      "download_json": "Download JSON",
+      "download_excel": "Download Excel"
     },
     "FLOOD": {
       "floodN": "Flood Number",
