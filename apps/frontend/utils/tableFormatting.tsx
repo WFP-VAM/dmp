@@ -42,6 +42,9 @@ export const getColumnSetup = ({
 }: GetColumnSetupParams): GridColDef => {
   const fields = {
     field,
+    reportLabelId: `table.${disaster}.${
+      isSummary ? 'summary_' : ''
+    }column.${field}`,
     width,
     editable: true,
     headerAlign: 'center',
@@ -82,6 +85,7 @@ const getLocationColumnSetup = (
 
   return {
     field,
+    headerName: intl.formatMessage({ id: `forms_table.headers.${field}` }),
     width,
     editable: true,
     headerAlign: 'left',
@@ -107,6 +111,7 @@ const getLocationCountColumnSetup = (
 
   return {
     field,
+    headerName: intl.formatMessage({ id: `table.${disaster}.column.${field}` }),
     width: width,
     headerAlign: 'center',
     disableColumnMenu: true,
@@ -168,6 +173,7 @@ const getLocationCountColumnSetup = (
 
 export const getGroupSetup = (groupId: string, disaster: DisasterType) => ({
   groupId: groupId,
+  reportLabelId: `table.${disaster}.groupId.${groupId}`,
   renderHeaderGroup: () => (
     <FormattedMessage id={`table.${disaster}.groupId.${groupId}`} />
   ),
@@ -220,6 +226,9 @@ export const addCommuneLevelReportLocationColumns = ({
     {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
       field: KoboCommonKeys.location,
+      headerName: intl.formatMessage({
+        id: `forms_table.headers.${KoboCommonKeys.location}`,
+      }),
       editable: true,
       width: 300,
       headerAlign: 'left',

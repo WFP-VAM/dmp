@@ -14,6 +14,7 @@ import {
 } from '@mui/x-data-grid';
 import { chunk, sum } from 'lodash';
 import React, { useMemo } from 'react';
+import { useIntl } from 'react-intl';
 
 import { usePrintContext } from 'components/PrintWrapper/PrintWrapper';
 import { colors } from 'theme/muiTheme';
@@ -26,6 +27,7 @@ import {
   shouldUseColumnBands,
   splitColumnsForPrint,
 } from 'utils/printLayout';
+import { reportHeaders } from 'utils/reportHeaders';
 import { TOTAL_ROW_ID, useAggregatedRow } from 'utils/tableFormatting';
 
 import ScrollArrows from './ScrollArrows';
@@ -91,6 +93,7 @@ export const DisasterTable = ({
   isFirstTable,
 }: DisasterTableProps): JSX.Element => {
   const theme = useTheme();
+  const intl = useIntl();
   const outerRef = React.useRef<HTMLDivElement>(null);
   const [hovering, setHovering] = React.useState(false);
   const [hasOverflow, setHasOverflow] = React.useState(false);
@@ -175,25 +178,27 @@ export const DisasterTable = ({
 
   // Make location columns non-hideable
   const updatedColumns = useMemo(() => {
-    const _updatedColumns = columns.map(column => {
-      if (
-        ['province', 'district', 'commune', 'location'].includes(column.field)
-      ) {
-        return {
-          ...column,
-          hideable: false,
-        };
-      }
+    const _updatedColumns = reportHeaders(columns, columnGroup, intl).map(
+      column => {
+        if (
+          ['province', 'district', 'commune', 'location'].includes(column.field)
+        ) {
+          return {
+            ...column,
+            hideable: false,
+          };
+        }
 
-      if (isPrinting && column.field === 'village') {
-        return {
-          ...column,
-          width: PRINT_VILLAGE_COLUMN_PRINT_WIDTH,
-        };
-      }
+        if (isPrinting && column.field === 'village') {
+          return {
+            ...column,
+            width: PRINT_VILLAGE_COLUMN_PRINT_WIDTH,
+          };
+        }
 
-      return column;
-    });
+        return column;
+      },
+    );
 
     if (!hasGroups) {
       const [columnsHead, ...columnsRest] = _updatedColumns;
@@ -213,7 +218,7 @@ export const DisasterTable = ({
     }
 
     return _updatedColumns;
-  }, [columns, hasGroups, isPrinting]);
+  }, [columns, columnGroup, intl, hasGroups, isPrinting]);
 
   const {
     data: extendedData,

@@ -182,7 +182,8 @@
       "open_filters": "បើកតម្រង",
       "manage_columns": "គ្រប់គ្រងជួរឈរ",
       "download_csv": "ទាញយក CSV",
-      "download_json": "ទាញយក JSON"
+      "download_json": "ទាញយក JSON",
+      "download_excel": "ទាញយក Excel"
     },
     "FLOOD": {
       "floodN": "ចំនួនលើកទឹកជំនន់",
